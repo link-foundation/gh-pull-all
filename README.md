@@ -297,6 +297,14 @@ node tests/test-integration-fast.mjs # Fast local integration tests
 node tests/test-integration-slow.mjs # End-to-end integration tests
 ```
 
+### CI and releases
+
+Run `npm ci` and `npm run check:quality` before submitting changes. Use `npm run format` to format release scripts and workflows. To run these checks on local commits, use `npm run hooks:install` in this checkout. Add one [changeset](.changeset/README.md) for a code change. CI manages package versions.
+
+Pushes to a pull request run the fast suite for code changes. Marking a draft ready runs the full integration suite. For a focused run with local Git fixtures, use `node tests/test-all.mjs test-integration-fast.mjs test-release-state.mjs`.
+
+The **Checks and release** workflow publishes on pushes to `main`. A manual run checks the selected revision by default. To resume an interrupted release, select the latest `main` and enable **publish**. CI checks the npm version and the GitHub release independently. If npm already has the version, CI can complete its missing GitHub release at the published commit before processing a new changeset. After a successful upload, allow up to 25 minutes for registry verification. Use `GH_PULL_ALL_DEBUG=1` for additional registry read diagnostics.
+
 ## Rate Limits
 
 - **Unauthenticated**: 60 requests per hour (public repos only)

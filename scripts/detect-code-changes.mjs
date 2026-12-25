@@ -109,7 +109,8 @@ function detectChanges() {
   );
   setOutput('workflow-changed', workflowChanged ? 'true' : 'false');
 
-  const codePattern = /\.(mjs|cjs|js|json|sh|yml|yaml|toml)$|^\.github\/|^\.githooks\/|^\.npmrc$/;
+  const codePattern =
+    /\.(mjs|cjs|js|json|sh|yml|yaml|toml|Dockerfile)$|^\.github\/|^\.githooks\/|^\.npmrc$|^Dockerfile$/;
   const anyCodeChanged = relevant.some((file) => codePattern.test(file));
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 

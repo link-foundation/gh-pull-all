@@ -128,4 +128,28 @@ const readme = read('README.md');
 assert.match(readme, /actions\/workflows\/release\.yml\/badge\.svg/);
 assert.match(readme, /img\.shields\.io\/github\/v\/release\/link-foundation\/gh-pull-all/);
 
-console.log('Release workflow configuration is valid.');
+
+const { checkPipeline } = await import('../scripts/check-pipeline-status.mjs');
+const success = { result: 'success' };
+const skipped = { result: 'skipped' };
+const docs = {
+  audit: success, quality: success, 'version-check': success, test: skipped,
+  'detect-changes': { ...success, outputs: {
+    'any-code-changed': 'false', 'workflow-changed': 'false',
+    'shell-changed': 'false', 'changeset-changed': 'false',
+  } },
+};
+checkPipeline({ audit: success }, 'schedule', false);
+checkPipeline(docs, 'pull_request', false);
+docs['detect-changes'].outputs['any-code-changed'] = 'true';
+assert.throws(() => checkPipeline(docs, 'pull_request', false), /test, changeset-check/);
+assert.throws(() => checkPipeline({ audit: success }, 'pull_request', false), /Missing change/);
+const full = { ...docs, workflows: success, 'changeset-check': success, test: success };
+checkPipeline(full, 'pull_request', false);
+checkPipeline(full, 'workflow_dispatch', false);
+assert.throws(() => checkPipeline({ ...full, release: skipped }, 'push', true), /release-preflight, release/);
+checkPipeline({ ...full, release: success, 'release-preflight': success }, 'push', true);
+for (const result of ['failure', 'cancelled']) {
+  assert.throws(() => checkPipeline({ ...full, extra: { result } }, 'pull_request', false), /extra/);
+}
+console.log('Release workflow configuration and status rules are valid.');

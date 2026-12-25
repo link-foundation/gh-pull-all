@@ -141,6 +141,20 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit
       - run: npm run check:quality
       - run: node scripts/check-docs.mjs
+      - name: Rehearse versioning and inspect the resulting package
+        if: github.event_name == 'pull_request'
+        env:
+          npm_config_offline: 'true'
+          npm_config_ignore_scripts: 'true'
+          npm_config_audit: 'false'
+        run: |
+          if [[ -n "$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md -print -quit)" ]]; then
+            node scripts/merge-changesets.mjs
+            npm run changeset:version
+            node scripts/check-package.mjs
+          else
+            echo '::notice::No changesets to rehearse.'
+          fi
 
   workflows:
     name: Workflow and shell checks
@@ -307,9 +321,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Report all job outcomes
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: |
-          jq -r 'to_entries[] | "\(.key) = \(.value.result)"' <<< "$RESULTS"
-          jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<< "$RESULTS"
+          PUBLISH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
+        run: node scripts/check-pipeline-status.mjs

@@ -228,7 +228,7 @@ async function runAllTests() {
   log('blue', `⏱️  Total time: ${totalDuration}s`)
 
   if (failedTests === 0) {
-    log('green', `\n🎉 All tests passed! The gh-pull-all.mjs implementation is working correctly.`)
+    log('green', `\n🎉 All ${testFiles.length} selected suites passed!`)
     if (selected.length) return
     log('magenta', '✨ Features validated across all test suites:')
     log('magenta', '   • Single-thread and multi-thread modes')

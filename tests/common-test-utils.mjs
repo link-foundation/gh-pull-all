@@ -205,6 +205,7 @@ if (args[0] === 'auth' && args[1] === 'token') {
 }
 
 if (args[0] === 'repo' && args[1] === 'list') {
+  if (process.env.FAKE_GH_ARGS_FILE) require('node:fs').writeFileSync(process.env.FAKE_GH_ARGS_FILE, JSON.stringify(args))
   console.log(JSON.stringify(repos))
   process.exit(0)
 }

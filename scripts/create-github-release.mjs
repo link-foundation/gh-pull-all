@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 import { readPackageInfo } from './package-info.mjs';
 
@@ -71,6 +71,9 @@ const payload = JSON.stringify({
   make_latest: 'true',
   name: `${packageInfo.name} ${releaseVersion}`,
   tag_name: tag,
+  target_commitish: process.env.RELEASE_COMMIT || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+  draft: false,
+  prerelease: false,
 });
 
 try {

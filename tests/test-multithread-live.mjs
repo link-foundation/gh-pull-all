@@ -1,11 +1,7 @@
 #!/usr/bin/env bun
 
 // Test multi-thread mode with live updates
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
 
-// Import modern npm libraries using use-m
 import { promises as fs } from 'fs'
 import path from 'path'
 const os = await import('os')

@@ -27,7 +27,7 @@
     "version:patch": "./version.mjs patch",
     "version:minor": "./version.mjs minor",
     "version:major": "./version.mjs major",
-    "lint": "oxlint --deny-warnings -A no-unused-vars -A no-control-regex -A no-eval *.mjs scripts tests demos",
+    "lint": "oxlint --deny-warnings *.mjs scripts tests demos",
     "format": "prettier --write 'scripts/*.mjs' '.github/workflows/*.yml'",
     "format:check": "prettier --check 'scripts/*.mjs' '.github/workflows/*.yml'",
     "check:quality": "bash scripts/check-quality.sh",

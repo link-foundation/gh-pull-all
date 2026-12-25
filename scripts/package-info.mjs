@@ -38,9 +38,10 @@ export function escapeRegExp(value) {
 }
 
 export function getChangesetVersionTypeRegex(packageName, { requireQuotes = true } = {}) {
-  const quotePattern = requireQuotes ? '[\'"]' : '[\'"]?';
+  const name = escapeRegExp(packageName);
+  const key = requireQuotes ? `(?:'${name}'|"${name}")` : `(?:'${name}'|"${name}"|${name})`;
   return new RegExp(
-    `^${quotePattern}${escapeRegExp(packageName)}${quotePattern}:\\s+(major|minor|patch)\\s*$`,
+    `^${key}:\\s+(major|minor|patch)\\s*$`,
     'm'
   );
 }
@@ -51,4 +52,13 @@ export function formatChangesetHeader(packageName, bumpType) {
 
 export function formatNpmPackageVersion(packageName, version) {
   return `${packageName}@${version}`;
+}
+
+export function parseChangeset(content, packageName) {
+  const match = content.match(/^---\r?\n([^\r\n]+)\r?\n---\r?\n([\s\S]*)$/);
+  const type = match?.[1].trim().match(getChangesetVersionTypeRegex(packageName, { requireQuotes: false }));
+  if (!type || !match[2].trim()) {
+    throw new Error(`Changeset must declare ${packageName} with a major, minor or patch bump and a description.`);
+  }
+  return { type: type[1], description: match[2].trim() };
 }

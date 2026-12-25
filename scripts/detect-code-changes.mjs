@@ -36,20 +36,18 @@ function getParentRefs() {
 }
 
 function getDiffFiles(fromRef, toRef = null) {
-  const args = ['diff', '--name-only', fromRef];
+  const args = ['diff', '--name-only', '-z', '--no-renames', fromRef];
   if (toRef) {
     args.push(toRef);
   }
 
-  const output = runGit(args, {
-    allowFailure: true,
-  });
-  return output ? output.split('\n').filter(Boolean) : [];
+  const output = runGit(args);
+  return output ? output.split('\0').filter(Boolean) : [];
 }
 
 function listFilesInHead() {
-  const output = runGit(['ls-tree', '--name-only', '-r', 'HEAD']);
-  return output ? output.split('\n').filter(Boolean) : [];
+  const output = runGit(['ls-tree', '-z', '--name-only', '-r', 'HEAD']);
+  return output ? output.split('\0').filter(Boolean) : [];
 }
 
 function getChangedFiles() {
@@ -60,6 +58,12 @@ function getChangedFiles() {
     console.log('Pull request merge commit detected.');
     console.log('Comparing HEAD^1...HEAD^2 for full PR changes.');
     return getDiffFiles('HEAD^1...HEAD^2');
+  }
+
+  if (process.env.PUSH_BEFORE) {
+    const before = process.env.PUSH_BEFORE;
+    if (/^0+$/.test(before)) return listFilesInHead();
+    return getDiffFiles(before, 'HEAD');
   }
 
   if (parents.length > 0) {
@@ -76,7 +80,7 @@ function isExcludedFromCodeChanges(filePath) {
     return true;
   }
 
-  return ['.changeset/', 'docs/', 'experiments/', 'examples/'].some((folder) =>
+  return ['.changeset/', 'docs/', 'dev/log/', 'data/', 'experiments/', 'examples/'].some((folder) =>
     filePath.startsWith(folder)
   );
 }
@@ -94,10 +98,12 @@ function detectChanges() {
   }
   console.log('');
 
-  const mjsChanged = changedFiles.some((file) => file.endsWith('.mjs'));
+  const relevant = changedFiles.filter(file => !isExcludedFromCodeChanges(file));
+  setOutput('changeset-changed', changedFiles.some(file => /^\.changeset\/(?!README\.md$).*\.md$/.test(file)));
+  const mjsChanged = relevant.some((file) => file.endsWith('.mjs'));
   setOutput('mjs-changed', mjsChanged ? 'true' : 'false');
 
-  const shellChanged = changedFiles.some((file) => file.endsWith('.sh'));
+  const shellChanged = relevant.some((file) => file.endsWith('.sh'));
   setOutput('shell-changed', shellChanged ? 'true' : 'false');
 
   const packageChanged = changedFiles.some((file) =>
@@ -125,7 +131,7 @@ function detectChanges() {
   }
   console.log('');
 
-  const codePattern = /\.(mjs|cjs|js|json|sh|yml|yaml)$|^\.github\/workflows\//;
+  const codePattern = /\.(mjs|cjs|js|json|sh|yml|yaml|toml)$|^\.github\/|^\.githooks\/|^\.npmrc$/;
   const anyCodeChanged = codeChangedFiles.some((file) =>
     codePattern.test(file)
   );

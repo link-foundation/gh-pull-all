@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { getChangesetDir, getJsRoot, parseJsRootConfig } from './js-paths.mjs';
-import { getChangesetVersionTypeRegex, readPackageInfo } from './package-info.mjs';
+import { parseChangeset, readPackageInfo } from './package-info.mjs';
 
 function setOutput(name, value) {
   if (process.env.GITHUB_OUTPUT) {
@@ -13,29 +13,17 @@ function setOutput(name, value) {
   console.log(`${name}=${value}`);
 }
 
-function hasValidFrontmatter(filePath, versionTypeRegex) {
-  try {
-    const content = readFileSync(filePath, 'utf8');
-    const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    return frontmatter !== null && versionTypeRegex.test(frontmatter[1]);
-  } catch (error) {
-    console.warn(`Warning: failed to read ${filePath}: ${error.message}`);
-    return false;
-  }
-}
-
 function countChangesets(changesetDir, packageName) {
-  if (!existsSync(changesetDir)) {
-    return 0;
+  if (!existsSync(changesetDir)) return 0;
+  let count = 0;
+  for (const file of readdirSync(changesetDir)) {
+    if (!file.endsWith('.md') || file === 'README.md') continue;
+    const content = readFileSync(join(changesetDir, file), 'utf8');
+    if (!content.startsWith('---')) continue;
+    parseChangeset(content, packageName);
+    count++;
   }
-
-  const versionTypeRegex = getChangesetVersionTypeRegex(packageName, { requireQuotes: false });
-  return readdirSync(changesetDir).filter((file) => {
-    if (!file.endsWith('.md') || file === 'README.md') {
-      return false;
-    }
-    return hasValidFrontmatter(join(changesetDir, file), versionTypeRegex);
-  }).length;
+  return count;
 }
 
 const jsRoot = getJsRoot({ jsRoot: parseJsRootConfig(), verbose: true });

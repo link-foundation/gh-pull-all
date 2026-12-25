@@ -76,9 +76,22 @@ try {
 
   const validateOutput = runNodeScript('scripts/validate-changeset.mjs', {
     cwd: validateFixtureDir,
+    env: { ALLOW_LOCAL_CHANGESET_SCAN: 'true', GITHUB_ACTIONS: '', CI: '' },
   });
   assert.match(validateOutput, /Changeset validation passed/);
   assert.match(validateOutput, /Type: patch/);
+  const invalid = join(validateFixtureDir, '.changeset', 'valid-change.md');
+  for (const text of [
+    "---\n'other': patch\n---\n'gh-pull-all': patch\n",
+    "---\n'gh-pull-all: patch\n---\nDescription",
+    "---\n'gh-pull-all': minor\n---\n",
+  ]) {
+    writeFileSync(invalid, text);
+    assert.throws(() => runNodeScript('scripts/validate-changeset.mjs', {
+      cwd: validateFixtureDir,
+      env: { ALLOW_LOCAL_CHANGESET_SCAN: 'true', GITHUB_ACTIONS: '', CI: '' },
+    }), /Changeset must declare/);
+  }
 } finally {
   rmSync(outputDir, { recursive: true, force: true });
 }

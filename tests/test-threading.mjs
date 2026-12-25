@@ -60,23 +60,15 @@ test('should support -j alias for threads', async () => {
 })
 
 test('should reject thread count less than 1', async () => {
-  try {
-    await runScript(['--user', 'test', '--threads', '0'])
-    assert.unreachable('Should have thrown validation error')
-  } catch (error) {
-    // The process should exit before our timeout due to validation error
-    assert.ok(true, 'Validation error handled correctly')
-  }
+  const result = await runScript(['--user', 'test', '--threads', '0'])
+  assert.equal(result.code, 1)
+  assert.match(result.stdout + result.stderr, /Thread count must be at least 1/)
 })
 
 test('should reject conflicting single-thread and threads options', async () => {
-  try {
-    await runScript(['--user', 'test', '--single-thread', '--threads', '5'])
-    assert.unreachable('Should have thrown validation error')
-  } catch (error) {
-    // The process should exit before our timeout due to validation error
-    assert.ok(true, 'Conflicting options handled correctly')
-  }
+  const result = await runScript(['--user', 'test', '--single-thread', '--threads', '5'])
+  assert.equal(result.code, 1)
+  assert.match(result.stdout + result.stderr, /Cannot specify both --single-thread and --threads/)
 })
 
 test('should default to 8 threads when no option specified', async () => {

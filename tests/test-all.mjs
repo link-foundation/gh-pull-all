@@ -1,11 +1,7 @@
 #!/usr/bin/env bun
 
 // Master test runner for all gh-pull-all.mjs tests
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
-
-// Import modern npm libraries using use-m
+import { createFakeGhCli, createLocalRemoteRepository, createTestDir } from './common-test-utils.mjs'
 import { promises as fs } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -125,11 +121,12 @@ async function runAllTests() {
   log('blue', `${colors.bold}🧪 GH-Pull-All Test Suite${colors.reset}`)
 
   // Discover all test files
-  const testFiles = await discoverTests()
+  const selected = process.argv.slice(2).filter(arg => arg.endsWith('.mjs'))
+  const testFiles = (await discoverTests()).filter(file => selected.length === 0 || selected.includes(file))
+  if (selected.length && testFiles.length !== selected.length) throw new Error('Unknown or excluded test selection')
 
   if (testFiles.length === 0) {
-    log('yellow', '⚠️  No test files found')
-    return
+    throw new Error('No test files found')
   }
 
   const includeSlowTests = process.argv.includes('--include-slow')
@@ -140,53 +137,72 @@ async function runAllTests() {
   log('cyan', `Found test files: ${testFiles.join(', ')}`)
   log('dim', '─'.repeat(80))
 
-  for (const testFile of testFiles) {
-    const testStartTime = Date.now()
-    const displayName = getTestDisplayName(testFile)
-    const description = testDescriptions[testFile] || 'Test suite'
+  // Keep the live CLI and Git processes, with local remotes and a stable gh listing.
+  const fixture = createTestDir('suite')
+  try {
+    const { url, seedDir } = await createLocalRemoteRepository(fixture, 'origin')
+    const names = ['Spoon-Knife', 'Hello-World', 'api-gateway', 'telegram-bot', 'test-repo-1', 'test-repo-2']
+    const repos = names.map(name => ({ name, url, sshUrl: '', isPrivate: false, updatedAt: '2026-01-01' }))
+    const { env } = await createFakeGhCli(path.join(fixture, 'bin'), repos)
+    const localCliTests = new Set([
+      'test-error-handling.mjs', 'test-error-message-display.mjs', 'test-fixed-rendering.mjs',
+      'test-integration-slow.mjs', 'test-line-padding.mjs', 'test-multithread-live.mjs',
+      'test-multithread-no-live.mjs', 'test-single-thread.mjs', 'test-terminal-width.mjs',
+    ])
+    for (const testFile of testFiles) {
+      const testStartTime = Date.now()
+      const displayName = getTestDisplayName(testFile)
+      const description = testDescriptions[testFile] || 'Test suite'
 
-    log('cyan', `\n🔍 Running: ${displayName}`)
-    log('dim', `   File: ${testFile}`)
-    log('dim', `   ${description}`)
+      log('cyan', `\n🔍 Running: ${displayName}`)
+      log('dim', `   File: ${testFile}`)
+      log('dim', `   ${description}`)
 
-    try {
-      const result = execFileSync(process.execPath, [path.join(__dirname, testFile)], {
-        cwd: __dirname,
-        encoding: 'utf8',
-        stdio: 'pipe'
-      })
+      try {
+        const args = [path.join(__dirname, testFile)]
+        if (['test-merge-result.mjs', 'test-single-repo.mjs'].includes(testFile)) args.push(seedDir)
+        const result = execFileSync(process.execPath, args, {
+          env: localCliTests.has(testFile) ? env : process.env,
+          cwd: __dirname,
+          encoding: 'utf8',
+          stdio: 'pipe'
+        })
 
-      const testDuration = ((Date.now() - testStartTime) / 1000).toFixed(1)
-      log('green', `✅ ${displayName} passed (${testDuration}s)`)
-      passedTests++
+        const testDuration = ((Date.now() - testStartTime) / 1000).toFixed(1)
+        log('green', `✅ ${displayName} passed (${testDuration}s)`)
+        passedTests++
 
-      results.push({
-        name: displayName,
-        file: testFile,
-        status: 'passed',
-        duration: testDuration,
-        output: result
-      })
+        results.push({
+          name: displayName,
+          file: testFile,
+          status: 'passed',
+          duration: testDuration,
+          output: result
+        })
 
-    } catch (error) {
-      const testDuration = ((Date.now() - testStartTime) / 1000).toFixed(1)
-      log('red', `❌ ${displayName} failed (${testDuration}s)`)
-      log('red', `   Error: ${error.message}`)
-      const stdout = formatChildOutput('stdout', error.stdout)
-      const stderr = formatChildOutput('stderr', error.stderr)
-      if (stdout) log('dim', stdout)
-      if (stderr) log('dim', stderr)
-      failedTests++
+      } catch (error) {
+        const testDuration = ((Date.now() - testStartTime) / 1000).toFixed(1)
+        log('red', `❌ ${displayName} failed (${testDuration}s)`)
+        log('red', `   Error: ${error.message}`)
+        const stdout = formatChildOutput('stdout', error.stdout)
+        const stderr = formatChildOutput('stderr', error.stderr)
+        if (stdout) log('dim', stdout)
+        if (stderr) log('dim', stderr)
+        failedTests++
 
-      results.push({
-        name: displayName,
-        file: testFile,
-        status: 'failed',
-        duration: testDuration,
-        error: error.message,
-        output: error.stdout || ''
-      })
+        results.push({
+          name: displayName,
+          file: testFile,
+          status: 'failed',
+          duration: testDuration,
+          error: error.message,
+          output: error.stdout || ''
+        })
+      }
     }
+
+  } finally {
+    await fs.rm(fixture, { recursive: true, force: true })
   }
 
   // Print final summary
@@ -213,6 +229,7 @@ async function runAllTests() {
 
   if (failedTests === 0) {
     log('green', `\n🎉 All tests passed! The gh-pull-all.mjs implementation is working correctly.`)
+    if (selected.length) return
     log('magenta', '✨ Features validated across all test suites:')
     log('magenta', '   • Single-thread and multi-thread modes')
     log('magenta', '   • Live updates and append-only display modes')

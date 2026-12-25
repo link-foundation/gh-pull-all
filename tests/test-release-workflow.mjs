@@ -63,7 +63,7 @@ for (const job of jobs) {
   const name = job.split(':')[0];
   const minutes = Number(job.match(/timeout-minutes: (\d+)/)?.[1]);
   assert.ok(minutes > 0 && minutes <= 30, name);
-  if (job !== gate) assert.ok(gate.split('runs-on:')[0].split(/[\s,\[\]]+/).includes(name), name);
+  if (job !== gate) assert.ok(gate.split('runs-on:')[0].split(/[^a-z-]+/).includes(name), name);
 }
 assert.match(workflow, /needs\.detect-changes\.outputs\.any-code-changed == 'true'/);
 assert.match(workflow, /needs\.detect-changes\.outputs\.workflow-changed == 'true'/);

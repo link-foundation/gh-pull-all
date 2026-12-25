@@ -3,19 +3,8 @@
 import { appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-function runGit(args, options = {}) {
-  try {
-    return execFileSync('git', args, {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', options.allowFailure ? 'pipe' : 'inherit'],
-    }).trim();
-  } catch (error) {
-    if (options.allowFailure) {
-      return '';
-    }
-
-    throw error;
-  }
+function runGit(args) {
+  return execFileSync('git', args, { encoding: 'utf8' });
 }
 
 function setOutput(name, value) {
@@ -32,7 +21,7 @@ function isPullRequestEvent() {
 
 function getParentRefs() {
   const refs = runGit(['rev-list', '--parents', '-n', '1', 'HEAD']);
-  return refs.split(/\s+/).slice(1);
+  return refs.trim().split(/\s+/).slice(1);
 }
 
 function getDiffFiles(fromRef, toRef = null) {
@@ -94,7 +83,7 @@ function detectChanges() {
   if (changedFiles.length === 0) {
     console.log('  (none)');
   } else {
-    changedFiles.forEach((file) => console.log(`  ${file}`));
+    changedFiles.forEach((file) => console.log(`  ${file.replaceAll('\n', '\\n').replaceAll('\r', '\\r')}`));
   }
   console.log('');
 
@@ -106,7 +95,7 @@ function detectChanges() {
   const mjsChanged = relevant.some((file) => file.endsWith('.mjs'));
   setOutput('mjs-changed', mjsChanged ? 'true' : 'false');
 
-  const shellChanged = relevant.some((file) => file.endsWith('.sh'));
+  const shellChanged = relevant.some((file) => file.endsWith('.sh') || file.startsWith('.githooks/'));
   setOutput('shell-changed', shellChanged ? 'true' : 'false');
 
   const packageChanged = changedFiles.some((file) => ['package.json', 'package-lock.json'].includes(file));
@@ -115,21 +104,13 @@ function detectChanges() {
   const docsChanged = changedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
 
-  const workflowChanged = changedFiles.some((file) => file.startsWith('.github/workflows/'));
+  const workflowChanged = changedFiles.some(
+    (file) => file.startsWith('.github/workflows/') || file.startsWith('.github/actions/')
+  );
   setOutput('workflow-changed', workflowChanged ? 'true' : 'false');
 
-  const codeChangedFiles = changedFiles.filter((file) => !isExcludedFromCodeChanges(file));
-
-  console.log('\nFiles considered as code changes:');
-  if (codeChangedFiles.length === 0) {
-    console.log('  (none)');
-  } else {
-    codeChangedFiles.forEach((file) => console.log(`  ${file}`));
-  }
-  console.log('');
-
   const codePattern = /\.(mjs|cjs|js|json|sh|yml|yaml|toml)$|^\.github\/|^\.githooks\/|^\.npmrc$/;
-  const anyCodeChanged = codeChangedFiles.some((file) => codePattern.test(file));
+  const anyCodeChanged = relevant.some((file) => codePattern.test(file));
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 
   console.log('\nChange detection completed.');

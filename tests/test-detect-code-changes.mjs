@@ -103,7 +103,12 @@ withRepo((repoDir) => {
   assert.equal(outputs['mjs-changed'], 'true');
 });
 
-console.log('Change detection behavior is valid.');
+withRepo(repo => {
+  commitFile(repo, '.githooks/pre-commit', '#!/bin/sh', 'add hook');
+  assert.equal(runDetector(repo).outputs['shell-changed'], 'true');
+  commitFile(repo, '.github/actions/setup/action.yml', '', 'add action');
+  assert.equal(runDetector(repo).outputs['workflow-changed'], 'true');
+});
 
 withRepo(repo => {
   commitFile(repo, 'dev/log/evidence.json', '{}', 'archive evidence');
@@ -133,3 +138,5 @@ withRepo(repo => {
   commitFile(repo, 'package.json', '{"name":"test","version":"2.0.0"}', 'manual bump');
   assert.throws(() => check(), /Manual version change/);
 });
+
+console.log('Change detection behavior is valid.');

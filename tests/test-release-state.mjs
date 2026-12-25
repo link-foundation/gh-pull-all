@@ -74,4 +74,39 @@ for (const unknown of [true, false]) {
   assert.equal(time, 3000);
   assert.equal(writes, 1);
 }
-console.log('Release planning and bounded npm verification passed.');
+let reads = 0;
+assert.deepEqual(await npmRecord(pkg, async () => {
+  reads++;
+  if (reads === 1) return new Response('{');
+  if (reads === 2) return new Response(null, { status: 503 });
+  return available();
+}), record);
+assert.equal(reads, 3);
+await assert.rejects(releasePlan(pkg, true, { npm: async () => pkg, github }), /gitHead/);
+await assert.rejects(githubReleaseExists(pkg.version, available), /Unexpected GitHub/);
+
+const { preflight } = await import('../scripts/preflight-npm.mjs');
+const oidc = {
+  ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/identity?existing=1',
+  ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'fixture',
+};
+await assert.rejects(preflight(pkg.name, {}), /id-token/);
+await assert.rejects(preflight(pkg.name, oidc, missing), /404/);
+await assert.rejects(preflight(pkg.name, oidc, available), /Invalid authentication response/);
+assert.match(await preflight(pkg.name, { NODE_AUTH_TOKEN: 'fixture' }, async url => {
+  assert.equal(url, 'https://registry.npmjs.org/-/whoami');
+  return Response.json({ username: 'test' });
+}), /identity verified/);
+assert.match(await preflight(pkg.name, oidc, async (url, options) => {
+  if (options.method === 'GET') {
+    assert.equal(url.searchParams.get('audience'), 'npm:registry.npmjs.org');
+    assert.equal(url.searchParams.get('existing'), '1');
+    return Response.json({ value: 'identity' });
+  }
+  assert.equal(options.method, 'POST');
+  assert.equal(options.headers.authorization, 'Bearer identity');
+  assert.equal(url, 'https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/gh-pull-all');
+  return Response.json({ token: 'discarded' }, { status: 201 });
+}), /mapping verified/);
+
+console.log('Release planning, preflight and bounded npm verification passed.');

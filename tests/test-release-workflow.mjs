@@ -49,6 +49,7 @@ assert.match(workflow, /^\s+needs: \[detect-changes, version-check, changeset-ch
 assert.match(workflow, /!cancelled\(\)/);
 assert.doesNotMatch(workflow, /ubuntu-latest|run: npm install|github\.head_ref/);
 assert.match(workflow, /types: \[synchronize, ready_for_review\]/);
+assert.match(workflow, /run: node scripts\/preflight-npm\.mjs/);
 assert.match(workflow, /npm audit --package-lock-only --audit-level=high/);
 assert.match(workflow, /run: npm run test:all/);
 assert.match(workflow, /group: main-writer-.*\n +cancel-in-progress: false/);

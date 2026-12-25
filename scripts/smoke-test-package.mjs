@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { join } from 'node:path';
 
 import { formatNpmPackageVersion, readPackageInfo } from './package-info.mjs';
@@ -33,10 +34,37 @@ const workspace = mkdtempSync(join(tmpdir(), 'gh-pull-all-smoke-'));
 try {
   writeFileSync(join(workspace, 'package.json'), JSON.stringify({ private: true, type: 'module' }, null, 2));
 
-  execFileSync('npm', ['install', packageSpec, '--no-audit', '--no-fund'], {
-    cwd: workspace,
-    stdio: 'inherit',
-  });
+  // The install index can lag behind the exact version document. Always
+  // exercise public installation with an empty user config in a fresh project.
+  const userConfig = join(workspace, '.npmrc');
+  writeFileSync(userConfig, '');
+  for (let attempt = 1; ; attempt++) {
+    try {
+      execFileSync(
+        'npm',
+        [
+          'install',
+          packageSpec,
+          '--ignore-scripts',
+          '--no-audit',
+          '--no-fund',
+          '--prefer-online',
+          '--userconfig',
+          userConfig,
+        ],
+        {
+          cwd: workspace,
+          stdio: ['ignore', 'inherit', 'pipe'],
+          encoding: 'utf8',
+        }
+      );
+      break;
+    } catch (error) {
+      if (attempt >= 7 || !/ETARGET|E404/.test(error.stderr)) throw error;
+      console.log(`Waiting for ${packageSpec} to become installable (attempt ${attempt}/7).`);
+      await sleep(10000);
+    }
+  }
 
   const binPath =
     process.platform === 'win32'

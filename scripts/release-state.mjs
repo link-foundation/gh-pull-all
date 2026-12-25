@@ -3,16 +3,30 @@ import { setTimeout as sleep } from 'node:timers/promises';
 // A read failure is not evidence that it is safe to publish. Never submit
 // another write to find out whether an accepted publication has landed.
 async function readRecord(url, headers, fetchFn) {
-  const response = await fetchFn(url, {
-    headers,
-    redirect: 'error',
-    signal: AbortSignal.timeout(10000),
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).host}`);
-  const record = await response.json();
-  if (!record) throw new Error('Empty registry response');
-  return record;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetchFn(url, {
+        headers,
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+      });
+      if (response.status === 404) return null;
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status} from ${new URL(url).host}`);
+        error.transient = response.status === 429 || response.status >= 500;
+        throw error;
+      }
+      const record = await response.json();
+      if (!record) throw new Error('Empty registry response');
+      return record;
+    } catch (error) {
+      // Only retry reads, including truncated JSON and temporary network failures.
+      const transient = error.transient || ['SyntaxError', 'TimeoutError', 'TypeError'].includes(error.name);
+      if (!transient || attempt >= 3) throw error;
+      if (process.env.GH_PULL_ALL_DEBUG === '1') console.log(`Read ${attempt} failed: ${error.message}`);
+      await sleep(250 * 2 ** (attempt - 1));
+    }
+  }
 }
 
 export async function npmRecord({ name, version }, fetchFn = fetch) {
@@ -28,7 +42,8 @@ export async function npmRecord({ name, version }, fetchFn = fetch) {
 
 export async function githubReleaseExists(version, fetchFn = fetch) {
   const tag = `v${version}`;
-  const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${encodeURIComponent(tag)}`;
+  const repo = process.env.GITHUB_REPOSITORY || 'link-foundation/gh-pull-all';
+  const url = `https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`;
   const headers = { accept: 'application/vnd.github+json' };
   if (process.env.GH_TOKEN) headers.authorization = `Bearer ${process.env.GH_TOKEN}`;
   const release = await readRecord(url, headers, fetchFn);

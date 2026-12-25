@@ -99,12 +99,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check availability of trusted publishing
-        run: |
-          if [[ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]]; then
-            echo '::error::Grant id-token write and configure npm trusted publishing for release.yml.'
-            exit 1
-          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify npm publishing identity
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node scripts/preflight-npm.mjs
 
   audit:
     name: Audit locked dependencies

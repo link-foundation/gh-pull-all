@@ -1,0 +1,30 @@
+npm warn publish npm auto-corrected some errors in your package.json when publishing.  Please run "npm pkg fix" to address these errors.
+npm warn publish errors corrected:
+npm warn publish "bin[gh-pull-all]" script name gh-pull-all.mjs was invalid and removed
+npm notice
+npm notice 📦  gh-pull-all@1.6.1
+npm notice Tarball Contents
+npm notice 1.2kB LICENSE
+npm notice 13.8kB README.md
+npm notice 9.6kB auto-detect.mjs
+npm notice 8.9kB fork-sync.mjs
+npm notice 37.9kB gh-pull-all.mjs
+npm notice 9.0kB git-worktrees.mjs
+npm notice 4.7kB github-repositories.mjs
+npm notice 2.7kB help-text.mjs
+npm notice 10.3kB load-use-m.mjs
+npm notice 2.1kB package.json
+npm notice 19.6kB status-display.mjs
+npm notice Tarball Details
+npm notice name: gh-pull-all
+npm notice version: 1.6.1
+npm notice filename: gh-pull-all-1.6.1.tgz
+npm notice package size: 31.3 kB
+npm notice unpacked size: 119.8 kB
+npm notice shasum: ce2e8ef3be88e0a63a2c3e0cf1fbc3e8ecccf19d
+npm notice integrity: sha512-9hM7tmhccRP2P[...]VzVpU55wbRQKQ==
+npm notice total files: 11
+npm notice
+npm warn publish This command requires you to be logged in to https://registry.npmjs.org/ (dry-run)
+npm error You cannot publish over the previously published versions: 1.6.1.
+npm error A complete log of this run can be found in: /home/box/.npm/_logs/2026-12-25T22_58_06_925Z-debug-0.log

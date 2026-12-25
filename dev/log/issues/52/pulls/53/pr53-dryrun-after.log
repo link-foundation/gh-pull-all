@@ -1,0 +1,27 @@
+npm notice
+npm notice 📦  gh-pull-all@1.6.1
+npm notice Tarball Contents
+npm notice 1.2kB LICENSE
+npm notice 13.8kB README.md
+npm notice 9.6kB auto-detect.mjs
+npm notice 8.9kB fork-sync.mjs
+npm notice 37.9kB gh-pull-all.mjs
+npm notice 9.0kB git-worktrees.mjs
+npm notice 4.7kB github-repositories.mjs
+npm notice 2.7kB help-text.mjs
+npm notice 10.3kB load-use-m.mjs
+npm notice 2.1kB package.json
+npm notice 19.6kB status-display.mjs
+npm notice Tarball Details
+npm notice name: gh-pull-all
+npm notice version: 1.6.1
+npm notice filename: gh-pull-all-1.6.1.tgz
+npm notice package size: 31.3 kB
+npm notice unpacked size: 119.8 kB
+npm notice shasum: 6dcf83c8a6c26a27d814c0d3e8475461a8e85a28
+npm notice integrity: sha512-ALaJi1EHDMHjW[...]ptGQ1G2gkeL8A==
+npm notice total files: 11
+npm notice
+npm warn publish This command requires you to be logged in to https://registry.npmjs.org/ (dry-run)
+npm error You cannot publish over the previously published versions: 1.6.1.
+npm error A complete log of this run can be found in: /home/box/.npm/_logs/2026-12-25T23_00_02_794Z-debug-0.log

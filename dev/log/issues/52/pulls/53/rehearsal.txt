@@ -1,0 +1,42 @@
+
+added 105 packages, and audited 106 packages in 714ms
+
+found 0 vulnerabilities
+From /tmp/tmp1_7mah6s/origin
+ * branch            main       -> FETCH_HEAD
+Current version: 1.6.1
+
+> gh-pull-all@1.6.1 changeset:version
+> node scripts/changeset-version.mjs
+
+Detected JavaScript package at repository root.
+Running changeset version.
+🦋  All files have been updated. Review them and commit at your leisure
+Synchronizing package-lock.json.
+
+up to date, audited 106 packages in 450ms
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Version files synchronized at 1.6.2.
+new_version=1.6.2
+[main adad046] 1.6.2
+ 5 files changed, 10 insertions(+), 9 deletions(-)
+ delete mode 100644 .changeset/release-verification.md
+version_committed=true
+already_released=false
+commit adad04627e5388af36f36f12d376a28e3c045660
+Author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+Date:   Fri Dec 25 23:08:05 2026 +0000
+
+    1.6.2
+
+ .changeset/release-verification.md | 5 -----
+ CHANGELOG.md                       | 6 ++++++
+ gh-pull-all.mjs                    | 2 +-
+ package-lock.json                  | 4 ++--
+ package.json                       | 2 +-
+ 5 files changed, 10 insertions(+), 9 deletions(-)
+gh-pull-all-1.6.2.tgz: 31433 bytes, 11 files.

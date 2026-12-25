@@ -1,0 +1,1293 @@
+Detect Changes	UNKNOWN STEP	﻿2026-11-06T05:52:35.8055737Z Current runner version: '2.338.2'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8094421Z ##[group]Runner Image Provisioner
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8095844Z Hosted Compute Agent
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8096902Z Version: 20261028.624
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8098154Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8099630Z Build Date: 2026-10-28T21:51:42Z
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8100937Z Worker ID: {48b953db-0713-42f2-bc46-043bbede1fc7}
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8102224Z Region: eastus
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8103241Z Cloud: Azure
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8104223Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8106629Z ##[group]Operating System
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8107871Z Ubuntu
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8108764Z 26.04.1
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8110080Z LTS
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8111050Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8112088Z ##[group]Runner Image
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8113154Z Image: ubuntu-26.04
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8114135Z Version: 20261101.186.1
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8116549Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8119634Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8121380Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8123411Z ##[group]GITHUB_TOKEN Permissions
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8126244Z Contents: read
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8127396Z Metadata: read
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8128357Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8131906Z Secret source: Actions
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8133533Z Cache mode: write
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8134942Z Prepare workflow directory
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8765435Z Prepare all required actions
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:35.8841699Z Getting action download info
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.0304396Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.2346116Z Complete job name: Detect Changes
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3423633Z ##[group]Run actions/checkout@v6
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3424650Z with:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3425106Z   fetch-depth: 0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3425637Z   repository: link-foundation/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3429953Z   token: ***
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3430415Z   ssh-strict: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3430873Z   ssh-user: git
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3431348Z   persist-credentials: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3431850Z   clean: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3432309Z   sparse-checkout-cone-mode: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3432850Z   fetch-tags: false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3433308Z   show-progress: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3433790Z   lfs: false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3434242Z   submodules: false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3434710Z   set-safe-directory: true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3435250Z   allow-unsafe-pr-checkout: false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3436071Z env:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3436506Z   GIT_CONFIG_COUNT: 1
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3437021Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3437618Z   GIT_CONFIG_VALUE_0: main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.3438108Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6800361Z Syncing repository: link-foundation/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6802690Z ##[group]Getting Git version info
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6803815Z Working directory is '/home/runner/work/gh-pull-all/gh-pull-all'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6805128Z [command]/usr/bin/git version
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6840255Z git version 2.56.0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6866787Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6881959Z Temporarily overriding HOME='/home/runner/work/_temp/207ee237-9d4b-48d4-8fa1-8a7d499008c0' before making global git config changes
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6888396Z Adding repository directory to the temporary git global config as a safe directory
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6890273Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6978161Z Deleting the contents of '/home/runner/work/gh-pull-all/gh-pull-all'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6980930Z ##[group]Determining repository object format
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6983784Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6985606Z ##[group]Initializing the repository
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.6989194Z [command]/usr/bin/git init /home/runner/work/gh-pull-all/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7181113Z Initialized empty Git repository in /home/runner/work/gh-pull-all/gh-pull-all/.git/
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7194896Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7291604Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7293142Z ##[group]Disabling automatic garbage collection
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7294774Z [command]/usr/bin/git config --local gc.auto 0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7400231Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7401510Z ##[group]Setting up auth
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7402274Z Removing SSH command configuration
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7407610Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.7460377Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.8621328Z Removing HTTP extra header
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.8628516Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.8666842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.8955860Z Removing includeIf entries pointing to credentials config files
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.8963640Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9000330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9302375Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9345011Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9379965Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9427005Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9460990Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9491064Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9491948Z ##[group]Fetching the repository
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:36.9500671Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3003453Z From https://github.com/link-foundation/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3005773Z  * [new branch]      claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC -> origin/claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3008122Z  * [new branch]      feature/pull-from-default-branch -> origin/feature/pull-from-default-branch
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3010344Z  * [new branch]      feature/switch-to-default-branch -> origin/feature/switch-to-default-branch
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3012263Z  * [new branch]      issue-11-d6268dbd     -> origin/issue-11-d6268dbd
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3013764Z  * [new branch]      issue-15-9852ad1e     -> origin/issue-15-9852ad1e
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3015492Z  * [new branch]      issue-15-e79fcb6a     -> origin/issue-15-e79fcb6a
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3017236Z  * [new branch]      issue-16-ce08fee9     -> origin/issue-16-ce08fee9
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3018773Z  * [new branch]      issue-16-d267fa74     -> origin/issue-16-d267fa74
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3020976Z  * [new branch]      issue-17-082a4ad4     -> origin/issue-17-082a4ad4
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3022481Z  * [new branch]      issue-17-d5b7c4bb     -> origin/issue-17-d5b7c4bb
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3023966Z  * [new branch]      issue-18-159518be     -> origin/issue-18-159518be
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3025967Z  * [new branch]      issue-18-fd060e33     -> origin/issue-18-fd060e33
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3028751Z  * [new branch]      issue-19-880500a5     -> origin/issue-19-880500a5
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3031910Z  * [new branch]      issue-19-a14cab3a     -> origin/issue-19-a14cab3a
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3034740Z  * [new branch]      issue-20-03e07caa     -> origin/issue-20-03e07caa
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3037758Z  * [new branch]      issue-20-3852eeec     -> origin/issue-20-3852eeec
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3040968Z  * [new branch]      issue-3-d2f9bc44      -> origin/issue-3-d2f9bc44
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3043826Z  * [new branch]      issue-3-e4c1a13c      -> origin/issue-3-e4c1a13c
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3046895Z  * [new branch]      issue-35-099980219516 -> origin/issue-35-099980219516
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3049878Z  * [new branch]      issue-38-cd02a821e0d3 -> origin/issue-38-cd02a821e0d3
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3052057Z  * [new branch]      issue-40-5461509fea36 -> origin/issue-40-5461509fea36
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3055485Z  * [new branch]      issue-42-065c709658c4 -> origin/issue-42-065c709658c4
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3058713Z  * [new branch]      issue-44-6177189a4973 -> origin/issue-44-6177189a4973
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3061317Z  * [new branch]      issue-46-f1f5e9d271a0 -> origin/issue-46-f1f5e9d271a0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3064729Z  * [new branch]      issue-48-7f7e0839fc17 -> origin/issue-48-7f7e0839fc17
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3067404Z  * [new branch]      issue-50-a950aaf22469 -> origin/issue-50-a950aaf22469
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3070534Z  * [new branch]      main                  -> origin/main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3072411Z  * [new tag]         v1.4.2                -> v1.4.2
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3074690Z  * [new tag]         v1.4.3                -> v1.4.3
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3076539Z  * [new tag]         v1.5.0                -> v1.5.0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3078253Z  * [new tag]         v1.6.0                -> v1.6.0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3082544Z [command]/usr/bin/git branch --list --remote origin/main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3084444Z   origin/main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3087358Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3099096Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3104892Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3106891Z ##[group]Determining the checkout info
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3109301Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3110969Z [command]/usr/bin/git sparse-checkout disable
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3166921Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3197357Z ##[group]Checking out the ref
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3200638Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3550484Z Reset branch 'main'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3556145Z branch 'main' set up to track 'origin/main'.
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3565564Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3614295Z [command]/usr/bin/git log -1 --format=%H
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3641560Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3916002Z ##[group]Run node scripts/detect-code-changes.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3917925Z ^[[36;1mnode scripts/detect-code-changes.mjs^[[0m
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3974804Z shell: /usr/bin/bash -e {0}
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3976075Z env:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3977004Z   GIT_CONFIG_COUNT: 1
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3978138Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3979627Z   GIT_CONFIG_VALUE_0: main
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.3980761Z ##[endgroup]
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6428165Z Detecting file changes for CI/CD.
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6429743Z 
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6490103Z Comparing HEAD^1 to HEAD.
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6524323Z Changed files:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6526242Z   .changeset/fix-use-m-module-shapes.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6528464Z   README.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6530417Z   demos/ink-list-demo.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6531841Z   docs/case-studies/issue-50/analysis.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6533980Z   docs/case-studies/issue-50/evidence/bun-after-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6536148Z   docs/case-studies/issue-50/evidence/full-suite-after-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6538663Z   docs/case-studies/issue-50/evidence/full-suite-before-flaky-test-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6542081Z   docs/case-studies/issue-50/evidence/ink-demo-after-fix-head.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6544863Z   docs/case-studies/issue-50/evidence/ink-demo-before-fix-use-m-8.16.2.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6547609Z   docs/case-studies/issue-50/evidence/matrix-after-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6550049Z   docs/case-studies/issue-50/evidence/matrix-before-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6552252Z   docs/case-studies/issue-50/evidence/simple-git-publish-times.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6554559Z   docs/case-studies/issue-50/evidence/test-auto-mode-after-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6556979Z   docs/case-studies/issue-50/evidence/test-auto-mode-before-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6559766Z   docs/case-studies/issue-50/evidence/test-file-operations-after-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6562448Z   docs/case-studies/issue-50/evidence/test-file-operations-before-fix.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6565006Z   docs/case-studies/issue-50/evidence/test-use-m-module-shapes.log
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6567336Z   docs/case-studies/issue-50/evidence/use-m-latest-module-shapes.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6569883Z   docs/case-studies/issue-50/evidence/use-m-regression-repro.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6572424Z   docs/case-studies/issue-50/evidence/use-m-version-bisect-yargs-shape.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6574691Z   docs/case-studies/issue-50/issue-comments.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6576531Z   docs/case-studies/issue-50/issue.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6578563Z   docs/case-studies/issue-50/pr-51-conversation-comments.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6581005Z   docs/case-studies/issue-50/pr-51-review-comments.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6583038Z   docs/case-studies/issue-50/pr-51-reviews.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6584743Z   docs/case-studies/issue-50/pr-51.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6586351Z   docs/case-studies/issue-50/screenshot.png
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6588277Z   docs/case-studies/issue-50/use-m/CHANGELOG-v8.16.3-head.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6590879Z   docs/case-studies/issue-50/use-m/npm-publish-times-8.x.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6593448Z   docs/case-studies/issue-50/use-m/src-use.mjs-v8.16.2-to-v8.16.3.diff
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6595542Z   docs/case-studies/issue-50/use-m/tag-dates.txt
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6597390Z   docs/case-studies/issue-50/use-m/upstream-issue-body.md
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6599307Z   docs/case-studies/issue-50/use-m/use-m-issue-47.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6601564Z   docs/case-studies/issue-50/use-m/use-m-issue-60.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6603467Z   docs/case-studies/issue-50/use-m/use-m-issue-72.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6605832Z   docs/case-studies/issue-50/use-m/use-m-pr-48.json
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6608396Z   experiments/issue-50-use-m-regression-repro.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6611061Z   experiments/issue-50-use-m-version-matrix.sh
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6613374Z   experiments/issue-50-yargs-shape.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6615417Z   gh-pull-all.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6617026Z   load-use-m.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6618980Z   tests/test-all.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6620916Z   tests/test-auto-detect.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6622955Z   tests/test-concurrent-processing.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6625189Z   tests/test-file-operations.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6627026Z   tests/test-merge-result.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6628436Z   tests/test-single-repo.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6630794Z   tests/test-switch-to-default.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6632905Z   tests/test-use-m-module-shapes.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6634500Z   version.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6635346Z 
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6636078Z mjs-changed=true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6637298Z shell-changed=true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6638543Z package-changed=false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6640060Z docs-changed=true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6641325Z workflow-changed=false
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6642341Z 
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6643046Z Files considered as code changes:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6644565Z   demos/ink-list-demo.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6645901Z   gh-pull-all.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6647108Z   load-use-m.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6648313Z   tests/test-all.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6649806Z   tests/test-auto-detect.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6651160Z   tests/test-concurrent-processing.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6652743Z   tests/test-file-operations.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6654260Z   tests/test-merge-result.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6655691Z   tests/test-single-repo.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6657115Z   tests/test-switch-to-default.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6658631Z   tests/test-use-m-module-shapes.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6660333Z   version.mjs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6660898Z 
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6661565Z any-code-changed=true
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6662189Z 
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.6662872Z Change detection completed.
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.7082729Z Post job cleanup.
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8135284Z [command]/usr/bin/git version
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8182191Z git version 2.56.0
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8228577Z Temporarily overriding HOME='/home/runner/work/_temp/305f2b0e-aeb8-4a61-8bc4-27c7d1419e33' before making global git config changes
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8234101Z Adding repository directory to the temporary git global config as a safe directory
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8238524Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8280470Z Removing SSH command configuration
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8283352Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8328521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8652514Z Removing HTTP extra header
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8661340Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.8727415Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9094058Z Removing includeIf entries pointing to credentials config files
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9102095Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9133924Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9136892Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9139172Z includeif.gitdir:/github/workspace/.git.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9141464Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9147409Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9172205Z /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9186838Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9230295Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9255559Z /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9267930Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9306825Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9333317Z /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9346442Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9388189Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9414482Z /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9424644Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9461394Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9746166Z Removing credentials config '/home/runner/work/_temp/git-credentials-11c1edf4-8b91-470e-9ca6-61d1a64cd85d.config'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9925719Z Evaluate and set job outputs
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9938846Z Set output 'mjs-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9942082Z Set output 'shell-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9943860Z Set output 'package-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9945312Z Set output 'docs-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9946735Z Set output 'workflow-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9948179Z Set output 'any-code-changed'
+Detect Changes	UNKNOWN STEP	2026-11-06T05:52:37.9950395Z Cleaning up orphan processes
+Test	UNKNOWN STEP	﻿2026-11-06T05:53:01.9668150Z Current runner version: '2.338.2'
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9700246Z ##[group]Runner Image Provisioner
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9701270Z Hosted Compute Agent
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9701895Z Version: 20261028.624
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9702605Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9703382Z Build Date: 2026-10-28T21:51:42Z
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9704076Z Worker ID: {1d349c9e-e2d0-4d60-abe4-35a119f4b1bb}
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9704785Z Region: centralus
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9705503Z Cloud: Azure
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9706098Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9707857Z ##[group]Operating System
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9708532Z Ubuntu
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9709471Z 26.04.1
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9710152Z LTS
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9710705Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9711302Z ##[group]Runner Image
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9711931Z Image: ubuntu-26.04
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9712507Z Version: 20261101.186.1
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9713844Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9715462Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9716445Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9717667Z ##[group]GITHUB_TOKEN Permissions
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9720215Z Contents: read
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9720871Z Metadata: read
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9721524Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9724148Z Secret source: Actions
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9725284Z Cache mode: write
+Test	UNKNOWN STEP	2026-11-06T05:53:01.9726370Z Prepare workflow directory
+Test	UNKNOWN STEP	2026-11-06T05:53:02.0125910Z Prepare all required actions
+Test	UNKNOWN STEP	2026-11-06T05:53:02.0175427Z Getting action download info
+Test	UNKNOWN STEP	2026-11-06T05:53:02.2793026Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Test	UNKNOWN STEP	2026-11-06T05:53:02.4369529Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6025556Z Complete job name: Test
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6933995Z ##[group]Run actions/checkout@v6
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6934948Z with:
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6935398Z   fetch-depth: 0
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6935893Z   repository: link-foundation/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6940039Z   token: ***
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6940492Z   ssh-strict: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6940938Z   ssh-user: git
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6941394Z   persist-credentials: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6941906Z   clean: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6942361Z   sparse-checkout-cone-mode: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6942885Z   fetch-tags: false
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6943331Z   show-progress: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6943776Z   lfs: false
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6944197Z   submodules: false
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6944648Z   set-safe-directory: true
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6945159Z   allow-unsafe-pr-checkout: false
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6945964Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6946393Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6946878Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6947461Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:02.6947942Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:02.9986341Z Syncing repository: link-foundation/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:02.9989549Z ##[group]Getting Git version info
+Test	UNKNOWN STEP	2026-11-06T05:53:02.9990612Z Working directory is '/home/runner/work/gh-pull-all/gh-pull-all'
+Test	UNKNOWN STEP	2026-11-06T05:53:02.9992065Z [command]/usr/bin/git version
+Test	UNKNOWN STEP	2026-11-06T05:53:02.9999762Z git version 2.56.0
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0027258Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0049828Z Temporarily overriding HOME='/home/runner/work/_temp/2b80eab1-85b7-4141-80e1-2ac2e7604d30' before making global git config changes
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0053658Z Adding repository directory to the temporary git global config as a safe directory
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0059371Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0150258Z Deleting the contents of '/home/runner/work/gh-pull-all/gh-pull-all'
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0156582Z ##[group]Determining repository object format
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0159671Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0161395Z ##[group]Initializing the repository
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0167258Z [command]/usr/bin/git init /home/runner/work/gh-pull-all/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0332531Z Initialized empty Git repository in /home/runner/work/gh-pull-all/gh-pull-all/.git/
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0362946Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0425908Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0427608Z ##[group]Disabling automatic garbage collection
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0432400Z [command]/usr/bin/git config --local gc.auto 0
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0476214Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0477838Z ##[group]Setting up auth
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0479459Z Removing SSH command configuration
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0485839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test	UNKNOWN STEP	2026-11-06T05:53:03.0574525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1111406Z Removing HTTP extra header
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1118631Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1156146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1426167Z Removing includeIf entries pointing to credentials config files
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1432964Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1469355Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1752655Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1794093Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1829728Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1867547Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1908650Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1952437Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1954338Z ##[group]Fetching the repository
+Test	UNKNOWN STEP	2026-11-06T05:53:03.1956935Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8492093Z From https://github.com/link-foundation/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8495077Z  * [new branch]      claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC -> origin/claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8497430Z  * [new branch]      feature/pull-from-default-branch -> origin/feature/pull-from-default-branch
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8499508Z  * [new branch]      feature/switch-to-default-branch -> origin/feature/switch-to-default-branch
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8501813Z  * [new branch]      issue-11-d6268dbd     -> origin/issue-11-d6268dbd
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8503336Z  * [new branch]      issue-15-9852ad1e     -> origin/issue-15-9852ad1e
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8504838Z  * [new branch]      issue-15-e79fcb6a     -> origin/issue-15-e79fcb6a
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8506425Z  * [new branch]      issue-16-ce08fee9     -> origin/issue-16-ce08fee9
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8508406Z  * [new branch]      issue-16-d267fa74     -> origin/issue-16-d267fa74
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8510427Z  * [new branch]      issue-17-082a4ad4     -> origin/issue-17-082a4ad4
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8511944Z  * [new branch]      issue-17-d5b7c4bb     -> origin/issue-17-d5b7c4bb
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8513425Z  * [new branch]      issue-18-159518be     -> origin/issue-18-159518be
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8515090Z  * [new branch]      issue-18-fd060e33     -> origin/issue-18-fd060e33
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8516818Z  * [new branch]      issue-19-880500a5     -> origin/issue-19-880500a5
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8518606Z  * [new branch]      issue-19-a14cab3a     -> origin/issue-19-a14cab3a
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8520690Z  * [new branch]      issue-20-03e07caa     -> origin/issue-20-03e07caa
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8522445Z  * [new branch]      issue-20-3852eeec     -> origin/issue-20-3852eeec
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8524246Z  * [new branch]      issue-3-d2f9bc44      -> origin/issue-3-d2f9bc44
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8526038Z  * [new branch]      issue-3-e4c1a13c      -> origin/issue-3-e4c1a13c
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8527990Z  * [new branch]      issue-35-099980219516 -> origin/issue-35-099980219516
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8530347Z  * [new branch]      issue-38-cd02a821e0d3 -> origin/issue-38-cd02a821e0d3
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8532469Z  * [new branch]      issue-40-5461509fea36 -> origin/issue-40-5461509fea36
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8534819Z  * [new branch]      issue-42-065c709658c4 -> origin/issue-42-065c709658c4
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8537146Z  * [new branch]      issue-44-6177189a4973 -> origin/issue-44-6177189a4973
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8539820Z  * [new branch]      issue-46-f1f5e9d271a0 -> origin/issue-46-f1f5e9d271a0
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8543421Z  * [new branch]      issue-48-7f7e0839fc17 -> origin/issue-48-7f7e0839fc17
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8547069Z  * [new branch]      issue-50-a950aaf22469 -> origin/issue-50-a950aaf22469
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8550672Z  * [new branch]      main                  -> origin/main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8552550Z  * [new tag]         v1.4.2                -> v1.4.2
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8554420Z  * [new tag]         v1.4.3                -> v1.4.3
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8556394Z  * [new tag]         v1.5.0                -> v1.5.0
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8558244Z  * [new tag]         v1.6.0                -> v1.6.0
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8562339Z [command]/usr/bin/git branch --list --remote origin/main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8564122Z   origin/main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8567983Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8575227Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8581943Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8584071Z ##[group]Determining the checkout info
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8586912Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8588161Z [command]/usr/bin/git sparse-checkout disable
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8636939Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8666368Z ##[group]Checking out the ref
+Test	UNKNOWN STEP	2026-11-06T05:53:03.8668782Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9034117Z Reset branch 'main'
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9039926Z branch 'main' set up to track 'origin/main'.
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9048357Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9092681Z [command]/usr/bin/git log -1 --format=%H
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9117960Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9515376Z ##[group]Run actions/setup-node@v6
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9516591Z with:
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9517467Z   node-version: 24.x
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9518457Z   check-latest: false
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9528416Z   token: ***
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9529484Z   package-manager-cache: true
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9530573Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9531467Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9532510Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9533742Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:03.9534782Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:04.1140999Z Found in cache @ /opt/hostedtoolcache/node/24.22.2/x64
+Test	UNKNOWN STEP	2026-11-06T05:53:04.1143595Z ##[group]Environment details
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5571805Z node: v24.22.2
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5572407Z npm: 11.19.1
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5572849Z yarn: 1.22.22
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5573893Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5729731Z ##[group]Run npm install
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5730148Z ^[[36;1mnpm install^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5792090Z shell: /usr/bin/bash -e {0}
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5792417Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5792663Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5792957Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5793282Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:04.5793564Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2117318Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2128128Z added 101 packages, and audited 102 packages in 2s
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2128753Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2129357Z 11 packages are looking for funding
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2129953Z   run `npm fund` for details
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2156230Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2156557Z 1 high severity vulnerability
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2156932Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2157257Z To address all issues, run:
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2157769Z   npm audit fix
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2158029Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2158279Z Run `npm audit` for details.
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2644208Z ##[group]Run npm run check:syntax
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2644543Z ^[[36;1mnpm run check:syntax^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2697636Z shell: /usr/bin/bash -e {0}
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2697887Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2698077Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2698321Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2698600Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:06.2698823Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:06.3758254Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.3758895Z > gh-pull-all@1.6.0 check:syntax
+Test	UNKNOWN STEP	2026-11-06T05:53:06.3759600Z > bash scripts/check-mjs-syntax.sh
+Test	UNKNOWN STEP	2026-11-06T05:53:06.3759815Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:06.3854199Z Checking syntax: auto-detect.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.4140920Z Checking syntax: demos/demo-progress-bar.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.4478653Z Checking syntax: demos/demonstrate-bug.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.4731211Z Checking syntax: demos/ink-list-demo.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.4984654Z Checking syntax: demos/terminal-simulator.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.5225632Z Checking syntax: docs/case-studies/issue-42/templates/csharp-detect-code-changes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.5481790Z Checking syntax: docs/case-studies/issue-42/templates/js-detect-code-changes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.5726447Z Checking syntax: docs/case-studies/issue-44/templates/csharp-version-and-commit.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.5971432Z Checking syntax: docs/case-studies/issue-44/templates/csharp-version-and-commit.test.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.6215522Z Checking syntax: docs/case-studies/issue-44/templates/js-changeset-version.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.6459555Z Checking syntax: docs/case-studies/issue-44/templates/js-version-and-commit.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.6723925Z Checking syntax: experiments/git-init-default-branch-env.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.6980865Z Checking syntax: experiments/issue-48-worktree-pull-reproduction.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.7213682Z Checking syntax: experiments/issue-50-use-m-regression-repro.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.7447680Z Checking syntax: experiments/issue-50-yargs-shape.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.7689165Z Checking syntax: experiments/use-m-loader-failure.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.7923469Z Checking syntax: fork-sync.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.8158855Z Checking syntax: gh-pull-all.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.8402634Z Checking syntax: git-worktrees.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.8625571Z Checking syntax: github-repositories.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.8869806Z Checking syntax: help-text.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.9109419Z Checking syntax: load-use-m.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.9337299Z Checking syntax: scripts/changeset-version.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.9586095Z Checking syntax: scripts/check-changesets.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:06.9819093Z Checking syntax: scripts/check-release-needed.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.0051951Z Checking syntax: scripts/check-version.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.0279722Z Checking syntax: scripts/create-github-release.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.0513669Z Checking syntax: scripts/detect-code-changes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.0752098Z Checking syntax: scripts/js-paths.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.0999958Z Checking syntax: scripts/merge-changesets.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.1232128Z Checking syntax: scripts/package-info.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.1469230Z Checking syntax: scripts/publish-to-npm.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.1703568Z Checking syntax: scripts/setup-npm.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.1936624Z Checking syntax: scripts/smoke-test-package.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.2176665Z Checking syntax: scripts/validate-changeset.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.2408495Z Checking syntax: scripts/version-and-commit.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.2635908Z Checking syntax: status-display.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.2858675Z Checking syntax: tests/common-test-utils.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.3102568Z Checking syntax: tests/core-functions.test.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.3350208Z Checking syntax: tests/test-all.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.3589377Z Checking syntax: tests/test-auto-detect.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.3821267Z Checking syntax: tests/test-auto-mode.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.4054728Z Checking syntax: tests/test-changesets.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.4290387Z Checking syntax: tests/test-cli-simple.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.4525828Z Checking syntax: tests/test-concurrent-processing.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.4775118Z Checking syntax: tests/test-detect-code-changes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.5013878Z Checking syntax: tests/test-empty-repository.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.5252154Z Checking syntax: tests/test-error-handling.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.5486190Z Checking syntax: tests/test-error-message-display.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.5774051Z Checking syntax: tests/test-file-line-limits.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.6024734Z Checking syntax: tests/test-file-operations.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.6256942Z Checking syntax: tests/test-fixed-rendering.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.6486965Z Checking syntax: tests/test-gh-cli.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.6714442Z Checking syntax: tests/test-github-api.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.6954216Z Checking syntax: tests/test-help.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.7206283Z Checking syntax: tests/test-integration-fast.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.7441019Z Checking syntax: tests/test-integration-slow.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.7692396Z Checking syntax: tests/test-issue-11-integration.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.7927023Z Checking syntax: tests/test-line-padding.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.8145428Z Checking syntax: tests/test-merge-result.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.8379302Z Checking syntax: tests/test-multithread-live.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.8611051Z Checking syntax: tests/test-multithread-no-live.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.8866142Z Checking syntax: tests/test-parallel.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.9107509Z Checking syntax: tests/test-progress-bar.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.9355140Z Checking syntax: tests/test-pull-changes-to-fork-cli.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.9610264Z Checking syntax: tests/test-release-workflow.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:07.9846161Z Checking syntax: tests/test-single-repo.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.0074109Z Checking syntax: tests/test-single-thread.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.0325189Z Checking syntax: tests/test-sorting.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.0582429Z Checking syntax: tests/test-status-display.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.0832178Z Checking syntax: tests/test-switch-to-default-cli.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.1060327Z Checking syntax: tests/test-switch-to-default-pull.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.1303743Z Checking syntax: tests/test-switch-to-default.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.1551858Z Checking syntax: tests/test-terminal-output.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.1807533Z Checking syntax: tests/test-terminal-rendering.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.2044013Z Checking syntax: tests/test-terminal-width.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.2290913Z Checking syntax: tests/test-threading.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.2519496Z Checking syntax: tests/test-uncommitted-changes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.2760852Z Checking syntax: tests/test-use-m-loader.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.3031824Z Checking syntax: tests/test-use-m-module-shapes.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.3272405Z Checking syntax: tests/test-version-and-commit.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.3506751Z Checking syntax: tests/test-version.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.3734261Z Checking syntax: tests/test-windowed-display.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.3983470Z Checking syntax: tests/test-worktrees.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4216790Z Checking syntax: version.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4569616Z ##[group]Run npm run check:line-limits
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4570190Z ^[[36;1mnpm run check:line-limits^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4618644Z shell: /usr/bin/bash -e {0}
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4618890Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4619191Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4619431Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4619699Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:08.4619928Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5607120Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5607788Z > gh-pull-all@1.6.0 check:line-limits
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5608569Z > bash scripts/check-file-line-limits.sh
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5609211Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5664315Z Checking that JavaScript and Markdown files are under 1500 lines...
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5807484Z ./demos/terminal-simulator.mjs: 318 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5856246Z ./demos/demonstrate-bug.mjs: 91 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5902022Z ./demos/demo-progress-bar.mjs: 84 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5947392Z ./demos/ink-list-demo.mjs: 248 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.5991804Z ./gh-pull-all.mjs: 1064 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6036267Z ./version.mjs: 126 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6080607Z ./CHANGELOG.md: 29 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6125065Z ./help-text.mjs: 62 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6164666Z ./fork-sync.mjs: 246 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6202191Z ./auto-detect.mjs: 365 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6238089Z ./tests/test-line-padding.mjs: 132 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6274820Z ./tests/test-uncommitted-changes.mjs: 223 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6311482Z ./tests/test-multithread-live.mjs: 94 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6347618Z ./tests/test-use-m-module-shapes.mjs: 231 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6383948Z ./tests/test-changesets.mjs: 86 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6420185Z ./tests/test-github-api.mjs: 133 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6455636Z ./tests/test-version.mjs: 53 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6492083Z ./tests/test-merge-result.mjs: 84 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6528545Z ./tests/test-terminal-output.mjs: 72 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6564750Z ./tests/test-all.mjs: 239 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6600494Z ./tests/test-empty-repository.mjs: 204 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6636581Z ./tests/test-integration-fast.mjs: 134 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6672697Z ./tests/test-help.mjs: 39 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6708677Z ./tests/test-cli-simple.mjs: 108 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6748117Z ./tests/test-auto-mode.mjs: 147 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6784866Z ./tests/test-switch-to-default-cli.mjs: 145 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6821125Z ./tests/test-fixed-rendering.mjs: 151 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6857250Z ./tests/test-single-thread.mjs: 81 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6893485Z ./tests/test-worktrees.mjs: 294 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6930041Z ./tests/test-terminal-width.mjs: 139 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.6965492Z ./tests/test-threading.mjs: 100 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7001559Z ./tests/core-functions.test.mjs: 132 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7041465Z ./tests/test-error-message-display.mjs: 120 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7085909Z ./tests/common-test-utils.mjs: 244 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7123669Z ./tests/test-error-handling.mjs: 122 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7161465Z ./tests/test-switch-to-default.mjs: 216 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7197907Z ./tests/test-file-operations.mjs: 127 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7234581Z ./tests/test-progress-bar.mjs: 165 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7271124Z ./tests/test-single-repo.mjs: 62 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7307079Z ./tests/test-multithread-no-live.mjs: 102 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7342643Z ./tests/test-detect-code-changes.mjs: 106 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7378152Z ./tests/test-pull-changes-to-fork-cli.mjs: 265 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7413514Z ./tests/test-gh-cli.mjs: 135 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7449728Z ./tests/test-release-workflow.mjs: 111 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7484912Z ./tests/test-status-display.mjs: 68 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7520837Z ./tests/test-file-line-limits.mjs: 100 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7555812Z ./tests/test-issue-11-integration.mjs: 267 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7591078Z ./tests/test-parallel.mjs: 153 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7626403Z ./tests/test-use-m-loader.mjs: 173 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7661453Z ./tests/test-terminal-rendering.mjs: 424 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7696808Z ./tests/test-version-and-commit.mjs: 101 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7732238Z ./tests/test-concurrent-processing.mjs: 129 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7767514Z ./tests/test-switch-to-default-pull.mjs: 261 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7803046Z ./tests/test-integration-slow.mjs: 234 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7837900Z ./tests/test-auto-detect.mjs: 121 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7873082Z ./tests/test-windowed-display.mjs: 44 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7907922Z ./tests/test-sorting.mjs: 39 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7943165Z ./README.md: 323 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.7979182Z ./experiments/git-init-default-branch-env.mjs: 56 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8014896Z ./experiments/issue-50-yargs-shape.mjs: 19 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8050753Z ./experiments/issue-50-use-m-regression-repro.mjs: 41 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8086468Z ./experiments/issue-48-worktree-pull-reproduction.mjs: 107 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8122289Z ./experiments/use-m-loader-failure.mjs: 35 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8157838Z ./scripts/merge-changesets.mjs: 61 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8193513Z ./scripts/version-and-commit.mjs: 128 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8228769Z ./scripts/changeset-version.mjs: 39 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8264671Z ./scripts/detect-code-changes.mjs: 137 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8300286Z ./scripts/setup-npm.mjs: 93 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8335846Z ./scripts/create-github-release.mjs: 91 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8371524Z ./scripts/check-changesets.mjs: 51 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8406890Z ./scripts/publish-to-npm.mjs: 96 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8442569Z ./scripts/validate-changeset.mjs: 139 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8477755Z ./scripts/package-info.mjs: 54 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8514009Z ./scripts/smoke-test-package.mjs: 60 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8549459Z ./scripts/js-paths.mjs: 70 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8585064Z ./scripts/check-release-needed.mjs: 48 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8627861Z ./scripts/check-version.mjs: 47 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8666589Z ./docs/case-studies/issue-48/analysis.md: 131 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8702065Z ./docs/case-studies/issue-44/analysis.md: 138 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8738182Z ./docs/case-studies/issue-44/templates/js-changeset-version.mjs: 75 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8774900Z ./docs/case-studies/issue-44/templates/js-workflow-reliability.test.js: 265 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8810784Z ./docs/case-studies/issue-44/templates/csharp-version-and-commit.mjs: 433 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8846385Z ./docs/case-studies/issue-44/templates/csharp-version-and-commit.test.mjs: 197 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8882460Z ./docs/case-studies/issue-44/templates/js-version-and-commit.mjs: 284 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8917748Z ./docs/case-studies/issue-46/analysis.md: 147 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8953706Z ./docs/case-studies/issue-46/template-checkout-warning-issue.md: 47 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.8990862Z ./docs/case-studies/issue-50/analysis.md: 205 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9027158Z ./docs/case-studies/issue-50/use-m/upstream-issue-body.md: 116 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9063639Z ./docs/case-studies/issue-50/use-m/CHANGELOG-v8.16.3-head.md: 30 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9102654Z ./docs/case-studies/issue-42/analysis.md: 176 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9145889Z ./docs/case-studies/issue-42/templates/csharp-detect-code-changes.mjs: 222 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9189901Z ./docs/case-studies/issue-42/templates/js-detect-code-changes.mjs: 171 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9232721Z ./docs/case-studies/issue-40/template-comparison-2026-06-25.md: 36 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9277336Z ./docs/case-studies/issue-40/analysis.md: 206 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9314283Z ./docs/case-studies/issue-38/analysis.md: 47 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9350305Z ./.changeset/README.md: 5 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9387723Z ./.changeset/fix-use-m-module-shapes.md: 5 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9423920Z ./git-worktrees.mjs: 278 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9459591Z ./status-display.mjs: 522 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9495621Z ./github-repositories.mjs: 168 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9531768Z ./load-use-m.mjs: 234 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9532083Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9532531Z Checking that GitHub workflow files are under 1500 lines...
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9583559Z .github/workflows/release.yml: 205 lines
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9583806Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9584567Z All checked files are within the 1500 line limit!
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9689776Z ##[group]Run npm run test:ci
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9690219Z ^[[36;1mnpm run test:ci^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9738788Z shell: /usr/bin/bash -e {0}
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9739239Z env:
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9739428Z   GIT_CONFIG_COUNT: 1
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9739659Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9739924Z   GIT_CONFIG_VALUE_0: main
+Test	UNKNOWN STEP	2026-11-06T05:53:08.9740147Z ##[endgroup]
+Test	UNKNOWN STEP	2026-11-06T05:53:09.0714646Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:09.0715228Z > gh-pull-all@1.6.0 test:ci
+Test	UNKNOWN STEP	2026-11-06T05:53:09.0715789Z > node tests/test-all.mjs
+Test	UNKNOWN STEP	2026-11-06T05:53:09.0716015Z 
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4203723Z ^[[34m^[[1m🧪 GH-Pull-All Test Suite^[[0m^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4212359Z ^[[36mRunning 42 test suites...^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4213649Z ^[[33m⚡ Running fast tests only (use --include-slow to include slow integration tests)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4225384Z ^[[36mFound test files: test-auto-detect.mjs, test-auto-mode.mjs, test-changesets.mjs, test-cli-simple.mjs, test-concurrent-processing.mjs, test-detect-code-changes.mjs, test-empty-repository.mjs, test-error-handling.mjs, test-error-message-display.mjs, test-file-line-limits.mjs, test-file-operations.mjs, test-fixed-rendering.mjs, test-gh-cli.mjs, test-github-api.mjs, test-help.mjs, test-integration-fast.mjs, test-line-padding.mjs, test-merge-result.mjs, test-multithread-live.mjs, test-multithread-no-live.mjs, test-parallel.mjs, test-progress-bar.mjs, test-pull-changes-to-fork-cli.mjs, test-release-workflow.mjs, test-single-repo.mjs, test-single-thread.mjs, test-sorting.mjs, test-status-display.mjs, test-switch-to-default-cli.mjs, test-switch-to-default-pull.mjs, test-switch-to-default.mjs, test-terminal-output.mjs, test-terminal-rendering.mjs, test-terminal-width.mjs, test-threading.mjs, test-uncommitted-changes.mjs, test-use-m-loader.mjs, test-use-m-module-shapes.mjs, test-version-and-commit.mjs, test-version.mjs, test-windowed-display.mjs, test-worktrees.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4234278Z ^[[2m────────────────────────────────────────────────────────────────────────────────^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4234902Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4235299Z 🔍 Running: Auto Detect^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4235860Z ^[[2m   File: test-auto-detect.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:09.4236746Z ^[[2m   Tests GitHub owner parsing and local repository owner detection^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:11.3069135Z ^[[32m✅ Auto Detect passed (1.9s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:11.3069722Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:11.3070167Z 🔍 Running: Auto Mode^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:11.3070886Z ^[[2m   File: test-auto-mode.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:11.3071941Z ^[[2m   Tests default auto mode with local git repositories and directory fallback^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.8739586Z ^[[32m✅ Auto Mode passed (4.6s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.8740049Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.8740516Z 🔍 Running: Changesets^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.8740962Z ^[[2m   File: test-changesets.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.8741568Z ^[[2m   Tests changeset validation and release metadata scripts^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.9860651Z ^[[32m✅ Changesets passed (0.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.9861335Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.9861862Z 🔍 Running: Cli Simple^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.9862560Z ^[[2m   File: test-cli-simple.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:15.9863546Z ^[[2m   Tests basic CLI functionality and argument parsing^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:16.4350294Z ^[[32m✅ Cli Simple passed (0.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:16.4351110Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:16.4351825Z 🔍 Running: Concurrent Processing^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:16.4352764Z ^[[2m   File: test-concurrent-processing.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:16.4354390Z ^[[2m   Tests concurrent repository processing with worker pool pattern^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.1162727Z ^[[32m✅ Concurrent Processing passed (3.7s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.1163332Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.1163963Z 🔍 Running: Detect Code Changes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.1164778Z ^[[2m   File: test-detect-code-changes.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.1165361Z ^[[2m   Tests CI change detection for code and non-code commits^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.3972354Z ^[[32m✅ Detect Code Changes passed (0.3s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.3973738Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.3974435Z 🔍 Running: Empty Repository^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.3975333Z ^[[2m   File: test-empty-repository.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:20.3976728Z ^[[2m   Tests empty repository pull handling and first default branch detection^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:26.1688199Z ^[[32m✅ Empty Repository passed (5.8s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:26.1688813Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:26.1689383Z 🔍 Running: Error Handling^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:26.1689898Z ^[[2m   File: test-error-handling.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:26.1690491Z ^[[2m   Tests error numbering system and error list display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:56.1725434Z ^[[32m✅ Error Handling passed (30.0s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:56.1725810Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:53:56.1726166Z 🔍 Running: Error Message Display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:56.1726646Z ^[[2m   File: test-error-message-display.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:53:56.1727004Z ^[[2m   Test suite^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.2250959Z ^[[32m✅ Error Message Display passed (28.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.2251774Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.2252407Z 🔍 Running: File Line Limits^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.2253244Z ^[[2m   File: test-file-line-limits.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.2254285Z ^[[2m   Tests CI line-limit warnings and hard failures^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.3064981Z ^[[32m✅ File Line Limits passed (0.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.3066171Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.3066951Z 🔍 Running: File Operations^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.3067396Z ^[[2m   File: test-file-operations.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:24.3067968Z ^[[2m   Tests file system operations and directory handling^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.0726913Z ^[[32m✅ File Operations passed (1.8s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.0727510Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.0728028Z 🔍 Running: Fixed Rendering^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.0728706Z ^[[2m   File: test-fixed-rendering.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.0729811Z ^[[2m   Tests fixed terminal rendering functionality^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.1960498Z ^[[32m✅ Fixed Rendering passed (0.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.1961172Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.1961563Z 🔍 Running: Gh Cli^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.1961958Z ^[[2m   File: test-gh-cli.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.1962464Z ^[[2m   Tests GitHub CLI integration and fallback behavior^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.8621491Z ^[[32m✅ Gh Cli passed (0.7s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.8622032Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.8622485Z 🔍 Running: Github Api^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.8623077Z ^[[2m   File: test-github-api.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:26.8623885Z ^[[2m   Tests GitHub API integration and error handling^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.4973876Z ^[[32m✅ Github Api passed (4.6s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.4974436Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.4974869Z 🔍 Running: Help^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.4975406Z ^[[2m   File: test-help.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.4976255Z ^[[2m   Tests complete --help output and validation bypass behavior^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.6368288Z ^[[32m✅ Help passed (0.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.6368868Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.6369607Z 🔍 Running: Integration Fast^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.6370287Z ^[[2m   File: test-integration-fast.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:31.6371185Z ^[[2m   Tests core CLI behavior with local mock repositories^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:53.2242754Z ^[[32m✅ Integration Fast passed (21.6s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:53.2243129Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:53.2243407Z 🔍 Running: Line Padding^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:53.2243775Z ^[[2m   File: test-line-padding.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:53.2244428Z ^[[2m   Tests line padding to prevent truncation issues like "Successfully pulledes..."^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:59.2867044Z ^[[32m✅ Line Padding passed (6.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:59.2867756Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:54:59.2868050Z 🔍 Running: Merge Result^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:59.2868410Z ^[[2m   File: test-merge-result.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:54:59.2868719Z ^[[2m   Test suite^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:00.2420368Z ^[[32m✅ Merge Result passed (1.0s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:00.2420716Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:00.2421020Z 🔍 Running: Multithread Live^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:00.2421415Z ^[[2m   File: test-multithread-live.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:00.2421891Z ^[[2m   Tests multi-thread mode with live in-place updates^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:17.9681689Z ^[[32m✅ Multithread Live passed (17.7s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:17.9682095Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:17.9682425Z 🔍 Running: Multithread No Live^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:17.9682833Z ^[[2m   File: test-multithread-no-live.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:17.9683338Z ^[[2m   Tests multi-thread mode with append-only final status^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:37.7897596Z ^[[32m✅ Multithread No Live passed (19.8s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:37.7898237Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:37.7898781Z 🔍 Running: Parallel^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:37.7900162Z ^[[2m   File: test-parallel.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:37.7901057Z ^[[2m   Tests parallel processing functionality^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.1836994Z ^[[32m✅ Parallel passed (3.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.1838123Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.1838605Z 🔍 Running: Progress Bar^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.1839435Z ^[[2m   File: test-progress-bar.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.1840246Z ^[[2m   Tests progress bar functionality and display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.5715202Z ^[[32m✅ Progress Bar passed (0.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.5715817Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.5716304Z 🔍 Running: Pull Changes To Fork Cli^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.5717080Z ^[[2m   File: test-pull-changes-to-fork-cli.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:41.5718255Z ^[[2m   Tests --pull-changes-to-fork CLI validation and fork upstream synchronization^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.4997050Z ^[[32m✅ Pull Changes To Fork Cli passed (2.9s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.4997669Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.4998181Z 🔍 Running: Release Workflow^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.4998892Z ^[[2m   File: test-release-workflow.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.4999731Z ^[[2m   Test suite^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.5341609Z ^[[32m✅ Release Workflow passed (0.0s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.5342008Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.5342311Z 🔍 Running: Single Repo^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.5342701Z ^[[2m   File: test-single-repo.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:44.5343048Z ^[[2m   Test suite^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:45.1788363Z ^[[32m✅ Single Repo passed (0.6s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:45.1789161Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:55:45.1789718Z 🔍 Running: Single Thread^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:45.1790382Z ^[[2m   File: test-single-thread.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:55:45.1791456Z ^[[2m   Tests single-thread mode with live updates and append-only behavior^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.3301266Z ^[[32m✅ Single Thread passed (56.2s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.3301665Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.3301975Z 🔍 Running: Sorting^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.3302352Z ^[[2m   File: test-sorting.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.3302843Z ^[[2m   Tests alphabetical sorting of repositories^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.4073398Z ^[[32m✅ Sorting passed (0.1s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.4073749Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.4074052Z 🔍 Running: Status Display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.4074428Z ^[[2m   File: test-status-display.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:41.4074749Z ^[[2m   Test suite^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:42.1650945Z ^[[32m✅ Status Display passed (0.8s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:42.1651528Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:42.1652067Z 🔍 Running: Switch To Default Cli^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:42.1652787Z ^[[2m   File: test-switch-to-default-cli.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:42.1653903Z ^[[2m   Tests CLI argument validation and help text for --switch-to-default option^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:44.6940530Z ^[[32m✅ Switch To Default Cli passed (2.5s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:44.6940911Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:44.6941245Z 🔍 Running: Switch To Default Pull^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:44.6941677Z ^[[2m   File: test-switch-to-default-pull.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:44.6942310Z ^[[2m   Tests --switch-to-default fetches before switching and pulls after switching^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:48.1189896Z ^[[32m✅ Switch To Default Pull passed (3.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:48.1190310Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:48.1190626Z 🔍 Running: Switch To Default^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:48.1191010Z ^[[2m   File: test-switch-to-default.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:48.1191654Z ^[[2m   Tests --switch-to-default functionality for switching repositories to default branch^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:50.1303930Z ^[[32m✅ Switch To Default passed (2.0s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:50.1304335Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:50.1304681Z 🔍 Running: Terminal Output^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:50.1305501Z ^[[2m   File: test-terminal-output.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:50.1306041Z ^[[2m   Tests terminal output formatting and colors^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:52.6733549Z ^[[32m✅ Terminal Output passed (2.5s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:52.6734184Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:52.6734753Z 🔍 Running: Terminal Rendering^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:52.6735606Z ^[[2m   File: test-terminal-rendering.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:52.6736625Z ^[[2m   Tests terminal rendering output and formatting^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:53.4707567Z ^[[32m✅ Terminal Rendering passed (0.8s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:53.4707927Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:56:53.4708223Z 🔍 Running: Terminal Width^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:53.4708594Z ^[[2m   File: test-terminal-width.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:56:53.4709325Z ^[[2m   Tests terminal width handling and message truncation^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:24.8867349Z ^[[32m✅ Terminal Width passed (31.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:24.8867713Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:24.8867981Z 🔍 Running: Threading^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:24.8868360Z ^[[2m   File: test-threading.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:24.8868781Z ^[[2m   Tests threading and concurrency management^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:30.2304626Z ^[[32m✅ Threading passed (5.3s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:30.2305060Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:30.2305389Z 🔍 Running: Uncommitted Changes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:30.2305806Z ^[[2m   File: test-uncommitted-changes.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:30.2306324Z ^[[2m   Tests handling of repositories with uncommitted changes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.5502759Z ^[[32m✅ Uncommitted Changes passed (2.3s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.5503334Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.5503777Z 🔍 Running: Use M Loader^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.5504364Z ^[[2m   File: test-use-m-loader.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.5505356Z ^[[2m   Tests robust use-m loading with CDN fallback and clear errors (issue #35)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.9620162Z ^[[32m✅ Use M Loader passed (0.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.9620743Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.9622264Z 🔍 Running: Use M Module Shapes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.9622992Z ^[[2m   File: test-use-m-module-shapes.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:32.9624054Z ^[[2m   Tests module-shape interop for every value use-m returns (issue #50)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.3962009Z ^[[32m✅ Use M Module Shapes passed (1.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.3962618Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.3963127Z 🔍 Running: Version And Commit^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.3963798Z ^[[2m   File: test-version-and-commit.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.3964752Z ^[[2m   Tests release version commit behavior against a local Git remote^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.7760715Z ^[[32m✅ Version And Commit passed (0.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.7761306Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.7761734Z 🔍 Running: Version^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.7762287Z ^[[2m   File: test-version.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.7763249Z ^[[2m   Tests --version output and fallback behavior without package metadata^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.9447885Z ^[[32m✅ Version passed (0.2s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.9448470Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.9449363Z 🔍 Running: Windowed Display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.9450106Z ^[[2m   File: test-windowed-display.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:34.9450970Z ^[[2m   Tests windowed display mode for terminal output^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:36.3544778Z ^[[32m✅ Windowed Display passed (1.4s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:36.3545390Z ^[[36m
+Test	UNKNOWN STEP	2026-11-06T05:57:36.3545869Z 🔍 Running: Worktrees^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:36.3546519Z ^[[2m   File: test-worktrees.mjs^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:36.3547632Z ^[[2m   Tests git worktree support: pulling, delete safety and --no-worktrees opt-out^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6250264Z ^[[32m✅ Worktrees passed (12.3s)^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6250935Z ^[[2m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6251736Z ────────────────────────────────────────────────────────────────────────────────^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6252350Z ^[[34m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6252838Z ^[[1m📊 Test Suite Summary^[[0m^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6253427Z ^[[32m✅ Passed: 42/42 tests^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6254041Z ^[[34m⏱️  Total time: 279.2s^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6254494Z ^[[32m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6255385Z 🎉 All tests passed! The gh-pull-all.mjs implementation is working correctly.^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6258761Z ^[[35m✨ Features validated across all test suites:^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6260264Z ^[[35m   • Single-thread and multi-thread modes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6261081Z ^[[35m   • Live updates and append-only display modes^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6261869Z ^[[35m   • Error numbering and error list display^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6262676Z ^[[35m   • Terminal width handling and message truncation^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6263501Z ^[[35m   • Uncommitted changes detection and handling^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6264388Z ^[[35m   • GitHub CLI integration with extended API limits^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6265254Z ^[[35m   • GitHub API error handling and network resilience^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6266076Z ^[[35m   • File operations and directory management^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6266816Z ^[[35m   • CLI argument parsing and validation^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6267522Z ^[[35m   • Parallel processing and threading^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6268241Z ^[[35m   • Terminal output formatting and colors^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6269338Z ^[[35m   • Proper cleanup of cross-platform temporary directories^[[0m
+Test	UNKNOWN STEP	2026-11-06T05:57:48.6553334Z Post job cleanup.
+Test	UNKNOWN STEP	2026-11-06T05:57:48.7983499Z Post job cleanup.
+Test	UNKNOWN STEP	2026-11-06T05:57:48.8922545Z [command]/usr/bin/git version
+Test	UNKNOWN STEP	2026-11-06T05:57:48.8971897Z git version 2.56.0
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9013760Z Temporarily overriding HOME='/home/runner/work/_temp/de5a5036-9c71-4726-82a9-8369c3f5dc71' before making global git config changes
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9015309Z Adding repository directory to the temporary git global config as a safe directory
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9019074Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9057118Z Removing SSH command configuration
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9065442Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9110508Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9433979Z Removing HTTP extra header
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9458211Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9518226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9869352Z Removing includeIf entries pointing to credentials config files
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9879727Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9911180Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9911843Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9912396Z includeif.gitdir:/github/workspace/.git.path
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9912840Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9923778Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9949268Z /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:48.9960996Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0000557Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0027062Z /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0039781Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0076593Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0100498Z /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0110677Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0144654Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0167850Z /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0177707Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0213903Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0502050Z Removing credentials config '/home/runner/work/_temp/git-credentials-4656d639-26a8-4fe5-a47c-f0ab39d5e6ad.config'
+Test	UNKNOWN STEP	2026-11-06T05:57:49.0712153Z Cleaning up orphan processes
+Release	UNKNOWN STEP	﻿2026-11-06T05:57:54.7326500Z Current runner version: '2.338.2'
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7350509Z ##[group]Runner Image Provisioner
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7351509Z Hosted Compute Agent
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7352141Z Version: 20261028.624
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7352825Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7353604Z Build Date: 2026-10-28T21:51:42Z
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7354326Z Worker ID: {79e67bc1-fdfe-4f37-a41f-15ccbc46ddcb}
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7355114Z Region: westus
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7355705Z Cloud: Azure
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7356276Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7358018Z ##[group]Operating System
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7358722Z Ubuntu
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7359339Z 26.04.1
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7359848Z LTS
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7360382Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7361050Z ##[group]Runner Image
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7361698Z Image: ubuntu-26.04
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7362333Z Version: 20261101.186.1
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7363592Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261101.186/images/ubuntu/Ubuntu2604-Readme.md
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7365197Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261101.186
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7366207Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7367741Z ##[group]GITHUB_TOKEN Permissions
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7369621Z Contents: write
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7370377Z Metadata: read
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7370989Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7373101Z Secret source: Actions
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7374099Z Cache mode: write
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7375097Z Prepare workflow directory
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7772958Z Prepare all required actions
+Release	UNKNOWN STEP	2026-11-06T05:57:54.7821562Z Getting action download info
+Release	UNKNOWN STEP	2026-11-06T05:57:55.1341363Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Release	UNKNOWN STEP	2026-11-06T05:57:55.2581920Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+Release	UNKNOWN STEP	2026-11-06T05:57:55.4230795Z Complete job name: Release
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5122522Z ##[group]Run actions/checkout@v6
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5123426Z with:
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5123861Z   fetch-depth: 0
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5124357Z   repository: link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5128289Z   token: ***
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5128726Z   ssh-strict: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5129163Z   ssh-user: git
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5129605Z   persist-credentials: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5130098Z   clean: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5130547Z   sparse-checkout-cone-mode: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5131066Z   fetch-tags: false
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5131518Z   show-progress: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5131963Z   lfs: false
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5132423Z   submodules: false
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5132869Z   set-safe-directory: true
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5133376Z   allow-unsafe-pr-checkout: false
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5134142Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5134562Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5135054Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5135639Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:55.5136111Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7836058Z Syncing repository: link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7839224Z ##[group]Getting Git version info
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7840688Z Working directory is '/home/runner/work/gh-pull-all/gh-pull-all'
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7843031Z [command]/usr/bin/git version
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7879563Z git version 2.56.0
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7917328Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7925253Z Temporarily overriding HOME='/home/runner/work/_temp/592edcd9-0b2e-4cad-86a6-b4e0f46e4fe2' before making global git config changes
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7928658Z Adding repository directory to the temporary git global config as a safe directory
+Release	UNKNOWN STEP	2026-11-06T05:57:55.7930976Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8090994Z Deleting the contents of '/home/runner/work/gh-pull-all/gh-pull-all'
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8108858Z ##[group]Determining repository object format
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8138546Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8168916Z ##[group]Initializing the repository
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8199277Z [command]/usr/bin/git init /home/runner/work/gh-pull-all/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8653376Z Initialized empty Git repository in /home/runner/work/gh-pull-all/gh-pull-all/.git/
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8699723Z [command]/usr/bin/git remote add origin https://github.com/link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8758406Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8759283Z ##[group]Disabling automatic garbage collection
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8763185Z [command]/usr/bin/git config --local gc.auto 0
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8799585Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8800969Z ##[group]Setting up auth
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8801931Z Removing SSH command configuration
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8807888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Release	UNKNOWN STEP	2026-11-06T05:57:55.8848527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9289980Z Removing HTTP extra header
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9298039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9333553Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9619675Z Removing includeIf entries pointing to credentials config files
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9627954Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9667945Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9948940Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Release	UNKNOWN STEP	2026-11-06T05:57:55.9988442Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0030238Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0065412Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0097729Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0126700Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0127823Z ##[group]Fetching the repository
+Release	UNKNOWN STEP	2026-11-06T05:57:56.0134798Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5979191Z From https://github.com/link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5982896Z  * [new branch]      claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC -> origin/claude/code-review-and-issues-013TdwapjQt3vkShfG4xjAWC
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5987306Z  * [new branch]      feature/pull-from-default-branch -> origin/feature/pull-from-default-branch
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5990543Z  * [new branch]      feature/switch-to-default-branch -> origin/feature/switch-to-default-branch
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5993491Z  * [new branch]      issue-11-d6268dbd     -> origin/issue-11-d6268dbd
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5995874Z  * [new branch]      issue-15-9852ad1e     -> origin/issue-15-9852ad1e
+Release	UNKNOWN STEP	2026-11-06T05:57:56.5998413Z  * [new branch]      issue-15-e79fcb6a     -> origin/issue-15-e79fcb6a
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6000822Z  * [new branch]      issue-16-ce08fee9     -> origin/issue-16-ce08fee9
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6003369Z  * [new branch]      issue-16-d267fa74     -> origin/issue-16-d267fa74
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6004925Z  * [new branch]      issue-17-082a4ad4     -> origin/issue-17-082a4ad4
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6006469Z  * [new branch]      issue-17-d5b7c4bb     -> origin/issue-17-d5b7c4bb
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6008234Z  * [new branch]      issue-18-159518be     -> origin/issue-18-159518be
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6009915Z  * [new branch]      issue-18-fd060e33     -> origin/issue-18-fd060e33
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6012592Z  * [new branch]      issue-19-880500a5     -> origin/issue-19-880500a5
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6014477Z  * [new branch]      issue-19-a14cab3a     -> origin/issue-19-a14cab3a
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6016274Z  * [new branch]      issue-20-03e07caa     -> origin/issue-20-03e07caa
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6018334Z  * [new branch]      issue-20-3852eeec     -> origin/issue-20-3852eeec
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6020144Z  * [new branch]      issue-3-d2f9bc44      -> origin/issue-3-d2f9bc44
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6021927Z  * [new branch]      issue-3-e4c1a13c      -> origin/issue-3-e4c1a13c
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6023881Z  * [new branch]      issue-35-099980219516 -> origin/issue-35-099980219516
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6025986Z  * [new branch]      issue-38-cd02a821e0d3 -> origin/issue-38-cd02a821e0d3
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6028507Z  * [new branch]      issue-40-5461509fea36 -> origin/issue-40-5461509fea36
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6031743Z  * [new branch]      issue-42-065c709658c4 -> origin/issue-42-065c709658c4
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6034934Z  * [new branch]      issue-44-6177189a4973 -> origin/issue-44-6177189a4973
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6037800Z  * [new branch]      issue-46-f1f5e9d271a0 -> origin/issue-46-f1f5e9d271a0
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6040813Z  * [new branch]      issue-48-7f7e0839fc17 -> origin/issue-48-7f7e0839fc17
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6043216Z  * [new branch]      issue-50-a950aaf22469 -> origin/issue-50-a950aaf22469
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6045635Z  * [new branch]      main                  -> origin/main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6048093Z  * [new tag]         v1.4.2                -> v1.4.2
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6050035Z  * [new tag]         v1.4.3                -> v1.4.3
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6051863Z  * [new tag]         v1.5.0                -> v1.5.0
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6053704Z  * [new tag]         v1.6.0                -> v1.6.0
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6057976Z [command]/usr/bin/git branch --list --remote origin/main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6059784Z   origin/main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6062778Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6074366Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6082788Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6085958Z ##[group]Determining the checkout info
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6089597Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6091451Z [command]/usr/bin/git sparse-checkout disable
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6143434Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6178582Z ##[group]Checking out the ref
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6182153Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6522306Z Reset branch 'main'
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6528104Z branch 'main' set up to track 'origin/main'.
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6537345Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6582537Z [command]/usr/bin/git log -1 --format=%H
+Release	UNKNOWN STEP	2026-11-06T05:57:56.6608692Z 7f96d6402ff8a0cc8b2539304b18125fb60d6e87
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7084949Z ##[group]Run actions/setup-node@v6
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7086331Z with:
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7087500Z   node-version: 24.x
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7088789Z   registry-url: https://registry.npmjs.org
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7090325Z   package-manager-cache: false
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7091634Z   check-latest: false
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7101866Z   token: ***
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7102914Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7103941Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7105153Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7106540Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:56.7107843Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:56.8566004Z Found in cache @ /opt/hostedtoolcache/node/24.22.2/x64
+Release	UNKNOWN STEP	2026-11-06T05:57:56.8569439Z ##[group]Environment details
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2577570Z node: v24.22.2
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2578168Z npm: 11.19.1
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2578411Z yarn: 1.22.22
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2579028Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2729796Z ##[group]Run npm install
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2730142Z ^[[36;1mnpm install^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2790511Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2790800Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2790999Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2791248Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2791545Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2791841Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2792199Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+Release	UNKNOWN STEP	2026-11-06T05:57:57.2792498Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9274342Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9283547Z added 101 packages, and audited 102 packages in 2s
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9285702Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9286385Z 11 packages are looking for funding
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9287155Z   run `npm fund` for details
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9315555Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9316131Z 1 high severity vulnerability
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9317143Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9317642Z To address all issues, run:
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9318183Z   npm audit fix
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9318407Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9318629Z Run `npm audit` for details.
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9858234Z ##[group]Run node scripts/setup-npm.mjs
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9858640Z ^[[36;1mnode scripts/setup-npm.mjs^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9914967Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9915273Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9915482Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9915726Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9916019Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9916313Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9916661Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+Release	UNKNOWN STEP	2026-11-06T05:57:58.9917187Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:59.0256439Z Current Node.js version: v24.22.2
+Release	UNKNOWN STEP	2026-11-06T05:57:59.1132035Z Current npm version: 11.19.1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2035793Z Final npm version: 11.19.1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2119765Z ##[group]Run node scripts/check-changesets.mjs
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2120189Z ^[[36;1mnode scripts/check-changesets.mjs^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2170175Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2170434Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2170629Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2170881Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2171172Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2171471Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2171821Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2172101Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2535558Z Detected JavaScript package at repository root.
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2546519Z Package: gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2547478Z Changeset directory: ./.changeset
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2548453Z Found 1 changeset file(s).
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2549292Z has_changesets=true
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2549945Z changeset_count=1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2648852Z ##[group]Run node scripts/check-release-needed.mjs
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2649265Z ^[[36;1mnode scripts/check-release-needed.mjs^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2697681Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2697938Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2698142Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2698392Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2698673Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2698978Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2699333Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2699622Z   HAS_CHANGESETS: true
+Release	UNKNOWN STEP	2026-11-06T05:57:59.2699843Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3056828Z Package: gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3062605Z Current version: 1.6.0
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3063527Z Has changesets: true
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3064408Z Pending changesets found; release workflow should bump version first.
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3065426Z should_release=true
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3065867Z skip_bump=false
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3157680Z ##[group]Run node scripts/version-and-commit.mjs --mode changeset
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3158208Z ^[[36;1mnode scripts/version-and-commit.mjs --mode changeset^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3206858Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3207342Z env:
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3207545Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3207800Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3208070Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3208361Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3208705Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+Release	UNKNOWN STEP	2026-11-06T05:57:59.3208981Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:57:59.5900536Z From https://github.com/link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:57:59.5901487Z  * branch            main       -> FETCH_HEAD
+Release	UNKNOWN STEP	2026-11-06T05:57:59.6049439Z Current version: 1.6.0
+Release	UNKNOWN STEP	2026-11-06T05:57:59.7598012Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:59.7628355Z > gh-pull-all@1.6.0 changeset:version
+Release	UNKNOWN STEP	2026-11-06T05:57:59.7629262Z > node scripts/changeset-version.mjs
+Release	UNKNOWN STEP	2026-11-06T05:57:59.7631020Z 
+Release	UNKNOWN STEP	2026-11-06T05:57:59.8042088Z Detected JavaScript package at repository root.
+Release	UNKNOWN STEP	2026-11-06T05:57:59.8044285Z Running changeset version.
+Release	UNKNOWN STEP	2026-11-06T05:58:00.4558606Z 🦋  All files have been updated. Review them and commit at your leisure
+Release	UNKNOWN STEP	2026-11-06T05:58:00.4747257Z Synchronizing package-lock.json.
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9300186Z 
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9300812Z up to date, audited 102 packages in 396ms
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9303518Z 
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9303952Z 11 packages are looking for funding
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9304455Z   run `npm fund` for details
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9333582Z 
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9333976Z 1 high severity vulnerability
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9334293Z 
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9334677Z To address all issues, run:
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9365299Z   npm audit fix
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9365524Z 
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9365736Z Run `npm audit` for details.
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9482512Z Version files synchronized at 1.6.1.
+Release	UNKNOWN STEP	2026-11-06T05:58:00.9611526Z new_version=1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:01.0067998Z [main a1111b8] 1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:01.0068746Z  5 files changed, 10 insertions(+), 9 deletions(-)
+Release	UNKNOWN STEP	2026-11-06T05:58:01.0069707Z  delete mode 100644 .changeset/fix-use-m-module-shapes.md
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1598726Z To https://github.com/link-foundation/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1599407Z    7f96d64..a1111b8  main -> main
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1644734Z version_committed=true
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1645361Z already_released=false
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1788891Z ##[group]Run node scripts/publish-to-npm.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1789267Z ^[[36;1mnode scripts/publish-to-npm.mjs^[[0m
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1838401Z shell: /usr/bin/bash -e {0}
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1838656Z env:
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1838845Z   GIT_CONFIG_COUNT: 1
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1839094Z   GIT_CONFIG_KEY_0: init.defaultBranch
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1839377Z   GIT_CONFIG_VALUE_0: main
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1839671Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1840363Z   NODE_AUTH_TOKEN: ***
+Release	UNKNOWN STEP	2026-11-06T05:58:02.1840599Z ##[endgroup]
+Release	UNKNOWN STEP	2026-11-06T05:58:02.2200225Z Package to publish: gh-pull-all@1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9068707Z + gh-pull-all@1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9070330Z npm warn publish npm auto-corrected some errors in your package.json when publishing.  Please run "npm pkg fix" to address these errors.
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9071439Z npm warn publish errors corrected:
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9072400Z npm warn publish "bin[gh-pull-all]" script name gh-pull-all.mjs was invalid and removed
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9073133Z npm notice
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9073835Z npm notice 📦  gh-pull-all@1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9074313Z npm notice Tarball Contents
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9074749Z npm notice 1.2kB LICENSE
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9075141Z npm notice 13.8kB README.md
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9075605Z npm notice 9.6kB auto-detect.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9076211Z npm notice 8.9kB fork-sync.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9076786Z npm notice 37.9kB gh-pull-all.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9078189Z npm notice 9.0kB git-worktrees.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9078808Z npm notice 4.7kB github-repositories.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9079405Z npm notice 2.7kB help-text.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9079928Z npm notice 10.3kB load-use-m.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9080591Z npm notice 2.1kB package.json
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9081232Z npm notice 19.6kB status-display.mjs
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9081754Z npm notice Tarball Details
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9082231Z npm notice name: gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9082826Z npm notice version: 1.6.1
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9083444Z npm notice filename: gh-pull-all-1.6.1.tgz
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9084100Z npm notice package size: 31.3 kB
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9084679Z npm notice unpacked size: 119.8 kB
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9085424Z npm notice shasum: ce2e8ef3be88e0a63a2c3e0cf1fbc3e8ecccf19d
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9086326Z npm notice integrity: sha512-9hM7tmhccRP2P[...]VzVpU55wbRQKQ==
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9087234Z npm notice total files: 11
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9087673Z npm notice
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9089217Z npm notice npm tokens that bypass 2FA are being restricted for account changes and direct publishing. Learn how to prepare: https://gh.io/npm-gat-bypass2fa-deprecation
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9091027Z npm notice Publishing to https://registry.npmjs.org/ with tag latest and public access
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9092415Z npm notice publish Signed provenance statement with source and build information from GitHub Actions
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9094102Z npm notice publish Provenance statement published to transparency log: https://search.sigstore.dev/?logIndex=3710859082
+Release	UNKNOWN STEP	2026-11-06T05:58:06.9095645Z npm notice Your package is being processed and may take a few minutes to become available.
+Release	UNKNOWN STEP	2026-11-06T05:58:07.1905195Z Package not visible on npm yet; waiting 5s (1/6)...
+Release	UNKNOWN STEP	2026-11-06T05:58:12.4753469Z Package not visible on npm yet; waiting 5s (2/6)...
+Release	UNKNOWN STEP	2026-11-06T05:58:17.7500252Z Package not visible on npm yet; waiting 5s (3/6)...
+Release	UNKNOWN STEP	2026-11-06T05:58:23.0289331Z Package not visible on npm yet; waiting 5s (4/6)...
+Release	UNKNOWN STEP	2026-11-06T05:58:28.2986402Z Package not visible on npm yet; waiting 5s (5/6)...
+Release	UNKNOWN STEP	2026-11-06T05:58:33.5804202Z gh-pull-all@1.6.1 was not found on npm after publish.
+Release	UNKNOWN STEP	2026-11-06T05:58:33.5854484Z ##[error]Process completed with exit code 1.
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6002559Z Post job cleanup.
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6862036Z [command]/usr/bin/git version
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6904108Z git version 2.56.0
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6944855Z Temporarily overriding HOME='/home/runner/work/_temp/5ef26ca9-b49a-418d-8d33-7f74f0c5725c' before making global git config changes
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6946445Z Adding repository directory to the temporary git global config as a safe directory
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6950128Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gh-pull-all/gh-pull-all
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6984470Z Removing SSH command configuration
+Release	UNKNOWN STEP	2026-11-06T05:58:33.6991640Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7031152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7331672Z Removing HTTP extra header
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7337640Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7389873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7694658Z Removing includeIf entries pointing to credentials config files
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7708039Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7733486Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7734679Z includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7736497Z includeif.gitdir:/github/workspace/.git.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7737925Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7749397Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7776755Z /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7790644Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git.path /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7829822Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7867253Z /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7870153Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gh-pull-all/gh-pull-all/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7914387Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7941828Z /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7954739Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.7995805Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8028280Z /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8037693Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8075848Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8360479Z Removing credentials config '/home/runner/work/_temp/git-credentials-68d80928-2e62-4fcd-8a16-7d1cf396277f.config'
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8544592Z Evaluate and set job outputs
+Release	UNKNOWN STEP	2026-11-06T05:58:33.8551617Z Cleaning up orphan processes

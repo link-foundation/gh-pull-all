@@ -1,0 +1,9 @@
+{
+  "version": "1.6.1",
+  "bin": {
+    "gh-pull-all": "gh-pull-all.mjs"
+  },
+  "shasum": "ce2e8ef3be88e0a63a2c3e0cf1fbc3e8ecccf19d",
+  "gitHead": "a1111b842b3ceaba24ed23af9b8c34e7a18178bb",
+  "published": "2026-11-06T06:02:15.565Z"
+}

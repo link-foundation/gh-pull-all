@@ -1,0 +1,47 @@
+[34m[1m🧪 GH-Pull-All Test Suite[0m[0m
+[36mRunning 7 test suites...[0m
+[36mFound test files: test-error-handling.mjs, test-fixed-rendering.mjs, test-integration-slow.mjs, test-line-padding.mjs, test-merge-result.mjs, test-single-repo.mjs, test-threading.mjs[0m
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[36m
+🔍 Running: Error Handling[0m
+[2m   File: test-error-handling.mjs[0m
+[2m   Tests error numbering system and error list display[0m
+[32m✅ Error Handling passed (8.2s)[0m
+[36m
+🔍 Running: Fixed Rendering[0m
+[2m   File: test-fixed-rendering.mjs[0m
+[2m   Tests fixed terminal rendering functionality[0m
+[32m✅ Fixed Rendering passed (3.4s)[0m
+[36m
+🔍 Running: Integration Slow[0m
+[2m   File: test-integration-slow.mjs[0m
+[2m   Tests all functionality together in complex scenarios[0m
+[32m✅ Integration Slow passed (5.9s)[0m
+[36m
+🔍 Running: Line Padding[0m
+[2m   File: test-line-padding.mjs[0m
+[2m   Tests line padding to prevent truncation issues like "Successfully pulledes..."[0m
+[32m✅ Line Padding passed (0.9s)[0m
+[36m
+🔍 Running: Merge Result[0m
+[2m   File: test-merge-result.mjs[0m
+[2m   Test suite[0m
+[32m✅ Merge Result passed (0.5s)[0m
+[36m
+🔍 Running: Single Repo[0m
+[2m   File: test-single-repo.mjs[0m
+[2m   Test suite[0m
+[32m✅ Single Repo passed (0.4s)[0m
+[36m
+🔍 Running: Threading[0m
+[2m   File: test-threading.mjs[0m
+[2m   Tests threading and concurrency management[0m
+[32m✅ Threading passed (8.6s)[0m
+[2m
+────────────────────────────────────────────────────────────────────────────────[0m
+[34m
+[1m📊 Test Suite Summary[0m[0m
+[32m✅ Passed: 7/7 tests[0m
+[34m⏱️  Total time: 27.9s[0m
+[32m
+🎉 All tests passed! The gh-pull-all.mjs implementation is working correctly.[0m

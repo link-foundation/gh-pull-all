@@ -1,0 +1,6 @@
+{} false
+{ version: '1.2.2' } false
+{ name: 'another', version: '1.2.3' } true
+npm warn publish npm auto-corrected some errors in your package.json when publishing.  Please run "npm pkg fix" to address these errors.
+npm warn publish errors corrected:
+npm warn publish "bin[example-package-name]" script name bin/example-package-name.js was invalid and removed

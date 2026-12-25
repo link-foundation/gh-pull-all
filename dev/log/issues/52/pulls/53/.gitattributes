@@ -1,0 +1,2 @@
+# Preserve downloaded console output, including trailing whitespace.
+*.log -whitespace

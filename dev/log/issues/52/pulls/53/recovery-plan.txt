@@ -1,0 +1,5 @@
+Checking release state of gh-pull-all@1.6.1
+should_release=true
+skip_bump=false
+recover_version=1.6.1
+recover_commit=a1111b842b3ceaba24ed23af9b8c34e7a18178bb

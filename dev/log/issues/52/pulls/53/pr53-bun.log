@@ -1,0 +1,21 @@
+bun test v1.5.0 (9749a871a)
+
+tests/core-functions.test.mjs:
+(pass) Common Test Utils > createTestDir creates unique directory names [1.45ms]
+(pass) Common Test Utils > validateOutput correctly identifies matching patterns [0.38ms]
+(pass) Common Test Utils > validateOutput handles regex patterns [0.11ms]
+(pass) CLI Argument Validation > accepts valid org argument [0.60ms]
+(pass) CLI Argument Validation > accepts valid user argument [0.03ms]
+(pass) CLI Argument Validation > rejects missing org and user [0.46ms]
+(pass) CLI Argument Validation > rejects both org and user [0.03ms]
+(pass) CLI Argument Validation > accepts thread count [0.02ms]
+(pass) CLI Argument Validation > rejects invalid thread count [0.02ms]
+(pass) CLI Argument Validation > rejects conflicting thread options
+(pass) Terminal Width Handling > returns message unchanged if under width limit [0.02ms]
+(pass) Terminal Width Handling > truncates long messages with ellipsis [0.02ms]
+(pass) Terminal Width Handling > handles edge case of exact width
+
+ 13 pass
+ 0 fail
+ 18 expect() calls
+Ran 13 tests across 1 file. [69.00ms]

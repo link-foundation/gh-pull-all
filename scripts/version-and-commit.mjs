@@ -51,7 +51,10 @@ function readVersion(ref = '') {
 function syncCliFallbackVersion(version) {
   const cliPath = 'gh-pull-all.mjs';
   const source = readFileSync(cliPath, 'utf8');
-  const updated = source.replace(/let version = '[^']+' \/\/ Fallback version/, `let version = '${version}' // Fallback version`);
+  const updated = source.replace(
+    /let version = '[^']+' \/\/ Fallback version/,
+    `let version = '${version}' // Fallback version`
+  );
   if (updated === source) {
     throw new Error(`Could not update fallback version in ${cliPath}.`);
   }
@@ -61,13 +64,18 @@ function syncCliFallbackVersion(version) {
 function checkReleaseFiles(version) {
   const changed = run('git', ['diff', '--name-only', 'HEAD'], { capture: true }).split('\n');
   for (const file of changed) {
-    if (!['package.json', 'package-lock.json', 'CHANGELOG.md', 'gh-pull-all.mjs'].includes(file) &&
-        !/^\.changeset\/[^/]+\.md$/.test(file)) {
+    if (
+      !['package.json', 'package-lock.json', 'CHANGELOG.md', 'gh-pull-all.mjs'].includes(file) &&
+      !/^\.changeset\/[^/]+\.md$/.test(file)
+    ) {
       throw new Error(`Unexpected release change: ${file}`);
     }
   }
   const original = execFileSync('git', ['show', 'HEAD:gh-pull-all.mjs'], { encoding: 'utf8' });
-  const expected = original.replace(/let version = '[^']+' \/\/ Fallback version/, `let version = '${version}' // Fallback version`);
+  const expected = original.replace(
+    /let version = '[^']+' \/\/ Fallback version/,
+    `let version = '${version}' // Fallback version`
+  );
   if (readFileSync('gh-pull-all.mjs', 'utf8') !== expected) {
     throw new Error('Release may only update the fallback version in gh-pull-all.mjs.');
   }
@@ -91,7 +99,7 @@ function pushRelease(base) {
     // Rebase only over changes outside the tested tree and package. A new
     // release or source change must be planned by the run for that revision.
     const delta = run('git', ['diff', '--name-only', base, 'origin/main'], { capture: true });
-    if (delta && !delta.split('\n').every(file => /^(docs|dev\/log)\//.test(file))) {
+    if (delta && !delta.split('\n').every((file) => /^(docs|dev\/log)\//.test(file))) {
       throw new Error('main advanced beyond the validated tree. Resume on the latest main run.');
     }
     console.log(`Concurrent documentation push. Rebasing release for attempt ${attempt + 1}.`);

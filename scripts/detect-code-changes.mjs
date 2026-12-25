@@ -98,30 +98,27 @@ function detectChanges() {
   }
   console.log('');
 
-  const relevant = changedFiles.filter(file => !isExcludedFromCodeChanges(file));
-  setOutput('changeset-changed', changedFiles.some(file => /^\.changeset\/(?!README\.md$).*\.md$/.test(file)));
+  const relevant = changedFiles.filter((file) => !isExcludedFromCodeChanges(file));
+  setOutput(
+    'changeset-changed',
+    changedFiles.some((file) => /^\.changeset\/(?!README\.md$).*\.md$/.test(file))
+  );
   const mjsChanged = relevant.some((file) => file.endsWith('.mjs'));
   setOutput('mjs-changed', mjsChanged ? 'true' : 'false');
 
   const shellChanged = relevant.some((file) => file.endsWith('.sh'));
   setOutput('shell-changed', shellChanged ? 'true' : 'false');
 
-  const packageChanged = changedFiles.some((file) =>
-    ['package.json', 'package-lock.json'].includes(file)
-  );
+  const packageChanged = changedFiles.some((file) => ['package.json', 'package-lock.json'].includes(file));
   setOutput('package-changed', packageChanged ? 'true' : 'false');
 
   const docsChanged = changedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');
 
-  const workflowChanged = changedFiles.some((file) =>
-    file.startsWith('.github/workflows/')
-  );
+  const workflowChanged = changedFiles.some((file) => file.startsWith('.github/workflows/'));
   setOutput('workflow-changed', workflowChanged ? 'true' : 'false');
 
-  const codeChangedFiles = changedFiles.filter(
-    (file) => !isExcludedFromCodeChanges(file)
-  );
+  const codeChangedFiles = changedFiles.filter((file) => !isExcludedFromCodeChanges(file));
 
   console.log('\nFiles considered as code changes:');
   if (codeChangedFiles.length === 0) {
@@ -132,9 +129,7 @@ function detectChanges() {
   console.log('');
 
   const codePattern = /\.(mjs|cjs|js|json|sh|yml|yaml|toml)$|^\.github\/|^\.githooks\/|^\.npmrc$/;
-  const anyCodeChanged = codeChangedFiles.some((file) =>
-    codePattern.test(file)
-  );
+  const anyCodeChanged = codeChangedFiles.some((file) => codePattern.test(file));
   setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
 
   console.log('\nChange detection completed.');

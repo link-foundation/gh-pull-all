@@ -31,19 +31,17 @@ const packageSpec = formatNpmPackageVersion(name, packageVersion);
 const workspace = mkdtempSync(join(tmpdir(), 'gh-pull-all-smoke-'));
 
 try {
-  writeFileSync(
-    join(workspace, 'package.json'),
-    JSON.stringify({ private: true, type: 'module' }, null, 2)
-  );
+  writeFileSync(join(workspace, 'package.json'), JSON.stringify({ private: true, type: 'module' }, null, 2));
 
   execFileSync('npm', ['install', packageSpec, '--no-audit', '--no-fund'], {
     cwd: workspace,
     stdio: 'inherit',
   });
 
-  const binPath = process.platform === 'win32'
-    ? join(workspace, 'node_modules', '.bin', 'gh-pull-all.cmd')
-    : join(workspace, 'node_modules', '.bin', 'gh-pull-all');
+  const binPath =
+    process.platform === 'win32'
+      ? join(workspace, 'node_modules', '.bin', 'gh-pull-all.cmd')
+      : join(workspace, 'node_modules', '.bin', 'gh-pull-all');
 
   const help = execFileSync(binPath, ['--help'], {
     cwd: workspace,

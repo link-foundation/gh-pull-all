@@ -15,7 +15,10 @@ function run(command, args) {
 function syncCliFallbackVersion(version) {
   const cliPath = 'gh-pull-all.mjs';
   const source = readFileSync(cliPath, 'utf8');
-  const updated = source.replace(/let version = '[^']+' \/\/ Fallback version/, `let version = '${version}' // Fallback version`);
+  const updated = source.replace(
+    /let version = '[^']+' \/\/ Fallback version/,
+    `let version = '${version}' // Fallback version`
+  );
 
   if (updated === source) {
     throw new Error(`Could not update fallback version in ${cliPath}.`);

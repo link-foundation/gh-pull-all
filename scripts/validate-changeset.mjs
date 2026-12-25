@@ -11,14 +11,14 @@ function getAddedChangesets(changesetDir) {
   const local = process.env.ALLOW_LOCAL_CHANGESET_SCAN === 'true';
   if (local && !process.env.GITHUB_ACTIONS && !process.env.CI) {
     return existsSync(changesetDir)
-      ? readdirSync(changesetDir).filter(file => file.endsWith('.md') && file !== 'README.md')
+      ? readdirSync(changesetDir).filter((file) => file.endsWith('.md') && file !== 'README.md')
       : [];
   }
   const prefix = changesetDir.replace(/^\.\//, '') + '/';
   return getPrChanges(getPrComparison())
     .filter(({ status, path }) => status === 'A' && path.startsWith(prefix))
     .map(({ path }) => path.slice(prefix.length))
-    .filter(file => /^[^/]+\.md$/.test(file) && file !== 'README.md');
+    .filter((file) => /^[^/]+\.md$/.test(file) && file !== 'README.md');
 }
 
 if (isTrustedReleasePr()) {
@@ -49,7 +49,6 @@ try {
   const result = parseChangeset(readFileSync(join(changesetDir, addedChangesets[0]), 'utf8'), packageName);
   console.log('Changeset validation passed.');
   console.log(`Type: ${result.type}`);
-
 } catch (error) {
   console.error(`::error::${error.message}`);
   if (process.env.DEBUG) {

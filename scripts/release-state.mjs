@@ -4,7 +4,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 // another write to find out whether an accepted publication has landed.
 async function readRecord(url, headers, fetchFn) {
   const response = await fetchFn(url, {
-    headers, redirect: 'error', signal: AbortSignal.timeout(10000),
+    headers,
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
   });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).host}`);
@@ -14,7 +16,8 @@ async function readRecord(url, headers, fetchFn) {
 }
 
 export async function npmRecord({ name, version }, fetchFn = fetch) {
-  const registry = process.env.NPM_CONFIG_REGISTRY || process.env.npm_config_registry || 'https://registry.npmjs.org';
+  const registry =
+    process.env.NPM_CONFIG_REGISTRY || process.env.npm_config_registry || 'https://registry.npmjs.org';
   const url = `${registry.replace(/\/+$/, '')}/${encodeURIComponent(name)}/${encodeURIComponent(version)}?cache-bust=${Date.now()}`;
   const record = await readRecord(url, { 'cache-control': 'no-cache', accept: 'application/json' }, fetchFn);
   if (record !== null && (record.name !== name || record.version !== version)) {
@@ -30,13 +33,21 @@ export async function githubReleaseExists(version, fetchFn = fetch) {
   if (process.env.GH_TOKEN) headers.authorization = `Bearer ${process.env.GH_TOKEN}`;
   const release = await readRecord(url, headers, fetchFn);
   if (release === null) return false;
-  if (release.tag_name !== tag || typeof release.draft !== 'boolean' || typeof release.prerelease !== 'boolean') {
+  if (
+    release.tag_name !== tag ||
+    typeof release.draft !== 'boolean' ||
+    typeof release.prerelease !== 'boolean'
+  ) {
     throw new Error(`Unexpected GitHub release metadata for ${tag}`);
   }
   return !release.draft && !release.prerelease;
 }
 
-export async function releasePlan(pkg, hasChangesets, { npm = npmRecord, github = githubReleaseExists } = {}) {
+export async function releasePlan(
+  pkg,
+  hasChangesets,
+  { npm = npmRecord, github = githubReleaseExists } = {}
+) {
   const published = await npm(pkg);
   const missingRelease = published && !(await github(pkg.version));
   // Complete the previous release before consuming a new changeset. Use the
@@ -52,18 +63,22 @@ export async function releasePlan(pkg, hasChangesets, { npm = npmRecord, github 
   };
 }
 
-export async function publishAndVerify(pkg, publish, {
-  lookup = npmRecord, wait = sleep, now = Date.now, log = console.log,
-  budgetMs = 25 * 60 * 1000,
-} = {}) {
+export async function publishAndVerify(
+  pkg,
+  publish,
+  { lookup = npmRecord, wait = sleep, now = Date.now, log = console.log, budgetMs = 25 * 60 * 1000 } = {}
+) {
   const spec = `${pkg.name}@${pkg.version}`;
   if (await lookup(pkg)) return { alreadyPublished: true };
   const result = publish();
   if (result.error) throw result.error;
-  const conflict = result.status !== 0 &&
+  const conflict =
+    result.status !== 0 &&
     /EPUBLISHCONFLICT|previously (?:staged|published) version|already published/i.test(result.stderr);
   if (result.status !== 0 && !conflict) {
-    throw new Error(`npm publish failed for ${spec} (exit ${result.status ?? result.signal}). Check npm trusted publishing for release.yml or the bootstrap token.`);
+    throw new Error(
+      `npm publish failed for ${spec} (exit ${result.status ?? result.signal}). Check npm trusted publishing for release.yml or the bootstrap token.`
+    );
   }
 
   const start = now();
@@ -83,7 +98,9 @@ export async function publishAndVerify(pkg, publish, {
     const elapsed = now() - start;
     log(`${spec} read ${attempt} at ${elapsed}ms: ${reason}`);
     if (elapsed >= budgetMs) {
-      throw new Error(`Could not verify ${spec}: ${reason}. Check npm and rerun release.yml on main to resume.`);
+      throw new Error(
+        `Could not verify ${spec}: ${reason}. Check npm and rerun release.yml on main to resume.`
+      );
     }
     await wait(Math.min(delay, budgetMs - elapsed));
     delay = Math.min(30000, delay * 2);

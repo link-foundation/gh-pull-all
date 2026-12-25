@@ -11,17 +11,9 @@ export function git(args) {
 /** Resolve both commits before comparing; a failed lookup must never pass CI. */
 export function getPrComparison(env = process.env) {
   const baseRef =
-    env.GITHUB_BASE_SHA ||
-    env.BASE_SHA ||
-    `refs/remotes/origin/${env.GITHUB_BASE_REF || 'main'}`;
+    env.GITHUB_BASE_SHA || env.BASE_SHA || `refs/remotes/origin/${env.GITHUB_BASE_REF || 'main'}`;
   const headRef = env.GITHUB_HEAD_SHA || env.HEAD_SHA || 'HEAD';
-  const resolve = (ref) =>
-    git([
-      'rev-parse',
-      '--verify',
-      '--end-of-options',
-      `${ref}^{commit}`,
-    ]).trim();
+  const resolve = (ref) => git(['rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`]).trim();
   const base = resolve(baseRef);
   const head = resolve(headRef);
   const mergeBase = git(['merge-base', base, head]).trim();
@@ -29,9 +21,7 @@ export function getPrComparison(env = process.env) {
     throw new Error('No PR merge base is available');
   }
   if (env.DEBUG) {
-    console.log(
-      `PR comparison: ${baseRef} (${base}), ${headRef} (${head}), merge base ${mergeBase}`
-    );
+    console.log(`PR comparison: ${baseRef} (${base}), ${headRef} (${head}), merge base ${mergeBase}`);
   }
   return { mergeBase, head };
 }
@@ -47,7 +37,7 @@ export function getPrChanges(comparison) {
     '--',
   ]).split('\0');
   const changes = [];
-  for (let index = 0; index < fields.length - 1; ) {
+  for (let index = 0; index < fields.length - 1;) {
     const status = fields[index++];
     const path = fields[index++];
     // Exact moves are not additions, but both paths still affect package code.
@@ -68,18 +58,12 @@ export function isTrustedReleasePr(env = process.env) {
   if (!env.GITHUB_EVENT_PATH || !env.GITHUB_REPOSITORY) {
     return false;
   }
-  const { pull_request: pr } = JSON.parse(
-    readFileSync(env.GITHUB_EVENT_PATH, 'utf8')
-  );
+  const { pull_request: pr } = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
   const actor = env.RELEASE_PR_ACTOR || 'github-actions[bot]';
   const { user, head, base } = pr || {};
   return Boolean(
     user?.login === actor &&
-    [head, base].every(
-      (side) => side?.repo?.full_name === env.GITHUB_REPOSITORY
-    ) &&
-    /^(changeset-release\/|changeset-manual-release-|release\/)/.test(
-      head?.ref || ''
-    )
+    [head, base].every((side) => side?.repo?.full_name === env.GITHUB_REPOSITORY) &&
+    /^(changeset-release\/|changeset-manual-release-|release\/)/.test(head?.ref || '')
   );
 }

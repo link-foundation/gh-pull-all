@@ -15,7 +15,11 @@ const { alreadyPublished } = await publishAndVerify(pkg, () => {
   return result;
 });
 
-for (const line of ['published=true', `published_version=${pkg.version}`, `already_published=${alreadyPublished}`]) {
+for (const line of [
+  'published=true',
+  `published_version=${pkg.version}`,
+  `already_published=${alreadyPublished}`,
+]) {
   console.log(line);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${line}\n`);
 }

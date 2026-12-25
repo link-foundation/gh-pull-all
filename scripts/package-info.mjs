@@ -27,9 +27,7 @@ export function parsePackageInfo(packageJsonContent, packageJsonPath = 'package.
 
 export function readPackageInfo({ cwd = process.cwd(), jsRoot } = {}) {
   const packageJsonPath =
-    jsRoot === undefined
-      ? resolve(cwd, 'package.json')
-      : resolve(cwd, getPackageJsonPath({ jsRoot }));
+    jsRoot === undefined ? resolve(cwd, 'package.json') : resolve(cwd, getPackageJsonPath({ jsRoot }));
   return parsePackageInfo(readFileSync(packageJsonPath, 'utf8'), packageJsonPath);
 }
 
@@ -40,10 +38,7 @@ export function escapeRegExp(value) {
 export function getChangesetVersionTypeRegex(packageName, { requireQuotes = true } = {}) {
   const name = escapeRegExp(packageName);
   const key = requireQuotes ? `(?:'${name}'|"${name}")` : `(?:'${name}'|"${name}"|${name})`;
-  return new RegExp(
-    `^${key}:\\s+(major|minor|patch)\\s*$`,
-    'm'
-  );
+  return new RegExp(`^${key}:\\s+(major|minor|patch)\\s*$`, 'm');
 }
 
 export function formatChangesetHeader(packageName, bumpType) {
@@ -58,7 +53,9 @@ export function parseChangeset(content, packageName) {
   const match = content.match(/^---\r?\n([^\r\n]+)\r?\n---\r?\n([\s\S]*)$/);
   const type = match?.[1].trim().match(getChangesetVersionTypeRegex(packageName, { requireQuotes: false }));
   if (!type || !match[2].trim()) {
-    throw new Error(`Changeset must declare ${packageName} with a major, minor or patch bump and a description.`);
+    throw new Error(
+      `Changeset must declare ${packageName} with a major, minor or patch bump and a description.`
+    );
   }
   return { type: type[1], description: match[2].trim() };
 }

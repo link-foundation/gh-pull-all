@@ -45,8 +45,26 @@ assert.match(workflow, /shell-changed:\s*\$\{\{ steps\.changes\.outputs\.shell-c
 assert.match(workflow, /any-code-changed:\s*\$\{\{ steps\.changes\.outputs\.any-code-changed \}\}/);
 assert.match(workflow, /^\s+version-check:/m);
 assert.match(workflow, /^\s+changeset-check:/m);
-assert.match(workflow, /^\s+needs: \[detect-changes, version-check, changeset-check\]/m);
-assert.match(workflow, /always\(\) &&\n\s+!cancelled\(\)/);
+assert.match(workflow, /^\s+needs: \[detect-changes, version-check, changeset-check, audit, quality, workflows, release-preflight\]/m);
+assert.match(workflow, /!cancelled\(\)/);
+assert.doesNotMatch(workflow, /ubuntu-latest|run: npm install|github\.head_ref/);
+assert.match(workflow, /types: \[synchronize, ready_for_review\]/);
+assert.match(workflow, /npm audit --package-lock-only --audit-level=high/);
+assert.match(workflow, /run: npm run test:all/);
+assert.match(workflow, /group: main-writer-.*\n +cancel-in-progress: false/);
+assert.match(workflow, /github.ref == 'refs\/heads\/main' &&\s+\(github.event_name == 'push' \|\| inputs.publish\)/);
+assert.match(workflow, /needs.test.result == 'success' && needs.release-preflight.result == 'success'/);
+assertIncludesInOrder(workflow, 'recover_commit', 'node scripts/version-and-commit.mjs');
+assertIncludesInOrder(workflow, 'node scripts/publish-to-npm.mjs', 'name: Smoke-test published npm package');
+const jobs = workflow.split('\njobs:\n')[1].split(/^  (?=[a-z-]+:$)/m).filter(Boolean);
+const gate = jobs.find(job => job.startsWith('pipeline-status:'));
+assert.ok(gate);
+for (const job of jobs) {
+  const name = job.split(':')[0];
+  const minutes = Number(job.match(/timeout-minutes: (\d+)/)?.[1]);
+  assert.ok(minutes > 0 && minutes <= 30, name);
+  if (job !== gate) assert.ok(gate.split('runs-on:')[0].split(/[\s,\[\]]+/).includes(name), name);
+}
 assert.match(workflow, /needs\.detect-changes\.outputs\.any-code-changed == 'true'/);
 assert.match(workflow, /needs\.detect-changes\.outputs\.workflow-changed == 'true'/);
 assert.doesNotMatch(workflow, /needs\.detect-changes\.outputs\.docs-changed == 'true'/);

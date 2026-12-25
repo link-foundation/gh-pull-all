@@ -89,6 +89,7 @@ for (const script of [
 }
 
 const packageJson = JSON.parse(read('package.json'));
+assert.equal(packageJson.bin[packageJson.name], 'gh-pull-all.mjs');
 assert.equal(packageJson.publishConfig?.access, 'public');
 assert.match(packageJson.engines?.node, />=20\./);
 assert.equal(packageJson.scripts['check:syntax'], 'bash scripts/check-mjs-syntax.sh');

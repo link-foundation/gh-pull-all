@@ -5,7 +5,7 @@
   "type": "module",
   "main": "gh-pull-all.mjs",
   "bin": {
-    "gh-pull-all": "./gh-pull-all.mjs"
+    "gh-pull-all": "gh-pull-all.mjs"
   },
   "scripts": {
     "test": "node tests/test-all.mjs",

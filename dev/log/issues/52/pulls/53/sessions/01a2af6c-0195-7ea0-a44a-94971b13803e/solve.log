@@ -1867,3 +1867,253 @@ remote:
 [2026-12-25T23:55:12.084Z] [INFO]    Solve resume mode:   "/home/box/.nvm/versions/node/v26.15.1/bin/node" "/home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/cli/solve.mjs" "https://github.com/link-foundation/gh-pull-all/issues/52" --resume "01a2af6c-0195-7ea0-a44a-94971b13803e" --tool "codex" --model "gpt-6.3-astra" --fallback-model "gpt-6.2-sol" --working-directory "/tmp/gh-issue-solver-1798239382473"
 [2026-12-25T23:55:12.085Z] [INFO] 
 [2026-12-25T23:55:12.086Z] [INFO] 🔍 Development log finalize: issue #52, PR #53, branch issue-52-6185d249bb64, session 01a2af6c-0195-7ea0-a44a-94971b13803e, log slice from byte 0
+[2026-12-25T23:55:28.570Z] [INFO]   🔒 Sanitized 69 secrets:
+[2026-12-25T23:55:28.572Z] [INFO]       • Known tokens: 0
+[2026-12-25T23:55:28.573Z] [INFO]       • Secretlint: 0 detections
+[2026-12-25T23:55:28.573Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 69 detections
+[2026-12-25T23:55:28.574Z] [INFO]       • Hex tokens: 0
+[2026-12-25T23:55:34.367Z] [INFO]   🔒 Sanitized 44 secrets:
+[2026-12-25T23:55:34.368Z] [INFO]       • Known tokens: 0
+[2026-12-25T23:55:34.369Z] [INFO]       • Secretlint: 0 detections
+[2026-12-25T23:55:34.370Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 44 detections
+[2026-12-25T23:55:34.370Z] [INFO]       • Hex tokens: 0
+[2026-12-25T23:55:39.315Z] [INFO]   🔒 Sanitized 33 secrets:
+[2026-12-25T23:55:39.316Z] [INFO]       • Known tokens: 0
+[2026-12-25T23:55:39.317Z] [INFO]       • Secretlint: 0 detections
+[2026-12-25T23:55:39.317Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 33 detections
+[2026-12-25T23:55:39.318Z] [INFO]       • Hex tokens: 0
+[2026-12-25T23:55:52.463Z] [INFO] 🧾 Development log artifacts written to dev/log/issues/52/pulls/53/sessions/01a2af6c-0195-7ea0-a44a-94971b13803e (log bytes 0-1269497)
+[2026-12-25T23:55:52.464Z] [INFO] 🧾 Development log artifacts written to ./dev/log/issues/52/pulls/53
+[2026-12-25T23:55:52.556Z] [STDOUT] [issue-52-6185d249bb64 22605e2] Add development log for issue #52 PR #53
+ 3 files changed, 2999 insertions(+)
+ create mode 100644 dev/log/issues/52/pulls/53/sessions/01a2af6c-0195-7ea0-a44a-94971b13803e/codex-01a2af6c-0195-7ea0-a44a-94971b13803e.jsonl
+ create mode 100644 dev/log/issues/52/pulls/53/sessions/01a2af6c-0195-7ea0-a44a-94971b13803e/metadata.json
+ create mode 100644 dev/log/issues/52/pulls/53/sessions/01a2af6c-0195-7ea0-a44a-94971b13803e/solve.log
+[2026-12-25T23:55:52.556Z] [INFO] ✅ Development log committed
+[2026-12-25T23:55:55.016Z] [STDOUT] To https://github.com/link-foundation/gh-pull-all.git
+   860ec9a..22605e2  issue-52-6185d249bb64 -> issue-52-6185d249bb64
+[2026-12-25T23:55:55.028Z] [INFO] ✅ Development log pushed
+[2026-12-25T23:55:55.044Z] [INFO] 🔍 Checking if AI created any comments during session (--auto-attach-solution-summary)...
+[2026-12-25T23:55:55.548Z] [INFO] 🔎 Checking comments by 'konard' after session start 2026-12-25T22:56:39.705Z (PR #53, issue #52)
+[2026-12-25T23:55:56.017Z] [INFO]    📨 PR conversation comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-25T23:55:56.486Z] [INFO]    📝 PR review (inline) comments after session start by 'konard': 0
+[2026-12-25T23:55:57.037Z] [INFO]    📝 PR reviews after session start by 'konard': 0
+[2026-12-25T23:55:57.480Z] [INFO]    📨 Issue comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-25T23:55:57.482Z] [INFO] 📝 No AI comments detected, attaching working session summary...
+[2026-12-25T23:55:59.743Z] [INFO] ✅ Working session summary attached to pr #53 (id=8079529398)
+[2026-12-25T23:55:59.747Z] [INFO] 
+[2026-12-25T23:55:59.747Z] [INFO] 🔍 Searching for created pull requests or comments...
+[2026-12-25T23:56:00.266Z] [INFO] 
+[2026-12-25T23:56:00.266Z] [INFO] 🔍 Checking for pull requests from branch issue-52-6185d249bb64...
+[2026-12-25T23:56:00.810Z] [INFO]   ✅ Found pull request #53: "Fix npm release verification, recovery and CI false results"
+[2026-12-25T23:56:04.971Z] [INFO]    🔍 PR #53 draft state: isDraft=false, state=OPEN
+[2026-12-25T23:56:04.973Z] [INFO] ✅ PR status: Already in ready for review
+[2026-12-25T23:56:04.975Z] [INFO] 
+[2026-12-25T23:56:04.975Z] [INFO] 📎 Uploading solution draft log to Pull Request...
+[2026-12-25T23:56:04.981Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"uploading-log","since":"2026-12-25T23:56:04.976Z","at":"2026-12-25T23:56:04.976Z"}
+[2026-12-25T23:56:04.983Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-25T23:56:04.991Z] [INFO] 📈 Resource usage (log upload start, 1MB log):
+[2026-12-25T23:56:04.991Z] [INFO]    CPU load: 0.58 0.26 0.42 (12 CPUs)
+[2026-12-25T23:56:04.991Z] [INFO]    Memory: 5.0 GB available / 7.7 GB total (2.7 GB used)
+[2026-12-25T23:56:04.991Z] [INFO]    Process RSS: 175 MB, V8 heap: 70 MB used of 1.0 GB limit (6.7%)
+[2026-12-25T23:56:04.991Z] [INFO]    Disk (/): 367.3 GB available / 452.1 GB total (13.7% used)
+[2026-12-25T23:56:04.991Z] [INFO]    Container memory (cgroup v2): 730 MB used of 1.9 GB limit, peak 1.0 GB; processes killed by the OOM killer so far: 0
+[2026-12-25T23:56:04.991Z] [INFO] 📈 [RESOURCES] phase=log_upload_start ts=2026-12-25T23%3A56%3A04.988Z load1=0.58 load5=0.26 load15=0.42 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5378088960 memUsedBytes=2941149184 processRssBytes=183541760 processHeapUsedBytes=73417256 processHeapTotalBytes=76693504 processExternalBytes=6612971 processHeapLimitBytes=1090256896 processHeapUsedPercent=6.733940988528267 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=394419466240 diskUsedBytes=66318561280 diskUsedPercent=13.660579844801287 mem=5.0%20GB%20available%20%2F%207.7%20GB%20total heap=70%20MB%20used%20of%201.0%20GB%20limit%20(6.7%25) disk=367.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=765505536 cgroupMemPeakBytes=1093275648 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-25T23:56:04.996Z] [INFO]   🤖 Using result JSON modelUsage (1 models): gpt-6.3-astra
+[2026-12-25T23:56:05.466Z] [INFO]   🤖 Model info fetched for comment
+[2026-12-25T23:56:05.475Z] [INFO]   ⏭️  Log is 1MB — skipping inline comment construction, the log goes straight to gh-upload-log
+[2026-12-25T23:56:05.476Z] [INFO]   📁 Log file too large for inline comment (1MB), using gh-upload-log
+[2026-12-25T23:56:05.476Z] [INFO]   📎 Uploading log using gh-upload-log...
+[2026-12-25T23:56:06.094Z] [INFO]   🔍 Repository visibility: public, log upload will be public
+[2026-12-25T23:56:09.765Z] [INFO]   🧼 Streamed sanitize: 1275469 bytes in 2 block(s)
+[2026-12-25T23:56:09.766Z] [INFO]   📤 Running: gh-upload-log /tmp/hive-mind-log-upload-0jTc9N/sanitized.log --public --description "Solution draft log for https://github.com/link-foundation/gh-pull-all/pull/53" --verbose
+[2026-12-25T23:56:09.767Z] [STDERR] [use-m] use('child_process') loading (alias child_process-v-latest)
+[2026-12-25T23:56:09.768Z] [STDERR] [use-m] use('child_process') loaded in 1ms
+[2026-12-25T23:56:16.457Z] [INFO]   🔍 Fetching gist metadata for raw URL resolution (gistId=6f852b8f5fb9d73346c70239baaabf4f)
+[2026-12-25T23:56:17.039Z] [INFO]   📥 Gist metadata fetch completed (code=0)
+[2026-12-25T23:56:17.041Z] [INFO]   🧩 Gist metadata resolved owner=konard, commitSha=e8539c7f7e95374c56c8dc977db5214e46366ffd, fileName=tmp-hive-mind-log-upload-0jTc9N-sanitized.log.txt
+[2026-12-25T23:56:17.044Z] [INFO]   ✅ Upload successful: https://gist.github.com/konard/6f852b8f5fb9d73346c70239baaabf4f
+[2026-12-25T23:56:17.051Z] [INFO]   📊 Type: gist, Chunks: 1
+[2026-12-25T23:56:17.052Z] [INFO]   🔗 Raw URL: https://gist.githubusercontent.com/konard/6f852b8f5fb9d73346c70239baaabf4f/raw/e8539c7f7e95374c56c8dc977db5214e46366ffd/tmp-hive-mind-log-upload-0jTc9N-sanitized.log.txt
+[2026-12-25T23:56:17.069Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-25T23:56:17.950Z] [INFO]   ✅ Solution draft log uploaded to Pull Request as public Gist (comment id=8079534689)
+[2026-12-25T23:56:17.952Z] [INFO]   🔗 Log URL: https://gist.githubusercontent.com/konard/6f852b8f5fb9d73346c70239baaabf4f/raw/e8539c7f7e95374c56c8dc977db5214e46366ffd/tmp-hive-mind-log-upload-0jTc9N-sanitized.log.txt
+[2026-12-25T23:56:17.954Z] [INFO]   📊 Log size: 1244KB
+[2026-12-25T23:56:17.962Z] [INFO] 📈 Resource usage (log upload end):
+[2026-12-25T23:56:17.962Z] [INFO]    CPU load: 0.60 0.28 0.42 (12 CPUs)
+[2026-12-25T23:56:17.962Z] [INFO]    Memory: 4.9 GB available / 7.7 GB total (2.8 GB used)
+[2026-12-25T23:56:17.962Z] [INFO]    Process RSS: 264 MB, V8 heap: 100 MB used of 1.0 GB limit (9.6%)
+[2026-12-25T23:56:17.962Z] [INFO]    Disk (/): 367.3 GB available / 452.1 GB total (13.7% used)
+[2026-12-25T23:56:17.962Z] [INFO]    Container memory (cgroup v2): 837 MB used of 1.9 GB limit, peak 1.1 GB; processes killed by the OOM killer so far: 0
+[2026-12-25T23:56:17.962Z] [INFO] 📈 [RESOURCES] phase=log_upload_end ts=2026-12-25T23%3A56%3A17.956Z load1=0.6 load5=0.28 load15=0.42 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5283295232 memUsedBytes=3035942912 processRssBytes=276914176 processHeapUsedBytes=104467056 processHeapTotalBytes=109678592 processExternalBytes=9158388 processHeapLimitBytes=1090256896 processHeapUsedPercent=9.581875279420384 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=394410643456 diskUsedBytes=66327384064 diskUsedPercent=13.662397199444682 mem=4.9%20GB%20available%20%2F%207.7%20GB%20total heap=100%20MB%20used%20of%201.0%20GB%20limit%20(9.6%25) disk=367.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=877969408 cgroupMemPeakBytes=1165262848 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-25T23:56:17.966Z] [INFO] 
+[2026-12-25T23:56:17.966Z] [INFO] 🎉 SUCCESS: A solution draft has been prepared as a pull request
+[2026-12-25T23:56:17.966Z] [INFO] 📍 URL: https://github.com/link-foundation/gh-pull-all/pull/53
+[2026-12-25T23:56:17.967Z] [INFO] 📎 Solution draft log has been attached to the Pull Request
+[2026-12-25T23:56:17.968Z] [INFO] 
+[2026-12-25T23:56:17.968Z] [INFO] ✨ Please review the pull request for the proposed solution draft.
+[2026-12-25T23:56:17.969Z] [INFO] 
+[2026-12-25T23:56:17.969Z] [INFO] 🔄 Auto-merge mode enabled - will merge the pull request once CI passes and it is mergeable
+[2026-12-25T23:56:17.975Z] [INFO]    Completion restarts skipped: the requirements report is experimental and off by default (--requirements-report enables it)
+[2026-12-25T23:56:17.975Z] [INFO] 
+[2026-12-25T23:56:17.976Z] [INFO] 🔍 Auto-restart debug:
+[2026-12-25T23:56:17.976Z] [INFO]    argv.watch (user flag): false
+[2026-12-25T23:56:17.977Z] [INFO]    shouldRestart (auto-detected): false
+[2026-12-25T23:56:17.978Z] [INFO]    temporaryWatch (will be enabled): false
+[2026-12-25T23:56:17.978Z] [INFO]    prNumber: 53
+[2026-12-25T23:56:17.979Z] [INFO]    prBranch: null
+[2026-12-25T23:56:17.979Z] [INFO]    branchName: issue-52-6185d249bb64
+[2026-12-25T23:56:17.980Z] [INFO]    isContinueMode: false
+[2026-12-25T23:56:17.981Z] [INFO] 
+[2026-12-25T23:56:17.982Z] [INFO] 📊 startWatchMode called with:
+[2026-12-25T23:56:17.982Z] [INFO]    argv.watch: false
+[2026-12-25T23:56:17.983Z] [INFO]    params.prNumber: 53
+[2026-12-25T23:56:17.983Z] [INFO]    Watch mode not enabled - exiting startWatchMode
+[2026-12-25T23:56:17.988Z] [STDOUT] Initial commit with task details
+
+Adding .gitkeep for PR creation (default mode).
+This file will be removed when the task is complete.
+
+Issue: https://github.com/link-foundation/gh-pull-all/issues/52
+
+[2026-12-25T23:56:17.989Z] [INFO] 🔄 Cleanup:                  Reverting .gitkeep commit
+[2026-12-25T23:56:17.989Z] [INFO]    Using saved commit hash: 2027d6b...
+[2026-12-25T23:56:18.620Z] [STDOUT] From https://github.com/link-foundation/gh-pull-all
+ * branch            issue-52-6185d249bb64 -> FETCH_HEAD
+[2026-12-25T23:56:18.629Z] [STDOUT] Already up to date.
+[2026-12-25T23:56:18.630Z] [INFO]    Synced local branch before cleanup
+[2026-12-25T23:56:18.640Z] [INFO]    .gitkeep changed after the initial auto-commit; leaving PR changes untouched
+[2026-12-25T23:56:19.116Z] [INFO]    🔍 PR #53 draft state: isDraft=false, state=OPEN
+[2026-12-25T23:56:19.117Z] [INFO]   ✅ PR status:              Already in ready for review
+[2026-12-25T23:56:19.118Z] [INFO] Auto-merge preflight monitoring active=false
+[2026-12-25T23:56:19.735Z] [VERBOSE] [VERBOSE] /merge: Merge permissions for link-foundation/gh-pull-all: push=true, admin=true, maintain=true
+[2026-12-25T23:56:19.736Z] [VERBOSE] [VERBOSE] /merge: Can merge: true
+[2026-12-25T23:56:19.738Z] [INFO] Auto-merge monitoring active=true
+[2026-12-25T23:56:19.750Z] [INFO] 
+[2026-12-25T23:56:19.751Z] [INFO] 🔄 AUTO-RESTART-UNTIL-MERGEABLE MODE ACTIVE 
+[2026-12-25T23:56:19.752Z] [INFO]    Monitoring PR:          #53
+[2026-12-25T23:56:19.752Z] [INFO]    Mode:                   Auto-merge (will merge when ready)
+[2026-12-25T23:56:19.753Z] [INFO]    Checking interval:      120 seconds (minimum: 120s)
+[2026-12-25T23:56:19.754Z] [INFO]    Initial cooldown:       120 seconds
+[2026-12-25T23:56:19.756Z] [INFO]    Max restart iterations: 5
+[2026-12-25T23:56:19.756Z] [INFO]    Max limit resumes:      5
+[2026-12-25T23:56:19.757Z] [INFO]    Watch timeout:          24 hour(s)
+[2026-12-25T23:56:19.758Z] [INFO]    Wait for all repo actions: No (PR-scoped CI only)
+[2026-12-25T23:56:19.758Z] [INFO]    Stop conditions:        PR merged, PR closed, or becomes mergeable
+[2026-12-25T23:56:19.759Z] [INFO]    Restart triggers:       New comments and reviews, unresolved review threads, review bot findings, issue title/description edits, CI failures, merge conflicts
+[2026-12-25T23:56:19.768Z] [INFO]    Review bots:            chatgpt-codex-connector[bot], coderabbitai[bot], copilot-pull-request-reviewer[bot], gemini-code-assist[bot], sourcery-ai[bot], qodo-merge-pro[bot], cursor[bot], greptile-apps[bot] (wait up to 15 minute(s) for their review of the head commit)
+[2026-12-25T23:56:19.769Z] [INFO] 
+[2026-12-25T23:56:19.769Z] [INFO] Press Ctrl+C to stop watching manually
+[2026-12-25T23:56:19.770Z] [INFO] 
+[2026-12-25T23:56:19.770Z] [INFO] ⏳ Initial cooldown:         Waiting 120s before first check...
+[2026-12-25T23:56:19.771Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":0,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-25T23:56:19.771Z"}
+[2026-12-25T23:58:19.804Z] [INFO] ✅ Cooldown complete:        Starting monitoring loop
+[2026-12-25T23:58:19.815Z] [INFO] 
+[2026-12-25T23:58:19.822Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-25T23:58:19.821Z"}
+[2026-12-25T23:58:22.792Z] [INFO] 🔍 Check #1:                 2026-12-25T23:58:19.821Z
+[2026-12-25T23:58:24.334Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: pending
+[2026-12-25T23:58:24.345Z] [VERBOSE] [VERBOSE] /merge:   Total: 5, Passed: 3, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 2
+[2026-12-25T23:58:24.349Z] [INFO] [VERBOSE] /merge: 2 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-25T23:58:24.350Z] [VERBOSE] [2026-12-25T23:58:24.350Z] [VERBOSE] /merge: 2 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-25T23:58:24.351Z] [INFO] [VERBOSE] /merge:   - Detect Changes: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003235
+[2026-12-25T23:58:24.352Z] [VERBOSE] [2026-12-25T23:58:24.351Z] [VERBOSE] /merge:   - Detect Changes: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003235
+[2026-12-25T23:58:24.353Z] [INFO] [VERBOSE] /merge:   - Static checks and documentation: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003216
+[2026-12-25T23:58:24.354Z] [VERBOSE] [2026-12-25T23:58:24.354Z] [VERBOSE] /merge:   - Static checks and documentation: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003216
+[2026-12-25T23:58:25.001Z] [VERBOSE] [VERBOSE] /merge: PR #53 mergeable: true, state: UNSTABLE, isDraft: false
+[2026-12-25T23:58:25.004Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"ci_pending","blockerLabel":"CI","detail":"CI/CD checks are still running or queued","since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-25T23:58:25.003Z"}
+[2026-12-25T23:58:31.179Z] [INFO]   ⏳ Waiting for CI:         CI/CD checks are still running or queued
+[2026-12-25T23:58:31.180Z] [INFO]                            Detect Changes [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003235
+[2026-12-25T23:58:31.182Z] [INFO]                            Static checks and documentation [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160356003216
+[2026-12-25T23:58:31.183Z] [INFO]   ⏱️ Next check in:          120 seconds...
+[2026-12-25T23:58:31.184Z] [INFO] 
+[2026-12-26T00:00:31.302Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":2,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:00:31.288Z"}
+[2026-12-26T00:00:34.167Z] [INFO] 🔍 Check #2:                 2026-12-26T00:00:31.288Z
+[2026-12-26T00:00:35.701Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: pending
+[2026-12-26T00:00:35.705Z] [VERBOSE] [VERBOSE] /merge:   Total: 7, Passed: 5, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 2
+[2026-12-26T00:00:35.714Z] [INFO] [VERBOSE] /merge: 2 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:00:35.719Z] [VERBOSE] [2026-12-26T00:00:35.718Z] [VERBOSE] /merge: 2 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:00:35.721Z] [INFO] [VERBOSE] /merge:   - Check for Changesets: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:00:35.722Z] [VERBOSE] [2026-12-26T00:00:35.721Z] [VERBOSE] /merge:   - Check for Changesets: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:00:35.724Z] [INFO] [VERBOSE] /merge:   - Workflow and shell checks: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048437
+[2026-12-26T00:00:35.725Z] [VERBOSE] [2026-12-26T00:00:35.725Z] [VERBOSE] /merge:   - Workflow and shell checks: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048437
+[2026-12-26T00:00:36.371Z] [VERBOSE] [VERBOSE] /merge: PR #53 mergeable: true, state: UNSTABLE, isDraft: false
+[2026-12-26T00:00:36.374Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":2,"blocker":"ci_pending","blockerLabel":"CI","detail":"CI/CD checks are still running or queued","since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:00:36.372Z"}
+[2026-12-26T00:00:42.358Z] [INFO]   ⏳ Waiting for CI:         CI/CD checks are still running or queued
+[2026-12-26T00:00:42.359Z] [INFO]                            Check for Changesets [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:00:42.360Z] [INFO]                            Workflow and shell checks [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048437
+[2026-12-26T00:00:42.362Z] [INFO]   ⏱️ Next check in:          120 seconds...
+[2026-12-26T00:00:42.362Z] [INFO] 
+[2026-12-26T00:02:42.385Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":3,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:02:42.371Z"}
+[2026-12-26T00:02:45.129Z] [INFO] 🔍 Check #3:                 2026-12-26T00:02:42.370Z
+[2026-12-26T00:02:46.614Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: pending
+[2026-12-26T00:02:46.618Z] [VERBOSE] [VERBOSE] /merge:   Total: 7, Passed: 6, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 1
+[2026-12-26T00:02:46.620Z] [INFO] [VERBOSE] /merge: 1 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:02:46.623Z] [VERBOSE] [2026-12-26T00:02:46.622Z] [VERBOSE] /merge: 1 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:02:46.624Z] [INFO] [VERBOSE] /merge:   - Check for Changesets: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:02:46.625Z] [VERBOSE] [2026-12-26T00:02:46.624Z] [VERBOSE] /merge:   - Check for Changesets: queued (waiting for a runner) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:02:47.209Z] [VERBOSE] [VERBOSE] /merge: PR #53 mergeable: true, state: UNSTABLE, isDraft: false
+[2026-12-26T00:02:47.211Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":3,"blocker":"ci_pending","blockerLabel":"CI","detail":"Check for Changesets [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454","since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:02:47.210Z"}
+[2026-12-26T00:02:54.411Z] [INFO]   ⏳ Waiting for CI:         Check for Changesets [queued] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160357048454
+[2026-12-26T00:02:54.414Z] [INFO]   ⏱️ Next check in:          120 seconds...
+[2026-12-26T00:02:54.415Z] [INFO] 
+[2026-12-26T00:04:54.541Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":4,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:04:54.526Z"}
+[2026-12-26T00:04:57.357Z] [INFO] 🔍 Check #4:                 2026-12-26T00:04:54.525Z
+[2026-12-26T00:04:58.896Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: pending
+[2026-12-26T00:04:58.901Z] [VERBOSE] [VERBOSE] /merge:   Total: 8, Passed: 7, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 1, Queued: 0
+[2026-12-26T00:04:58.903Z] [INFO] [VERBOSE] /merge: 1 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:04:58.904Z] [VERBOSE] [2026-12-26T00:04:58.904Z] [VERBOSE] /merge: 1 check-run(s) still running/queued on PR #53 HEAD https://github.com/link-foundation/gh-pull-all/pull/53/commits/22605e201072addb028879f18ac794d20be5fb01:
+[2026-12-26T00:04:58.905Z] [INFO] [VERBOSE] /merge:   - Test: in_progress (currently executing) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160358529626
+[2026-12-26T00:04:58.906Z] [VERBOSE] [2026-12-26T00:04:58.906Z] [VERBOSE] /merge:   - Test: in_progress (currently executing) — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160358529626
+[2026-12-26T00:04:59.439Z] [VERBOSE] [VERBOSE] /merge: PR #53 mergeable: true, state: UNSTABLE, isDraft: false
+[2026-12-26T00:04:59.443Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":4,"blocker":"ci_pending","blockerLabel":"CI","detail":"Test [in_progress] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160358529626","since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:04:59.441Z"}
+[2026-12-26T00:05:06.257Z] [INFO]   ⏳ Waiting for CI:         Test [in_progress] — https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538/job/160358529626
+[2026-12-26T00:05:06.260Z] [INFO]   ⏱️ Next check in:          120 seconds...
+[2026-12-26T00:05:06.261Z] [INFO] 
+[2026-12-26T00:07:06.342Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":5,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:07:06.319Z"}
+[2026-12-26T00:07:08.947Z] [INFO] 🔍 Check #5:                 2026-12-26T00:07:06.318Z
+[2026-12-26T00:07:10.423Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: success
+[2026-12-26T00:07:10.425Z] [VERBOSE] [VERBOSE] /merge:   Total: 10, Passed: 10, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-26T00:07:10.991Z] [VERBOSE] [VERBOSE] /merge: Found 1 workflow run(s) for https://github.com/link-foundation/gh-pull-all/commit/22605e201072addb028879f18ac794d20be5fb01
+[2026-12-26T00:07:10.996Z] [VERBOSE] [VERBOSE] /merge:   - Checks and release [completed/success]: https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538
+[2026-12-26T00:07:11.526Z] [VERBOSE] [VERBOSE] /merge: PR #53 mergeable: true, state: CLEAN, isDraft: false
+[2026-12-26T00:07:11.528Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":5,"blocker":"none","blockerLabel":"nothing (no merge blockers)","detail":null,"since":"2026-12-25T23:56:19.737Z","deadline":"2026-12-26T23:56:19.737Z","at":"2026-12-26T00:07:11.527Z"}
+[2026-12-26T00:07:17.527Z] [INFO]   🔍 Multi-mechanism CI consensus check: Waiting 10s then verifying...
+[2026-12-26T00:07:29.080Z] [VERBOSE] [VERBOSE] /merge: PR #53 detailed CI status: success
+[2026-12-26T00:07:29.084Z] [VERBOSE] [VERBOSE] /merge:   Total: 10, Passed: 10, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-26T00:07:29.629Z] [VERBOSE] [VERBOSE] /merge: Found 1 workflow run(s) for https://github.com/link-foundation/gh-pull-all/commit/22605e201072addb028879f18ac794d20be5fb01
+[2026-12-26T00:07:29.631Z] [VERBOSE] [VERBOSE] /merge:   - Checks and release [completed/success]: https://github.com/link-foundation/gh-pull-all/actions/runs/51867331538
+[2026-12-26T00:07:29.635Z] [VERBOSE] [VERBOSE] consensus: CheckRuns=true(success), WorkflowRuns=true(1), AllCommits=skip, RepoActions=skip → AGREE
+[2026-12-26T00:07:29.637Z] [INFO]   ✅ All CI mechanisms agree: CheckRuns=success, WorkflowRuns=complete(1), RepoActions=skipped
+[2026-12-26T00:07:29.639Z] [INFO] ✅ PR IS MERGEABLE!          
+[2026-12-26T00:07:30.702Z] [INFO] 🔗 Ensuring PR #53 links issue #52 before merging...
+[2026-12-26T00:07:34.779Z] [INFO] Issue links verified for 1 issue(s) on PR #53
+[2026-12-26T00:07:34.780Z] [INFO] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-26T00:07:34.782Z] [INFO] 🔀 Auto-merging PR...        
+[2026-12-26T00:07:37.391Z] [STDOUT] Issue links verified for 1 issue(s) on PR #53
+[2026-12-26T00:07:37.398Z] [STDOUT] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-26T00:07:42.647Z] [STDOUT] 🔒 Closed by GitHub: link-foundation/gh-pull-all#52
+[2026-12-26T00:07:42.649Z] [VERBOSE] [VERBOSE] /merge: Successfully merged PR #53
+[2026-12-26T00:07:42.655Z] [INFO] 🎉 PR MERGED SUCCESSFULLY!   
+[2026-12-26T00:07:42.657Z] [INFO]    Pull request:           #53 has been auto-merged
+[2026-12-26T00:07:42.659Z] [INFO]    Linked issues:          🔒 Closed by GitHub: link-foundation/gh-pull-all#52
+[2026-12-26T00:07:43.710Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"finished","decision":"success","reason":"auto-merged","check":5,"since":"2026-12-25T23:56:19.737Z","at":"2026-12-26T00:07:43.708Z"}
+[2026-12-26T00:07:43.724Z] [INFO] 
+[2026-12-26T00:07:43.724Z] [INFO] 📁 Keeping directory (auto-cleanup is off by default for public repositories): /tmp/gh-issue-solver-1798239382473
+[2026-12-26T00:07:43.782Z] [INFO] 
+[2026-12-26T00:07:43.782Z] [INFO] 📁 Complete log file: /home/box/solve-2026-12-25T22-55-59-942Z.log
+[2026-12-26T00:07:43.783Z] [INFO] 
+[2026-12-26T00:07:43.783Z] [INFO] 🔍 Active Node.js handles at exit (2 handles, 1 requests):
+[2026-12-26T00:07:43.784Z] [INFO]    Handle: Socket (fd=2)
+[2026-12-26T00:07:43.785Z] [INFO]    Handle: Socket (fd=1)
+[2026-12-26T00:07:43.786Z] [INFO]    Request: FSReqPromise
+[2026-12-26T00:07:43.791Z] [INFO] 📈 Resource usage (solve exit 0):
+[2026-12-26T00:07:43.791Z] [INFO]    CPU load: 1.00 0.65 0.48 (12 CPUs)
+[2026-12-26T00:07:43.791Z] [INFO]    Memory: 4.9 GB available / 7.7 GB total (2.8 GB used)
+[2026-12-26T00:07:43.791Z] [INFO]    Process RSS: 195 MB, V8 heap: 83 MB used of 1.0 GB limit (8.0%)
+[2026-12-26T00:07:43.791Z] [INFO]    Disk (/): 367.3 GB available / 452.1 GB total (13.7% used)
+[2026-12-26T00:07:43.791Z] [INFO]    Container memory (cgroup v2): 732 MB used of 1.9 GB limit, peak 1.1 GB; processes killed by the OOM killer so far: 0
+[2026-12-26T00:07:43.791Z] [INFO] 📈 [RESOURCES] phase=solve_exit ts=2026-12-26T00%3A07%3A43.787Z load1=1 load5=0.65 load15=0.48 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5308047360 memUsedBytes=3011190784 processRssBytes=204926976 processHeapUsedBytes=87049936 processHeapTotalBytes=91983872 processExternalBytes=6741496 processHeapLimitBytes=1090256896 processHeapUsedPercent=7.984350873576131 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=394387185664 diskUsedBytes=66350841856 diskUsedPercent=13.667229135397662 mem=4.9%20GB%20available%20%2F%207.7%20GB%20total heap=83%20MB%20used%20of%201.0%20GB%20limit%20(8.0%25) disk=367.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=768053248 cgroupMemPeakBytes=1165262848 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-26T00:07:43.793Z] [INFO] 
+[2026-12-26T00:07:43.793Z] [INFO] ✅ Process completed
+[2026-12-26T00:07:43.794Z] [INFO] 📁 Full log file: /home/box/solve-2026-12-25T22-55-59-942Z.log
+[2026-12-26T00:07:43.795Z] [INFO] 🔍 Development log finalize: issue #52, PR #53, branch issue-52-6185d249bb64, session 01a2af6c-0195-7ea0-a44a-94971b13803e, log slice from byte 0

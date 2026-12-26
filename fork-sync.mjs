@@ -1,10 +1,10 @@
+import { retryFetch, pullBranch, integrateBranch, hasTrackedChanges, explainPullError } from './pull-policy.mjs'
 import path from 'path'
 
 import {
   findWorktreeForBranch,
-  listLinkedWorktrees,
-  pullWorktrees,
-  summarizeWorktreeResults,
+  worktreesForPull,
+  pullRemainingWorktrees,
   worktreeLabel
 } from './git-worktrees.mjs'
 
@@ -118,32 +118,8 @@ async function checkoutForkBranch(simpleGit, branchName, originBranches) {
   }
 }
 
-async function getHeadSha(simpleGit) {
-  return (await simpleGit.revparse(['HEAD'])).trim()
-}
-
-function isMergeConflict(error) {
-  return /conflict|CONFLICT|Automatic merge failed/i.test(error.message || '')
-}
-
-// Pull the linked worktrees that were not used for the upstream sync itself.
-async function pullRemainingWorktrees(worktrees, gitFactory, onProgress) {
-  if (worktrees.length === 0) {
-    return { results: [], suffix: '' }
-  }
-
-  const results = await pullWorktrees(worktrees, { gitFactory, onProgress })
-  const summary = summarizeWorktreeResults(results)
-  const skipped = summary.total - summary.pulled
-  const skippedNote = skipped > 0 ? `, ${skipped} skipped` : ''
-  return {
-    results,
-    suffix: ` (${summary.pulled} of ${summary.total} linked worktrees pulled${skippedNote})`
-  }
-}
-
 export async function syncForkWithUpstream(repo, targetDir, options) {
-  const { useSsh = false, statusDisplay, gitFactory, includeWorktrees = true } = options
+  const { useSsh = false, statusDisplay, gitFactory, includeWorktrees = true, pullOptions = {} } = options
   const repoName = repo.name
   const parentInfo = normalizeForkParent(repo.parent)
 
@@ -158,7 +134,7 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
     const simpleGit = gitFactory(repoPath)
 
     const status = await simpleGit.status()
-    if (status.files.length > 0) {
+    if (hasTrackedChanges(status)) {
       statusDisplay.updateRepo(repoName, 'uncommitted', 'Has uncommitted changes, skipped')
       return { success: true, type: 'uncommitted' }
     }
@@ -167,8 +143,10 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
     await ensureUpstreamRemote(simpleGit, getUpstreamUrl(parentInfo, useSsh))
 
     statusDisplay.updateRepo(repoName, 'pulling', 'Fetching fork and upstream branches...')
-    await simpleGit.fetch(['origin'])
-    await simpleGit.fetch(['upstream'])
+    const onProgress = message => statusDisplay.updateRepo(repoName, 'pulling', message)
+    const policy = { ...pullOptions, onProgress, gitFactory }
+    await retryFetch(() => simpleGit.fetch(['origin']), policy)
+    await retryFetch(() => simpleGit.fetch(['upstream']), policy)
 
     const originBranches = await getRemoteBranchNames(simpleGit, 'origin')
     const upstreamBranch = await getDefaultBranchFromRemote(
@@ -185,17 +163,16 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
 
     // Git refuses to check out a branch held by another worktree, so the sync
     // runs inside the worktree that already has the upstream branch.
-    const linkedWorktrees = includeWorktrees ? await listLinkedWorktrees(simpleGit) : []
+    const linkedWorktrees = includeWorktrees ? await worktreesForPull(simpleGit, policy) : []
     const branchWorktree = findWorktreeForBranch(linkedWorktrees, upstreamBranch)
     const syncGit = branchWorktree ? gitFactory(branchWorktree.path) : simpleGit
     const otherWorktrees = branchWorktree
       ? linkedWorktrees.filter(worktree => worktree.path !== branchWorktree.path)
       : linkedWorktrees
-    const onProgress = message => statusDisplay.updateRepo(repoName, 'pulling', message)
 
     if (branchWorktree) {
       const worktreeStatus = await syncGit.status()
-      if (worktreeStatus.files.length > 0) {
+      if (hasTrackedChanges(worktreeStatus)) {
         const label = worktreeLabel(branchWorktree.path)
         statusDisplay.updateRepo(repoName, 'uncommitted', `Has uncommitted changes in worktree ${label}, skipped`)
         return { success: true, type: 'uncommitted', details: { worktree: branchWorktree.path } }
@@ -207,17 +184,15 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
 
     if (originBranches.includes(upstreamBranch)) {
       statusDisplay.updateRepo(repoName, 'pulling', `Pulling origin/${upstreamBranch}...`)
-      await syncGit.pull('origin', upstreamBranch)
+      await pullBranch(syncGit, policy, 'origin', upstreamBranch)
     }
 
-    const beforeMerge = await getHeadSha(syncGit)
     statusDisplay.updateRepo(repoName, 'pulling', `Merging upstream/${upstreamBranch}...`)
-    await syncGit.merge([`upstream/${upstreamBranch}`])
-    const afterMerge = await getHeadSha(syncGit)
+    const changed = await integrateBranch(syncGit, `upstream/${upstreamBranch}`, policy)
 
-    if (beforeMerge === afterMerge && originBranches.includes(upstreamBranch)) {
-      const linked = await pullRemainingWorktrees(otherWorktrees, gitFactory, onProgress)
-      statusDisplay.updateRepo(repoName, 'success', `Already up to date with upstream/${upstreamBranch}${linked.suffix}`)
+    if (!changed && originBranches.includes(upstreamBranch)) {
+      const linked = await pullRemainingWorktrees(otherWorktrees, policy)
+      statusDisplay.updateRepo(repoName, linked.status, `Already up to date with upstream/${upstreamBranch}${linked.suffix}`, linked.details)
       return {
         success: true,
         type: 'up_to_date_with_upstream',
@@ -228,8 +203,8 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
 
     statusDisplay.updateRepo(repoName, 'pulling', 'Pushing synchronized changes...')
     await syncGit.push('origin', upstreamBranch)
-    const linked = await pullRemainingWorktrees(otherWorktrees, gitFactory, onProgress)
-    statusDisplay.updateRepo(repoName, 'success', `Successfully synced fork with upstream/${upstreamBranch}${linked.suffix}`)
+    const linked = await pullRemainingWorktrees(otherWorktrees, policy)
+    statusDisplay.updateRepo(repoName, linked.status, `Successfully synced fork with upstream/${upstreamBranch}${linked.suffix}`, linked.details)
     return {
       success: true,
       type: 'synced_with_upstream',
@@ -237,9 +212,9 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
       worktrees: linked.results
     }
   } catch (error) {
-    const message = isMergeConflict(error)
-      ? `Merge conflict with upstream: ${error.message}`
-      : `Sync failed: ${error.message}`
+    const message = /conflict|automatic merge failed/i.test(error.message)
+      ? `Merge conflict with upstream: ${explainPullError(error)}`
+      : `Sync failed: ${explainPullError(error)}`
     statusDisplay.updateRepo(repoName, 'failed', message)
     return { success: false, type: 'fork_sync', error: error.message }
   }

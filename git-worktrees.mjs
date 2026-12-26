@@ -5,6 +5,7 @@
 // the repository directory. Operations that pull data or destroy data must
 // consider all of them, not only the main worktree.
 // See https://git-scm.com/docs/git-worktree for the porcelain format.
+import { explainPullError, pullBranch, withCleanWorktree } from './pull-policy.mjs'
 import path from 'path'
 import { existsSync } from 'fs'
 
@@ -100,6 +101,12 @@ export async function listLinkedWorktrees(simpleGit) {
   return worktrees.filter(worktree => !worktree.isMain && !worktree.isBare && !worktree.isPrunable)
 }
 
+// Keep stale records visible for reporting unless the user requests pruning.
+export async function worktreesForPull(git, options) {
+  if (options.pruneStaleWorktrees) await git.raw(['worktree', 'prune', '--expire', 'now'])
+  return (await listWorktrees(git)).filter(entry => !entry.isMain && !entry.isBare)
+}
+
 export function worktreeLabel(worktreePath) {
   return path.basename(worktreePath) || worktreePath
 }
@@ -169,37 +176,29 @@ export async function pullWorktree(worktree, options) {
   const label = worktreeLabel(worktree.path)
   const base = { label, path: worktree.path, branch: worktree.branch }
 
-  if (!worktreeExists(worktree)) {
-    return { ...base, success: true, type: 'missing', message: `Worktree ${label} is missing on disk, skipped` }
+  if (worktree.isPrunable || !worktreeExists(worktree)) {
+    return { ...base, success: true, type: 'missing', message: 'Stale or missing, skipped. Check the mount before using --prune-stale-worktrees.' }
+  }
+  if (worktree.isDetached || !worktree.branch) {
+    return { ...base, success: true, type: 'detached', message: 'Detached HEAD, skipped. Check out a branch to pull.' }
   }
 
-  const simpleGit = gitFactory(worktree.path)
-
   try {
-    const status = await simpleGit.status()
-    if (status.files.length > 0) {
-      return { ...base, success: true, type: 'uncommitted', message: `Worktree ${label} has uncommitted changes, skipped` }
+    const simpleGit = gitFactory(worktree.path)
+    if (!(await getUpstreamBranch(simpleGit))) {
+      return { ...base, success: true, type: 'no_upstream', message: 'Missing upstream, skipped. Check git branch -vv and use git branch --set-upstream-to.' }
     }
 
-    if (worktree.isDetached || !worktree.branch) {
-      return { ...base, success: true, type: 'detached', message: `Worktree ${label} has a detached HEAD, skipped` }
-    }
-
-    const upstream = await getUpstreamBranch(simpleGit)
-    if (!upstream) {
-      return { ...base, success: true, type: 'no_upstream', message: `Worktree ${label} has no upstream branch, skipped` }
-    }
-
-    if (pullDefaultIntoCurrent) {
-      const result = await pullDefaultIntoCurrent(simpleGit, message => onProgress(`${label}: ${message}`))
-      return { ...base, ...result }
-    }
-
-    onProgress(`Pulling ${worktree.branch} in worktree ${label}...`)
-    await simpleGit.pull()
-    return { ...base, success: true, type: 'pulled', message: `Pulled ${worktree.branch} in worktree ${label}` }
+    const progress = message => onProgress(`${label}: ${message}`)
+    const result = await withCleanWorktree(simpleGit, options, async () => {
+      if (pullDefaultIntoCurrent) return pullDefaultIntoCurrent(simpleGit, progress)
+      onProgress(`Pulling ${worktree.branch} in worktree ${label}...`)
+      await pullBranch(simpleGit, { ...options, onProgress: progress })
+      return { success: true, type: 'pulled', message: `Pulled ${worktree.branch}` }
+    })
+    return { ...base, ...result }
   } catch (error) {
-    return { ...base, success: false, type: 'failed', error: error.message, message: `Worktree ${label} failed: ${error.message}` }
+    return { ...base, success: false, type: 'failed', error: error.message, message: `${explainPullError(error)} Use --no-worktrees to skip linked checkouts.` }
   }
 }
 
@@ -231,48 +230,37 @@ export function summarizeWorktreeResults(results) {
   return summary
 }
 
-function pluralizeWorktrees(count) {
-  return count === 1 ? '1 worktree' : `${count} worktrees`
+export function worktreeDetails(results) {
+  return results.filter(result => !result.success || !PULLED_TYPES.has(result.type) || result.details?.pushError)
+    .map(result => `${result.path} (${result.branch || 'detached'}): ${result.success ? '' : 'failed. '}${result.message}`)
 }
 
-// Build the repository level status shown for a worktree-aware operation.
-export function buildWorktreeStatusMessage(mainResult, linkedResults) {
-  const mainPulled = mainResult.success && mainResult.type !== 'uncommitted'
-  const mainUncommitted = mainResult.type === 'uncommitted'
-  const summary = summarizeWorktreeResults(linkedResults)
-  const totalWorktrees = summary.total + 1
-  const pulledCount = summary.pulled + (mainPulled ? 1 : 0)
+function counts(summary) {
+  const skipped = summary.skipped + summary.uncommitted
+  return (summary.failed ? `, ${summary.failed} failed` : '') + (skipped ? `, ${skipped} skipped` : '')
+}
 
-  if (!mainResult.success || summary.failed > 0) {
-    const failure = !mainResult.success
-      ? mainResult.error || 'main worktree failed'
-      : linkedResults.find(result => !result.success)?.message
-    return { status: 'failed', type: 'pull', message: `Error: ${failure}` }
-  }
-
-  if (pulledCount === 0 && (mainUncommitted || summary.uncommitted > 0)) {
-    return {
-      status: 'uncommitted',
-      type: 'uncommitted',
-      message: `Has uncommitted changes in all ${pluralizeWorktrees(totalWorktrees)}, skipped`
-    }
-  }
-
-  const notes = []
-  if (mainUncommitted) {
-    notes.push('main worktree has uncommitted changes')
-  }
-  if (summary.uncommitted > 0) {
-    notes.push(`${pluralizeWorktrees(summary.uncommitted)} with uncommitted changes`)
-  }
-  if (summary.skipped > 0) {
-    notes.push(`${pluralizeWorktrees(summary.skipped)} skipped`)
-  }
-
-  const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : ''
+export async function pullRemainingWorktrees(worktrees, options) {
+  const results = await pullWorktrees(worktrees, options)
+  const summary = summarizeWorktreeResults(results)
   return {
-    status: 'success',
-    type: 'pulled',
-    message: `Successfully pulled ${pulledCount} of ${pluralizeWorktrees(totalWorktrees)}${suffix}`
+    results,
+    status: summary.failed ? 'partial' : 'success',
+    details: worktreeDetails(results),
+    suffix: summary.total ? ` (${summary.pulled} of ${summary.total} linked worktrees pulled${counts(summary)})` : ''
   }
+}
+
+export function buildWorktreeStatusMessage(mainResult, linkedResults) {
+  const summary = summarizeWorktreeResults([mainResult, ...linkedResults])
+  const message = `${summary.pulled} of ${summary.total} worktrees${counts(summary)}`
+  if (!mainResult.success) {
+    return { status: 'failed', type: 'pull', message: `Pulled ${message}. Main worktree: ${mainResult.message || mainResult.error}` }
+  }
+  if (summary.failed) return { status: 'partial', type: 'partial', message: `Pulled ${message}` }
+  if (!summary.pulled) {
+    const status = summary.uncommitted ? 'uncommitted' : 'skipped'
+    return { status, type: status, message: `Pulled ${message}` }
+  }
+  return { status: 'success', type: 'pulled', message: `Successfully pulled ${message}` }
 }

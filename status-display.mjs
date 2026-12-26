@@ -84,12 +84,13 @@ class StatusDisplay {
     this.isDirty = true
   }
 
-  updateRepo(name, status, message = '') {
+  updateRepo(name, status, message = '', details = []) {
     const repo = this.repos.get(name)
     if (repo) {
       const oldStatus = repo.status
       repo.status = status
       repo.message = message
+      repo.details = details
       if (status !== 'pending') {
         repo.endTime = Date.now()
       }
@@ -130,7 +131,7 @@ class StatusDisplay {
     const statusIcon = this.getStatusIcon(repo.status)
     const statusColor = this.getStatusColor(repo.status)
     // Only show static time for completed statuses in append-only mode
-    const duration = (repo.status === 'success' || repo.status === 'failed' || repo.status === 'skipped' || repo.status === 'uncommitted') && repo.endTime
+    const duration = (repo.status === 'partial' || repo.status === 'success' || repo.status === 'failed' || repo.status === 'skipped' || repo.status === 'uncommitted') && repo.endTime
       ? `${((repo.endTime - repo.startTime) / 1000).toFixed(1)}s`
       : `${((Date.now() - repo.startTime) / 1000).toFixed(1)}s`
 
@@ -310,6 +311,7 @@ class StatusDisplay {
       case 'pulling': return '📥'
       case 'checking': return '🔍'
       case 'deleting': return '🗑️ '
+      case 'partial': return '⚠️ '
       case 'success': return '✅'
       case 'failed': return '❌'
       case 'skipped': return '⚠️ '
@@ -320,6 +322,7 @@ class StatusDisplay {
 
   getStatusMessage(status) {
     switch (status) {
+      case 'partial': return 'Partially pulled'
       case 'success': return 'Successfully pulled'
       case 'failed': return 'Failed to pull'
       case 'skipped': return 'Skipped - not a git repository'
@@ -339,6 +342,7 @@ class StatusDisplay {
       case 'pulling':
       case 'checking':
       case 'deleting': return colors.cyan  // Changed to cyan to match progress bar "active"
+      case 'partial': return colors.yellow
       case 'success': return colors.green
       case 'failed': return colors.red
       case 'skipped': return colors.yellow
@@ -374,6 +378,7 @@ class StatusDisplay {
     // Count statuses
     const statusCounts = {
       success: 0,
+      partial: 0,
       failed: 0,
       pending: 0,
       pulling: 0,
@@ -395,14 +400,14 @@ class StatusDisplay {
       0,
       Math.min(DEFAULTS.PROGRESS_BAR_WIDTH, this.terminalWidth - DEFAULTS.PROGRESS_BAR_RESERVED_SPACE)
     )
-    const completed = statusCounts.success + statusCounts.failed + statusCounts.skipped + statusCounts.uncommitted
+    const completed = statusCounts.success + statusCounts.failed + statusCounts.skipped + statusCounts.partial + statusCounts.uncommitted
     const inProgress = statusCounts.pulling + statusCounts.cloning + statusCounts.checking + statusCounts.deleting
     const pending = statusCounts.pending
 
     // Create bar segments - ensure they sum to barWidth
     let successWidth = Math.round((statusCounts.success / repoCount) * barWidth)
     const failedWidth = Math.round((statusCounts.failed / repoCount) * barWidth)
-    const skippedWidth = Math.round(((statusCounts.skipped + statusCounts.uncommitted) / repoCount) * barWidth)
+    const skippedWidth = Math.round(((statusCounts.skipped + statusCounts.partial + statusCounts.uncommitted) / repoCount) * barWidth)
     const inProgressWidth = Math.round((inProgress / repoCount) * barWidth)
     let pendingWidth = barWidth - successWidth - failedWidth - skippedWidth - inProgressWidth
 
@@ -458,6 +463,7 @@ class StatusDisplay {
       synced_with_upstream: 0,
       up_to_date_with_upstream: 0,
       deleted: 0,
+      partial: 0,
       failed: 0,
       skipped: 0,
       uncommitted: 0,
@@ -479,6 +485,9 @@ class StatusDisplay {
           else if (repo.message.includes('deleted')) summary.deleted++
           else if (repo.message.includes('uncommitted')) summary.uncommitted++
           break
+        case 'partial':
+          summary.partial++
+          break
         case 'failed':
           if (repo.message.includes('Merge conflict with upstream')) summary.upstream_merge_conflicts++
           else if (repo.message.includes('Merge conflict')) summary.merge_conflicts++
@@ -491,6 +500,12 @@ class StatusDisplay {
           summary.uncommitted++
           break
       }
+    }
+
+    for (const repo of this.repos.values()) {
+      if (!repo.details?.length) continue
+      log('yellow', `${repo.name}: ${repo.message}`)
+      for (const detail of repo.details) console.log(`  ${detail}`)
     }
 
     // Print errors list (append-only, after all repos are done)
@@ -508,6 +523,7 @@ class StatusDisplay {
     if (summary.up_to_date_with_upstream > 0) log('green', `✅ Up to date with upstream: ${summary.up_to_date_with_upstream}`)
     if (summary.deleted > 0) log('green', `✅ Deleted: ${summary.deleted}`)
     if (summary.uncommitted > 0) log('yellow', `🔄 Uncommitted changes: ${summary.uncommitted}`)
+    if (summary.partial > 0) log('yellow', `⚠️  Partial: ${summary.partial}`)
     if (summary.skipped > 0) log('yellow', `⚠️  Skipped: ${summary.skipped}`)
     if (summary.upstream_merge_conflicts > 0) log('red', `💥 Upstream merge conflicts: ${summary.upstream_merge_conflicts}`)
     if (summary.merge_conflicts > 0) log('red', `💥 Merge conflicts: ${summary.merge_conflicts}`)

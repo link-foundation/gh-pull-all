@@ -456,6 +456,7 @@ class StatusDisplay {
     const summary = {
       cloned: 0,
       pulled: 0,
+      rebased: 0,
       merged_from_default: 0,
       up_to_date_with_default: 0,
       switched_to_default: 0,
@@ -475,6 +476,7 @@ class StatusDisplay {
       switch (repo.status) {
         case 'success':
           if (repo.message.includes('cloned')) summary.cloned++
+          else if (repo.message.startsWith('Rebased ')) summary.rebased++
           else if (repo.message.includes('merged') && repo.message.includes('into')) summary.merged_from_default++
           else if (repo.message.includes('synced fork with upstream')) summary.synced_with_upstream++
           else if (repo.message.includes('up to date with upstream')) summary.up_to_date_with_upstream++
@@ -503,9 +505,10 @@ class StatusDisplay {
     }
 
     for (const repo of this.repos.values()) {
-      if (!repo.details?.length) continue
-      log('yellow', `${repo.name}: ${repo.message}`)
-      for (const detail of repo.details) console.log(`  ${detail}`)
+      if (!repo.details?.length && repo.status !== 'uncommitted') continue
+      if (repo.status !== 'failed') log('yellow', `${repo.name}: ${repo.message}`)
+      else log('yellow', `${repo.name} linked worktrees`)
+      for (const detail of repo.details || []) console.log(`  ${detail}`)
     }
 
     // Print errors list (append-only, after all repos are done)
@@ -515,6 +518,7 @@ class StatusDisplay {
     log('blue', `${colors.bold}📊 Summary:${colors.reset}`)
     if (summary.cloned > 0) log('green', `✅ Cloned: ${summary.cloned}`)
     if (summary.pulled > 0) log('green', `✅ Pulled: ${summary.pulled}`)
+    if (summary.rebased > 0) log('green', `Rebased onto default branch: ${summary.rebased}`)
     if (summary.merged_from_default > 0) log('green', `🔀 Merged from default branch: ${summary.merged_from_default}`)
     if (summary.up_to_date_with_default > 0) log('green', `✅ Up to date with default: ${summary.up_to_date_with_default}`)
     if (summary.switched_to_default > 0) log('green', `🔄 Switched to default branch: ${summary.switched_to_default}`)

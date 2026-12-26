@@ -518,10 +518,11 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
     const onProgress = message => statusDisplay.updateRepo(repoName, 'pulling', message)
 
     const status = await simpleGit.status()
-    if (hasTrackedChanges(status)) {
-      statusDisplay.updateRepo(repoName, 'uncommitted', 'Has uncommitted changes, skipped. Commit or stash before switching branches.')
-      return { success: true, type: 'uncommitted' }
-    }
+    const skipSwitch = () => reportResult(repoName, statusDisplay, {
+      success: true, type: 'uncommitted', message: 'Has uncommitted changes, skipped. Commit or stash before switching branches.'
+    })
+    if (hasTrackedChanges(status) && !pullOptions.stashDirtyWorktrees) return skipSwitch()
+    const policy = { ...pullOptions, gitFactory: createGit, onProgress }
 
     statusDisplay.updateRepo(repoName, 'pulling', 'Fetching all branches...')
     await retryFetch(() => simpleGit.fetch(['--all']), { ...pullOptions, onProgress })
@@ -539,8 +540,9 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
     if (currentBranchName === defaultBranch) {
       // Already on default branch, but still pull latest changes
       statusDisplay.updateRepo(repoName, 'pulling', `Already on ${defaultBranch}, pulling latest changes...`)
-      await pullBranch(simpleGit, { ...pullOptions, onProgress }, remoteName, defaultBranch)
-      const linked = await pullRemainingWorktrees(linkedWorktrees, { ...pullOptions, gitFactory: createGit, onProgress })
+      const result = await withCleanWorktree(simpleGit, policy, () => pullBranch(simpleGit, policy, remoteName, defaultBranch))
+      if (result?.type === 'uncommitted') return reportResult(repoName, statusDisplay, result)
+      const linked = await pullRemainingWorktrees(linkedWorktrees, policy)
       statusDisplay.updateRepo(repoName, linked.status, `Already on default branch ${defaultBranch} and pulled latest changes${linked.suffix}`, linked.details)
       return { success: true, type: 'already_on_default', details: { defaultBranch }, worktrees: linked.results }
     }
@@ -550,7 +552,7 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
     const defaultBranchWorktree = findWorktreeForBranch(linkedWorktrees, defaultBranch)
     if (defaultBranchWorktree) {
       const label = worktreeLabel(defaultBranchWorktree.path)
-      const linked = await pullRemainingWorktrees(linkedWorktrees, { ...pullOptions, gitFactory: createGit, onProgress })
+      const linked = await pullRemainingWorktrees(linkedWorktrees, policy)
       statusDisplay.updateRepo(
         repoName,
         linked.status,
@@ -564,6 +566,8 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
       }
     }
 
+    // Never transplant edits from the original branch to a different one.
+    if (hasTrackedChanges(status)) return skipSwitch()
     // Switch to default branch
     statusDisplay.updateRepo(repoName, 'pulling', `Switching to ${defaultBranch}...`)
     try {
@@ -582,7 +586,7 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
     // After switching to default branch, always pull the latest changes.
     statusDisplay.updateRepo(repoName, 'pulling', `Pulling latest changes from ${remoteName}/${defaultBranch}...`)
     await pullBranch(simpleGit, { ...pullOptions, onProgress }, remoteName, defaultBranch)
-    const linked = await pullRemainingWorktrees(linkedWorktrees, { ...pullOptions, gitFactory: createGit, onProgress })
+    const linked = await pullRemainingWorktrees(linkedWorktrees, policy)
     statusDisplay.updateRepo(repoName, linked.status, `Switched from ${currentBranchName} to ${defaultBranch} and pulled latest changes${linked.suffix}`, linked.details)
     return { success: true, type: 'switched_to_default', details: { from: currentBranchName, to: defaultBranch }, worktrees: linked.results }
   } catch (error) {
@@ -671,7 +675,7 @@ function reportResult(repoName, statusDisplay, result) {
       ? 'uncommitted'
       : 'success'
 
-  statusDisplay.updateRepo(repoName, status, result.message, status === 'uncommitted' ? [result.message] : [])
+  statusDisplay.updateRepo(repoName, status, result.message)
   return result
 }
 
@@ -693,7 +697,13 @@ async function pullRepository(repoName, targetDir, statusDisplay, pullFromDefaul
     ...pullOptions,
     gitFactory: createGit,
     onProgress,
-    pullDefaultIntoCurrent: pullFromDefault ? pullDefaultIntoCurrentBranch : null
+    pullDefaultIntoCurrent: pullFromDefault ? async (git, progress) => {
+      // If the main checkout skipped or failed its fetch, do not merge stale refs.
+      if (!mainResult.success || mainResult.type === 'uncommitted') {
+        await retryFetch(() => git.fetch(['--all']), { ...pullOptions, onProgress: progress })
+      }
+      return pullDefaultIntoCurrentBranch(git, progress)
+    } : null
   })
 
   const combined = buildWorktreeStatusMessage(mainResult, linkedResults)

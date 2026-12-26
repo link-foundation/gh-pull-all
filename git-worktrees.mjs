@@ -210,7 +210,7 @@ export async function pullWorktrees(worktrees, options) {
   return results
 }
 
-const PULLED_TYPES = new Set(['pulled', 'pulled_default', 'merged_from_default', 'up_to_date_with_default'])
+const PULLED_TYPES = new Set(['pulled_empty', 'pulled', 'pulled_default', 'merged_from_default', 'up_to_date_with_default'])
 
 export function summarizeWorktreeResults(results) {
   const summary = { total: results.length, pulled: 0, uncommitted: 0, skipped: 0, failed: 0 }

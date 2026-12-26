@@ -1,11 +1,11 @@
-import { retryFetch, pullBranch, integrateBranch, hasTrackedChanges, explainPullError } from './pull-policy.mjs'
+import { retryFetch, pullBranch, integrateBranch, hasTrackedChanges, explainPullError, withCleanWorktree } from './pull-policy.mjs'
 import path from 'path'
 
 import {
   findWorktreeForBranch,
   worktreesForPull,
   pullRemainingWorktrees,
-  worktreeLabel
+  worktreeExists
 } from './git-worktrees.mjs'
 
 function getParentOwnerLogin(parent) {
@@ -134,8 +134,8 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
     const simpleGit = gitFactory(repoPath)
 
     const status = await simpleGit.status()
-    if (hasTrackedChanges(status)) {
-      statusDisplay.updateRepo(repoName, 'uncommitted', 'Has uncommitted changes, skipped')
+    if (hasTrackedChanges(status) && !pullOptions.stashDirtyWorktrees) {
+      statusDisplay.updateRepo(repoName, 'uncommitted', 'Has uncommitted changes, skipped. Commit or stash before syncing, or use --stash-dirty-worktrees for in-place pulls.')
       return { success: true, type: 'uncommitted' }
     }
 
@@ -165,49 +165,45 @@ export async function syncForkWithUpstream(repo, targetDir, options) {
     // runs inside the worktree that already has the upstream branch.
     const linkedWorktrees = includeWorktrees ? await worktreesForPull(simpleGit, policy) : []
     const branchWorktree = findWorktreeForBranch(linkedWorktrees, upstreamBranch)
+    if (branchWorktree && (branchWorktree.isPrunable || !worktreeExists(branchWorktree))) {
+      statusDisplay.updateRepo(repoName, 'skipped', 'Upstream branch worktree unavailable', [
+        `${branchWorktree.path}: Check the mount before using --prune-stale-worktrees.`
+      ])
+      return { success: true, type: 'missing' }
+    }
     const syncGit = branchWorktree ? gitFactory(branchWorktree.path) : simpleGit
-    const otherWorktrees = branchWorktree
-      ? linkedWorktrees.filter(worktree => worktree.path !== branchWorktree.path)
-      : linkedWorktrees
+    if (!branchWorktree && hasTrackedChanges(status) && await getCurrentBranchName(syncGit) !== upstreamBranch) {
+      statusDisplay.updateRepo(repoName, 'uncommitted', 'Commit or stash changes before switching branches.')
+      return { success: true, type: 'uncommitted' }
+    }
 
-    if (branchWorktree) {
-      const worktreeStatus = await syncGit.status()
-      if (hasTrackedChanges(worktreeStatus)) {
-        const label = worktreeLabel(branchWorktree.path)
-        statusDisplay.updateRepo(repoName, 'uncommitted', `Has uncommitted changes in worktree ${label}, skipped`)
-        return { success: true, type: 'uncommitted', details: { worktree: branchWorktree.path } }
+    const result = await withCleanWorktree(syncGit, policy, async () => {
+      onProgress(`Checking out ${upstreamBranch}...`)
+      await checkoutForkBranch(syncGit, upstreamBranch, originBranches)
+      const hasOrigin = originBranches.includes(upstreamBranch)
+      if (hasOrigin) {
+        onProgress(`Pulling origin/${upstreamBranch}...`)
+        await pullBranch(syncGit, policy, 'origin', upstreamBranch)
       }
-    }
 
-    statusDisplay.updateRepo(repoName, 'pulling', `Checking out ${upstreamBranch}...`)
-    await checkoutForkBranch(syncGit, upstreamBranch, originBranches)
-
-    if (originBranches.includes(upstreamBranch)) {
-      statusDisplay.updateRepo(repoName, 'pulling', `Pulling origin/${upstreamBranch}...`)
-      await pullBranch(syncGit, policy, 'origin', upstreamBranch)
-    }
-
-    statusDisplay.updateRepo(repoName, 'pulling', `Merging upstream/${upstreamBranch}...`)
-    const changed = await integrateBranch(syncGit, `upstream/${upstreamBranch}`, policy)
-
-    if (!changed && originBranches.includes(upstreamBranch)) {
-      const linked = await pullRemainingWorktrees(otherWorktrees, policy)
-      statusDisplay.updateRepo(repoName, linked.status, `Already up to date with upstream/${upstreamBranch}${linked.suffix}`, linked.details)
-      return {
-        success: true,
-        type: 'up_to_date_with_upstream',
-        details: { upstream: parentInfo.fullName, branch: upstreamBranch },
-        worktrees: linked.results
+      onProgress(`Integrating upstream/${upstreamBranch}...`)
+      const changed = await integrateBranch(syncGit, `upstream/${upstreamBranch}`, policy)
+      if (!changed && hasOrigin) {
+        return { type: 'up_to_date_with_upstream', message: `Already up to date with upstream/${upstreamBranch}` }
       }
+      onProgress('Pushing synchronized changes...')
+      await syncGit.push('origin', upstreamBranch)
+      return { type: 'synced_with_upstream', message: `Successfully synced fork with upstream/${upstreamBranch}` }
+    })
+    if (result.type === 'uncommitted') {
+      statusDisplay.updateRepo(repoName, 'uncommitted', `${branchWorktree?.path || repoPath}: ${result.message}`)
+      return result
     }
-
-    statusDisplay.updateRepo(repoName, 'pulling', 'Pushing synchronized changes...')
-    await syncGit.push('origin', upstreamBranch)
-    const linked = await pullRemainingWorktrees(otherWorktrees, policy)
-    statusDisplay.updateRepo(repoName, linked.status, `Successfully synced fork with upstream/${upstreamBranch}${linked.suffix}`, linked.details)
+    const linked = await pullRemainingWorktrees(linkedWorktrees.filter(entry => entry !== branchWorktree), policy)
+    statusDisplay.updateRepo(repoName, linked.status, result.message + linked.suffix, linked.details)
     return {
       success: true,
-      type: 'synced_with_upstream',
+      type: result.type,
       details: { upstream: parentInfo.fullName, branch: upstreamBranch },
       worktrees: linked.results
     }

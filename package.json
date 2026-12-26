@@ -67,6 +67,7 @@
     "auto-detect.mjs",
     "fork-sync.mjs",
     "git-worktrees.mjs",
+    "pull-policy.mjs",
     "github-repositories.mjs",
     "help-text.mjs",
     "load-use-m.mjs",

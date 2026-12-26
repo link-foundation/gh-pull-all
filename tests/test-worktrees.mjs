@@ -146,6 +146,9 @@ async function testPullUpdatesLinkedWorktrees() {
     const worktreePath = path.join(testRoot, 'worktree-pull-feature')
     runGit(['-C', fixture.repoPath, 'worktree', 'add', '--quiet', worktreePath, 'feature'])
 
+    for (const dir of [fixture.repoPath, worktreePath]) {
+      await fs.writeFile(path.join(dir, 'notes.txt'), 'untracked')
+    }
     await pushCommitToLocalRemote(fixture.remote.seedDir, 'main', 'main-update.txt', 'main update\n')
     await pushCommitToLocalRemote(fixture.remote.seedDir, 'feature', 'feature-update.txt', 'feature update\n')
 
@@ -154,6 +157,24 @@ async function testPullUpdatesLinkedWorktrees() {
 
     assert(await pathExists(path.join(fixture.repoPath, 'main-update.txt')), 'Main worktree must be pulled')
     assert(await pathExists(path.join(worktreePath, 'feature-update.txt')), 'Linked worktree must be pulled')
+
+    for (const dir of [fixture.repoPath, worktreePath]) {
+      assert(await fs.readFile(path.join(dir, 'notes.txt'), 'utf8') === 'untracked', 'Untracked files must survive')
+    }
+
+    // A new tracked file with the same name must be refused by Git.
+    await pushCommitToLocalRemote(fixture.remote.seedDir, 'feature', 'notes.txt', 'remote')
+    const partial = runGhPullAll(fixture.cliArgs, fixture.env)
+    assertIncludes(partial, '1 of 2 worktrees, 1 failed', 'Report the linked failure separately')
+    assertIncludes(partial, 'Partial: 1', 'A linked failure must not fail the repository')
+    assertIncludes(partial, 'Move the conflicting untracked files', 'Explain collision recovery')
+    assert(await fs.readFile(path.join(worktreePath, 'notes.txt'), 'utf8') === 'untracked', 'Collision must preserve data')
+
+    await fs.rm(worktreePath, { recursive: true })
+    assertIncludes(runGhPullAll([...fixture.cliArgs, '--skip-stale-worktrees'], fixture.env), 'Stale or missing', 'Report a stale worktree')
+    assertIncludes(runGit(['-C', fixture.repoPath, 'worktree', 'list', '--porcelain']), worktreePath, 'Skip preserves metadata')
+    runGhPullAll([...fixture.cliArgs, '--prune-stale-worktrees'], fixture.env)
+    assert(!runGit(['-C', fixture.repoPath, 'worktree', 'list', '--porcelain']).includes(worktreePath), 'Explicit prune removes stale metadata')
 
     log('green', '✅ Linked worktrees are pulled together with the main worktree')
   } finally {
@@ -193,6 +214,9 @@ async function testDirtyLinkedWorktreeIsSkipped() {
     const worktreePath = path.join(testRoot, 'worktree-dirty-feature')
     runGit(['-C', fixture.repoPath, 'worktree', 'add', '--quiet', worktreePath, 'feature'])
     await fs.writeFile(path.join(worktreePath, 'local-work.txt'), 'work in progress\n')
+    runGit(['-C', worktreePath, 'config', 'user.name', 'Test User'])
+    runGit(['-C', worktreePath, 'config', 'user.email', 'test@example.com'])
+    runGit(['-C', worktreePath, 'add', 'local-work.txt'])
 
     await pushCommitToLocalRemote(fixture.remote.seedDir, 'feature', 'feature-update.txt', 'feature update\n')
 
@@ -204,6 +228,10 @@ async function testDirtyLinkedWorktreeIsSkipped() {
       'A dirty worktree must not be pulled'
     )
 
+    const stashed = runGhPullAll([...fixture.cliArgs, '--stash-dirty-worktrees'], fixture.env)
+    assertIncludes(stashed, 'Successfully pulled 2 of 2 worktrees', 'Stashing allows a dirty pull')
+    assertIncludes(runGit(['-C', worktreePath, 'diff', '--cached', '--name-only']), 'local-work.txt', 'Staging restored')
+    assert(!runGit(['-C', worktreePath, 'stash', 'list']), 'Successful restore cleans up the temporary stash')
     log('green', '✅ Dirty linked worktrees are skipped')
   } finally {
     await fs.rm(testRoot, { recursive: true, force: true })
@@ -274,10 +302,46 @@ async function testSwitchToDefaultWithWorktreeHoldingDefault() {
   }
 }
 
+async function testDivergence() {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'gh-pull-all-diverged-'))
+  try {
+    const { repoPath, remote, cliArgs, env } = await setupFixture(root, 'diverged')
+    const git = (...args) => runGit(['-C', repoPath, ...args])
+    const run = (...flags) => runGhPullAll([...cliArgs, ...flags], env)
+    git('config', 'user.name', 'Test User')
+    git('config', 'user.email', 'test@example.com')
+    git('config', 'pull.rebase', 'true')
+    const base = git('rev-parse', 'HEAD')
+    await fs.writeFile(path.join(repoPath, 'README.md'), 'local\n')
+    git('commit', '-am', 'Local edit')
+    const local = git('rev-parse', 'HEAD')
+    await pushCommitToLocalRemote(remote.seedDir, 'main', 'README.md', 'incoming\n')
+
+    assertIncludes(run(), 'Branches diverged', 'Divergence requires an explicit strategy')
+    assert(git('rev-parse', 'HEAD') === local && !git('status', '--porcelain'), 'Default must leave checkout intact')
+    for (const [side, expected] of [['ours', 'local'], ['theirs', 'incoming']]) {
+      git('reset', '--hard', local)
+      const output = run('-X', side)
+      assertIncludes(output, 'Successfully pulled', 'Explicit strategy should merge')
+      assert(git('show', 'HEAD:README.md') === expected, `Wrong side for -X ${side}`)
+      assert(git('rev-parse', 'HEAD^2') === git('rev-parse', 'origin/main'), 'Both parents should be retained')
+    }
+    git('reset', '--hard', base)
+    git('commit', '--allow-empty', '-m', 'Replay me')
+    assertIncludes(run('--rebase'), 'Successfully pulled', 'Explicit rebase should replay local history')
+    assert(git('rev-parse', 'HEAD^') === git('rev-parse', 'origin/main'), 'Rebase must replay onto remote')
+    assertIncludes(run('--ff-only', '--rebase'), 'Choose one', 'Reject incompatible flags')
+    assertIncludes(run('--retry', '-1'), 'non-negative integer', 'Reject negative retries')
+  } finally {
+    await fs.rm(root, { recursive: true, force: true })
+  }
+}
+
 async function main() {
   log('blue', '🧪 Testing git worktree support...')
 
   testParseWorktreeList()
+  await testDivergence()
   await testPullUpdatesLinkedWorktrees()
   await testNoWorktreesOptOut()
   await testDirtyLinkedWorktreeIsSkipped()

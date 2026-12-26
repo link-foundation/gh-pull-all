@@ -17,6 +17,13 @@ Options:
       --pull-changes-to-fork    Update forks with changes from their parent repositories
       --worktrees               Process all active git worktrees (default: true)
       --no-worktrees            Process only the main worktree of each repository
+      --retry <n>               Extra attempts for transient fetch failures (default 1, 0 disables)
+      --ff-only                 Require a fast-forward (default for ordinary pulls)
+      --rebase                  Rebase local commits instead of merging
+  -X, --strategy-option <side>  Merge and favor ours or theirs for conflicting hunks
+      --stash-dirty-worktrees   Stash tracked edits for in-place pulls and restore the index
+      --skip-stale-worktrees    Skip missing linked worktrees (default)
+      --prune-stale-worktrees   Immediately prune stale Git worktree metadata
   -h, --help                    Show help
   -v, --version                 Show version number
 

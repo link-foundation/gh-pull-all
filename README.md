@@ -23,7 +23,7 @@ The script that pulls it all - efficiently sync all repositories from a GitHub o
 - 📈 **Visual Progress Bar**: Color-coded progress bar shows real-time status (green=success, red=failed, yellow=skipped, cyan=active, gray=pending)
 - 🖥️ **Smart Terminal Display**: Windowed display mode automatically adjusts to terminal height for large repo counts
 - 🌳 **Git Worktree Support**: Fetches and pulls every active worktree, and checks all of them before deleting anything (use `--no-worktrees` to opt out)
-- 🔍 **Uncommitted Changes Detection**: Automatically detects and skips repositories with uncommitted changes
+- 🔍 **Uncommitted Changes Detection**: Skips worktrees with staged or unstaged tracked changes by default
 - 📋 **Error Summary**: Numbered error tracking with detailed error list at completion
 - ⚡ **Smooth Updates**: 10 FPS render loop for fluid terminal animations in multi-thread mode
 
@@ -118,6 +118,13 @@ Options:
       --pull-changes-to-fork Update forks from their upstream parent repositories
       --worktrees      Process all active git worktrees (default: true)
       --no-worktrees   Process only the main worktree of each repository
+      --retry <n>               Extra attempts for transient fetch failures (default 1, 0 disables)
+      --ff-only                 Require a fast-forward (default for ordinary pulls)
+      --rebase                  Rebase local commits instead of merging
+  -X, --strategy-option <side>  Merge and favor ours or theirs for conflicting hunks
+      --stash-dirty-worktrees   Stash tracked edits for in-place pulls and restore the index
+      --skip-stale-worktrees    Skip missing linked worktrees (default)
+      --prune-stale-worktrees   Immediately prune stale Git worktree metadata
   -h, --help           Show help
 ```
 
@@ -222,12 +229,21 @@ gh-pull-all --user octocat --no-worktrees
 Repositories often have additional checkouts created with `git worktree add`. By default `gh-pull-all` treats every active worktree as a first-class checkout:
 
 - **Pull**: after the main worktree is updated, each linked worktree is fetched and pulled on its own branch.
-- **Skip rules per worktree**: a worktree is skipped when it has uncommitted changes, a detached `HEAD`, no upstream branch, or a missing directory. The repository status line reports how many worktrees were pulled, for example `Successfully pulled 2 of 3 worktrees (1 worktree with uncommitted changes)`.
+- **Skip rules per worktree**: staged or unstaged tracked edits, detached linked checkouts, missing upstreams and missing directories are reported separately. Untracked files alone allow a pull. Git still refuses to overwrite a conflicting untracked file.
+- **Partial updates**: `Pulled 2 of 3 worktrees, 1 failed` counts the main checkout too. A linked failure gets a yellow partial status even when the main checkout was skipped. A failed main operation remains an error. The final report includes checkout paths, branches and recovery advice.
 - **`--switch-to-default`**: Git refuses to check out a branch that another worktree already holds, so when the default branch lives in a linked worktree it is pulled there instead of failing.
 - **`--pull-changes-to-fork`**: the upstream sync runs inside the worktree that holds the upstream default branch, and the remaining worktrees are pulled afterwards.
 - **`--delete`**: deletion is skipped when any worktree (main or linked) has uncommitted changes, and also when linked worktrees live outside the repository directory, because removing the repository would break them.
 
 Use `--no-worktrees` to restrict every operation to the main worktree only.
+
+### Recovering from pull problems
+
+A force-push between Git advertising a branch and fetching its objects can cause `upload-pack: not our ref`. The branch can be unrelated to the checkout being pulled. The CLI retries a transient fetch or pull once with fresh refs. Use `--retry 0` to disable retries or `--retry 2` for two extra attempts. Set `GH_PULL_ALL_DEBUG=1` to trace retries. Persistent errors warrant a manual `git status`, `git branch -vv` and `git pull --ff-only` in the reported directory.
+
+- Ordinary pulls use `--ff-only` even if Git is configured to merge or rebase. On divergence, review local commits first. Choose **one** of `--ff-only`, `--rebase` (replays local commits), `-X ours` or `-X theirs` (merges and favors local or incoming edits in conflicting hunks). These options also control explicit default-branch and fork integrations, which otherwise retain their merge behavior. They apply across the run. A strategy can discard conflicting edits and may still require manual resolution. Push operations never force-push.
+- `--stash-dirty-worktrees` saves tracked edits before an in-place pull and reapplies them with their staged state even if the pull fails. If restoration fails, inspect `git status` and `git stash list` for the retained stash. Commit or stash manually before switching branches.
+- `--skip-stale-worktrees` leaves stale records alone by default. Check for unmounted drives before opting into `--prune-stale-worktrees`, which runs `git worktree prune --expire now`. Lock temporarily unavailable checkouts with `git worktree lock` first. Neither option changes deletion checks. Untracked files still count during deletion.
 
 ## Fork Synchronization
 

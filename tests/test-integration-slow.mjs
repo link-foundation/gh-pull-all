@@ -75,8 +75,8 @@ async function testIntegration() {
     
     if (validRepos.length >= 2) {
       // Add uncommitted changes to first two successful repos
-      await fs.writeFile(path.join(testDir, validRepos[0], 'uncommitted-test.txt'), 'uncommitted change 1')
-      await fs.writeFile(path.join(testDir, validRepos[1], 'uncommitted-test.txt'), 'uncommitted change 2')
+      await fs.writeFile(path.join(testDir, validRepos[0], 'README.md'), 'uncommitted change 1')
+      await fs.writeFile(path.join(testDir, validRepos[1], 'README.md'), 'uncommitted change 2')
       log('cyan', `🔧 Added uncommitted changes to ${validRepos[0]} and ${validRepos[1]}`)
     }
     

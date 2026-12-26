@@ -163,7 +163,7 @@ async function testUncommittedChanges() {
     const dirtyRepos = ['beta-dirty', 'gamma-dirty']
     for (const repoName of dirtyRepos) {
       await fs.writeFile(
-        path.join(testDir, repoName, 'test-uncommitted.txt'),
+        path.join(testDir, repoName, 'README.md'),
         `Uncommitted change in ${repoName}\n`
       )
     }
@@ -195,7 +195,7 @@ async function testUncommittedChanges() {
     log('green', '✅ Clean repository was pulled successfully')
 
     for (const repoName of dirtyRepos) {
-      const uncommittedFile = path.join(testDir, repoName, 'test-uncommitted.txt')
+      const uncommittedFile = path.join(testDir, repoName, 'README.md')
       await fs.access(uncommittedFile)
     }
     log('green', '✅ Uncommitted files preserved')

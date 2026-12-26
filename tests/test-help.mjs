@@ -27,6 +27,9 @@ function assertFullHelpOutput(args) {
   assert.match(output, /--threads/)
   assert.match(output, /--switch-to-default/)
   assert.match(output, /--pull-changes-to-fork/)
+  for (const flag of ['--retry', '--ff-only', '--rebase', '-X', '--stash-dirty-worktrees', '--skip-stale-worktrees', '--prune-stale-worktrees']) {
+    assert.ok(output.includes(flag), `Missing help for ${flag}`)
+  }
   assert.match(output, /Examples:/)
   assert.doesNotMatch(output, /You must specify either --org or --user/)
   assert.doesNotMatch(output, /Starting undefined/)

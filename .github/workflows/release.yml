@@ -199,7 +199,9 @@ jobs:
       !cancelled() &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
       needs.detect-changes.result == 'success' && needs.quality.result == 'success' && needs.audit.result == 'success' &&
-      (github.event_name != 'pull_request' || needs.detect-changes.outputs.any-code-changed == 'true')
+      ((github.event_name != 'pull_request' && needs.workflows.result == 'success') ||
+       (github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true' &&
+        needs.version-check.result == 'success' && needs.changeset-check.result == 'success'))
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -238,6 +240,7 @@ jobs:
       contents: write
       id-token: write
     outputs:
+      should_release: ${{ steps.check_release.outputs.should_release }}
       published: ${{ steps.publish.outputs.published }}
       published_version: ${{ steps.publish.outputs.published_version }}
     steps:

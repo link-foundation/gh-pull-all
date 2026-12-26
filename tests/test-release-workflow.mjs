@@ -60,6 +60,9 @@ assertIncludesInOrder(workflow, 'node scripts/publish-to-npm.mjs', 'name: Smoke-
 const jobs = workflow.split('\njobs:\n')[1].split(/^  (?=[a-z-]+:$)/m).filter(Boolean);
 const gate = jobs.find(job => job.startsWith('pipeline-status:'));
 assert.ok(gate);
+for (const [, action] of workflow.matchAll(/uses: (\S+)/g)) {
+  assert.match(action, /@(?:[a-f0-9]{40}|sha256:[a-f0-9]{64})$/, action);
+}
 const preflight = jobs.find(job => job.startsWith('release-preflight:'));
 const release = jobs.find(job => job.startsWith('release:'));
 assert.doesNotMatch(jobs.find(job => job.startsWith('test:')), /release-preflight|NPM_TOKEN/);
@@ -68,12 +71,15 @@ assert.match(preflight, /method: \$\{\{ steps.auth.outputs.method \}\}/);
 assert.match(preflight, /HAS_CHANGESETS: .*steps.pending.outputs.has_changesets/);
 assert.match(release, /needs: \[test, release-preflight\]/);
 assert.match(release, /NODE_AUTH_TOKEN: .*needs.release-preflight.outputs.method == 'token' && secrets.NPM_TOKEN \|\| ''/);
+assert.match(release, /should_release: .*steps.check_release.outputs.should_release/);
+assert.match(release, /published_version: .*steps.publish.outputs.published_version/);
 assertIncludesInOrder(release, 'No verified npm identity', 'node scripts/version-and-commit.mjs');
 for (const job of jobs.filter(job => job !== release && job !== preflight)) {
   assert.doesNotMatch(job, /secrets.NPM_TOKEN|id-token: write/);
 }
 for (const job of jobs) {
   const name = job.split(':')[0];
+  assert.match(job, /runs-on: ubuntu-24\.04/, name);
   const minutes = Number(job.match(/timeout-minutes: (\d+)/)?.[1]);
   assert.ok(minutes > 0 && minutes <= 30, name);
   if (job !== gate) assert.ok(gate.split('runs-on:')[0].split(/[^a-z-]+/).includes(name), name);
@@ -160,7 +166,20 @@ const full = { ...docs, workflows: success, 'changeset-check': success, test: su
 checkPipeline(full, 'pull_request', false);
 checkPipeline(full, 'workflow_dispatch', false);
 assert.throws(() => checkPipeline({ ...full, release: skipped }, 'push', true), /release-preflight, release/);
-checkPipeline({ ...full, release: success, 'release-preflight': success }, 'push', true);
+const onMain = outputs => checkPipeline({
+  ...full, release: { ...success, outputs }, 'release-preflight': success,
+}, 'push', true);
+assert.throws(() => onMain({}), /release plan/);
+assert.throws(() => onMain({ should_release: 'true' }), /publication/);
+assert.throws(() => onMain({ should_release: 'false', published: 'true' }), /publication/);
+onMain({ should_release: 'false' });
+onMain({ should_release: 'true', published: 'true', published_version: '1.7.0' });
+const flags = full['detect-changes'].outputs;
+for (const key of Object.keys(flags)) {
+  assert.throws(() => checkPipeline({ ...full, 'detect-changes': {
+    ...success, outputs: { ...flags, [key]: '' },
+  } }, 'pull_request', false), /Missing change/);
+}
 assert.throws(() => checkPipeline({ ...full, release: skipped, 'release-preflight': { result: 'failure' } },
   'push', true), /release-preflight, release/);
 for (const result of ['failure', 'cancelled']) {

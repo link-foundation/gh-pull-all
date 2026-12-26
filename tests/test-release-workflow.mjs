@@ -45,7 +45,7 @@ assert.match(workflow, /shell-changed:\s*\$\{\{ steps\.changes\.outputs\.shell-c
 assert.match(workflow, /any-code-changed:\s*\$\{\{ steps\.changes\.outputs\.any-code-changed \}\}/);
 assert.match(workflow, /^\s+version-check:/m);
 assert.match(workflow, /^\s+changeset-check:/m);
-assert.match(workflow, /^\s+needs: \[detect-changes, version-check, changeset-check, audit, quality, workflows, release-preflight\]/m);
+assert.match(workflow, /^\s+needs: \[detect-changes, version-check, changeset-check, audit, quality, workflows\]/m);
 assert.match(workflow, /!cancelled\(\)/);
 assert.doesNotMatch(workflow, /ubuntu-latest|run: npm install|github\.head_ref/);
 assert.match(workflow, /types: \[synchronize, ready_for_review\]/);
@@ -60,6 +60,18 @@ assertIncludesInOrder(workflow, 'node scripts/publish-to-npm.mjs', 'name: Smoke-
 const jobs = workflow.split('\njobs:\n')[1].split(/^  (?=[a-z-]+:$)/m).filter(Boolean);
 const gate = jobs.find(job => job.startsWith('pipeline-status:'));
 assert.ok(gate);
+const preflight = jobs.find(job => job.startsWith('release-preflight:'));
+const release = jobs.find(job => job.startsWith('release:'));
+assert.doesNotMatch(jobs.find(job => job.startsWith('test:')), /release-preflight|NPM_TOKEN/);
+assert.match(preflight, /github.ref == 'refs\/heads\/main' && .*github.event_name == 'push' \|\| inputs.publish/);
+assert.match(preflight, /method: \$\{\{ steps.auth.outputs.method \}\}/);
+assert.match(preflight, /HAS_CHANGESETS: .*steps.pending.outputs.has_changesets/);
+assert.match(release, /needs: \[test, release-preflight\]/);
+assert.match(release, /NODE_AUTH_TOKEN: .*needs.release-preflight.outputs.method == 'token' && secrets.NPM_TOKEN \|\| ''/);
+assertIncludesInOrder(release, 'No verified npm identity', 'node scripts/version-and-commit.mjs');
+for (const job of jobs.filter(job => job !== release && job !== preflight)) {
+  assert.doesNotMatch(job, /secrets.NPM_TOKEN|id-token: write/);
+}
 for (const job of jobs) {
   const name = job.split(':')[0];
   const minutes = Number(job.match(/timeout-minutes: (\d+)/)?.[1]);
@@ -149,6 +161,8 @@ checkPipeline(full, 'pull_request', false);
 checkPipeline(full, 'workflow_dispatch', false);
 assert.throws(() => checkPipeline({ ...full, release: skipped }, 'push', true), /release-preflight, release/);
 checkPipeline({ ...full, release: success, 'release-preflight': success }, 'push', true);
+assert.throws(() => checkPipeline({ ...full, release: skipped, 'release-preflight': { result: 'failure' } },
+  'push', true), /release-preflight, release/);
 for (const result of ['failure', 'cancelled']) {
   assert.throws(() => checkPipeline({ ...full, extra: { result } }, 'pull_request', false), /extra/);
 }

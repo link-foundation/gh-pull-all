@@ -93,11 +93,11 @@ const oidc = {
 await assert.rejects(preflight(pkg.name, {}), /id-token/);
 await assert.rejects(preflight(pkg.name, oidc, missing), /404/);
 await assert.rejects(preflight(pkg.name, oidc, available), /Invalid authentication response/);
-assert.match(await preflight(pkg.name, { NODE_AUTH_TOKEN: 'fixture' }, async url => {
+assert.equal(await preflight(pkg.name, { NODE_AUTH_TOKEN: 'fixture' }, async url => {
   assert.equal(url, 'https://registry.npmjs.org/-/whoami');
   return Response.json({ username: 'test' });
-}), /identity verified/);
-assert.match(await preflight(pkg.name, oidc, async (url, options) => {
+}), 'token');
+assert.equal(await preflight(pkg.name, oidc, async (url, options) => {
   if (options.method === 'GET') {
     assert.equal(url.searchParams.get('audience'), 'npm:registry.npmjs.org');
     assert.equal(url.searchParams.get('existing'), '1');
@@ -107,6 +107,6 @@ assert.match(await preflight(pkg.name, oidc, async (url, options) => {
   assert.equal(options.headers.authorization, 'Bearer identity');
   assert.equal(url, 'https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/gh-pull-all');
   return Response.json({ token: 'discarded' }, { status: 201 });
-}), /mapping verified/);
+}), 'oidc');
 
 console.log('Release planning, preflight and bounded npm verification passed.');

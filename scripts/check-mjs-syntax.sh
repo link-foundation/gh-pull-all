@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-while IFS= read -r file; do
-  if [ ! -f "$file" ]; then
-    continue
-  fi
-
+git ls-files -z --cached --others --exclude-standard '*.mjs' '*.js' '*.cjs' '*.sh' '.githooks/*' |
+while IFS= read -r -d '' file; do
+  [[ -f "$file" ]] || continue
   echo "Checking syntax: $file"
-  node --check "$file"
-done < <(git ls-files --cached --others --exclude-standard '*.mjs')
+  case "$file" in
+    *.sh|.githooks/*) bash -n "$file" ;;
+    *) node --check "$file" ;;
+  esac
+done

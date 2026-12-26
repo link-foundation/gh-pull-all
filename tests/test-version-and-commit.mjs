@@ -94,6 +94,15 @@ try {
   assert.equal(packageJson.version, '0.0.1');
   assert.match(cliSource, /let version = '0\.0\.1' \/\/ Fallback version/);
   assert.equal(JSON.parse(remotePackage).version, '0.0.1');
+  assert.equal(git(['ls-files', 'github-output.txt'], repo), '');
+  writeFileSync(join(repo, 'other.js'), 'original');
+  git(['add', 'other.js'], repo);
+  git(['commit', '-m', 'track other file'], repo);
+  git(['push', 'origin', 'main'], repo);
+  writeFileSync(join(repo, 'other.js'), 'unexpected');
+  assert.throws(() => run(process.execPath, [scriptPath, '--mode', 'instant', '--bump-type', 'patch'], {
+    cwd: repo,
+  }), /Unexpected release change/);
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

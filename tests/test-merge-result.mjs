@@ -67,6 +67,7 @@ async function testMerge() {
       console.log('Contains "already up-to-date":', resultText.toLowerCase().includes('already up-to-date'))
       
     } catch (mergeError) {
+      process.exitCode = 1
       console.log('\nMerge error:', mergeError.message)
     }
     
@@ -78,6 +79,7 @@ async function testMerge() {
     console.log('Behind:', status.behind)
     
   } catch (error) {
+    process.exitCode = 1
     console.error('Error:', error.message)
   }
 }

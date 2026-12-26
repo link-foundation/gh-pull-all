@@ -1,11 +1,7 @@
 #!/usr/bin/env bun
 
 // Integration test for Issue #19 - concise error numbers in status display
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
 
-// Import modern npm libraries using use-m
 import { promises as fs } from 'fs'
 import path from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'

@@ -48,7 +48,7 @@ async function runTest(test) {
   return new Promise((resolve, reject) => {
     // Run gh-pull-all with test user (octocat has public repos)
     const child = spawn('node', [
-      path.join(process.cwd(), 'gh-pull-all.mjs'),
+      path.resolve(import.meta.dirname, '..', 'gh-pull-all.mjs'),
       '--user', 'octocat',
       '--threads', '4',
       '--live-updates',
@@ -128,7 +128,7 @@ async function main() {
   console.log(`\n${colors.bold}Summary${colors.reset}`)
   console.log('='.repeat(50))
   
-  const passed = results.filter(r => !r.error && r.duplicates === 0).length
+  const passed = results.filter(r => !r.error && r.code === 0 && r.output.includes('Summary:') && r.duplicates === 0).length
   console.log(`Total tests: ${results.length}`)
   console.log(`${colors.green}Passed: ${passed}${colors.reset}`)
   console.log(`${colors.red}Failed: ${results.length - passed}${colors.reset}`)
@@ -136,6 +136,7 @@ async function main() {
   if (passed === results.length) {
     console.log(`\n${colors.green}${colors.bold}✅ All tests passed! The rendering fix is working correctly.${colors.reset}`)
   } else {
+    process.exitCode = 1
     console.log(`\n${colors.red}${colors.bold}❌ Some tests failed. The rendering issue may still exist.${colors.reset}`)
   }
 
@@ -149,4 +150,4 @@ async function main() {
   }
 }
 
-main().catch(console.error)
+await main()

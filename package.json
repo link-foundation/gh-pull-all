@@ -5,7 +5,7 @@
   "type": "module",
   "main": "gh-pull-all.mjs",
   "bin": {
-    "gh-pull-all": "./gh-pull-all.mjs"
+    "gh-pull-all": "gh-pull-all.mjs"
   },
   "scripts": {
     "test": "node tests/test-all.mjs",
@@ -26,7 +26,12 @@
     "release:github": "node scripts/create-github-release.mjs",
     "version:patch": "./version.mjs patch",
     "version:minor": "./version.mjs minor",
-    "version:major": "./version.mjs major"
+    "version:major": "./version.mjs major",
+    "lint": "oxlint --deny-warnings *.mjs scripts tests demos",
+    "format": "prettier --write 'scripts/*.mjs' '.github/workflows/*.yml'",
+    "format:check": "prettier --check 'scripts/*.mjs' '.github/workflows/*.yml'",
+    "check:quality": "bash scripts/check-quality.sh",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -53,7 +58,9 @@
   },
   "homepage": "https://github.com/link-foundation/gh-pull-all#readme",
   "devDependencies": {
-    "@changesets/cli": "^2.29.7"
+    "@changesets/cli": "^2.29.7",
+    "oxlint": "1.99.0",
+    "prettier": "3.10.3"
   },
   "files": [
     "gh-pull-all.mjs",

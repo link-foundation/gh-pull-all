@@ -46,7 +46,7 @@ async function runTest() {
   console.log('🧪 Testing line padding fix...\n')
   
   try {
-    // Run the script with deep-assistant org (will fail but we can check output formatting)
+    // The suite supplies local repositories via its gh fixture.
     const output = execSync(
       `node "${scriptPath}" --org deep-assistant --dir "${testDir}" --threads 8 --no-live-updates`,
       { 
@@ -79,30 +79,12 @@ async function runTest() {
       }
     }
     
-    if (!hasIssue) {
-      console.log('✅ No truncation issues found')
-    }
-    
+    if (statusLines.length === 0) throw new Error('No repository status lines to inspect')
+    return !hasIssue
   } catch (error) {
-    // Expected to fail when trying to fetch from deep-assistant
-    // We're mainly interested in the output formatting of local repos
-    const output = error.stdout?.toString() || ''
-    
-    // Check for the specific formatting we care about
-    if (output.includes('Target directory:') && output.includes('test-padding-output')) {
-      console.log('✅ Script executed with correct parameters')
-      
-      // Look for any "pulledes..." truncation in error output
-      if (output.includes('pulledes...') || output.includes('clonedes...')) {
-        console.log('❌ Found truncation issue in output')
-        return false
-      } else {
-        console.log('✅ No truncation issues found in output')
-      }
-    }
+    console.error(error.message)
+    return false
   }
-  
-  return true
 }
 
 async function cleanupTest() {

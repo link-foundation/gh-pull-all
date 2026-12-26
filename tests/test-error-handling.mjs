@@ -1,11 +1,7 @@
 #!/usr/bin/env bun
 
 // Test error handling and numbering system
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
 
-// Import modern npm libraries using use-m
 import { promises as fs } from 'fs'
 import path from 'path'
 const os = await import('os')
@@ -85,16 +81,10 @@ async function testErrorHandling() {
     }
     
     // Verify some repos still succeeded
-    const repos = await fs.readdir(testDir)
-    const validRepos = repos.filter(repo => {
-      try {
-        const stat = fs.statSync(path.join(testDir, repo))
-        return stat.isDirectory()
-      } catch {
-        return false
-      }
-    })
-    
+    const repos = await fs.readdir(testDir, { withFileTypes: true })
+    const validRepos = repos.filter(repo => repo.isDirectory())
+    if (!validRepos.length) throw new Error('No repositories cloned alongside the expected conflicts')
+
     if (validRepos.length > 0) {
       log('green', `✅ Found ${validRepos.length} successfully cloned repositories despite errors`)
     }

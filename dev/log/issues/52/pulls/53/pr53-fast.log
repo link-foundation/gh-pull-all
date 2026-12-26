@@ -1,0 +1,23 @@
+[34m[1m🧪 GH-Pull-All Test Suite[0m[0m
+[36mRunning 2 test suites...[0m
+[33m⚡ Running fast tests only (use --include-slow to include slow integration tests)[0m
+[36mFound test files: test-gh-cli.mjs, test-integration-fast.mjs[0m
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[36m
+🔍 Running: Gh Cli[0m
+[2m   File: test-gh-cli.mjs[0m
+[2m   Tests GitHub CLI integration and fallback behavior[0m
+[32m✅ Gh Cli passed (0.2s)[0m
+[36m
+🔍 Running: Integration Fast[0m
+[2m   File: test-integration-fast.mjs[0m
+[2m   Tests core CLI behavior with local mock repositories[0m
+[32m✅ Integration Fast passed (3.5s)[0m
+[2m
+────────────────────────────────────────────────────────────────────────────────[0m
+[34m
+[1m📊 Test Suite Summary[0m[0m
+[32m✅ Passed: 2/2 tests[0m
+[34m⏱️  Total time: 3.7s[0m
+[32m
+🎉 All 2 selected suites passed![0m

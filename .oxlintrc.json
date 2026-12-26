@@ -1,0 +1,51 @@
+{
+  "rules": {
+    "no-unused-vars": [
+      "warn",
+      {
+        "caughtErrors": "none"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "demos/terminal-simulator.mjs",
+        "status-display.mjs",
+        "tests/test-line-padding.mjs",
+        "tests/test-terminal-output.mjs",
+        "tests/test-terminal-width.mjs"
+      ],
+      "rules": {
+        "no-control-regex": "off"
+      }
+    },
+    {
+      "files": [
+        "load-use-m.mjs",
+        "tests/common-test-utils.mjs",
+        "tests/test-use-m-loader.mjs"
+      ],
+      "rules": {
+        "no-eval": "off"
+      }
+    },
+    {
+      "files": [
+        "demos/demo-progress-bar.mjs",
+        "demos/terminal-simulator.mjs",
+        "gh-pull-all.mjs",
+        "status-display.mjs",
+        "tests/core-functions.test.mjs",
+        "tests/test-file-operations.mjs",
+        "tests/test-fixed-rendering.mjs",
+        "tests/test-progress-bar.mjs",
+        "tests/test-switch-to-default-cli.mjs",
+        "tests/test-switch-to-default.mjs"
+      ],
+      "rules": {
+        "no-unused-vars": "off"
+      }
+    }
+  ]
+}

@@ -2,9 +2,6 @@
 ':' //# ; exec "$(command -v bun || command -v node)" "$0" "$@"
 
 // Test CLI argument validation for --switch-to-default functionality
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
 
 // Import dependencies
 const { execSync, spawnSync } = await import('child_process')

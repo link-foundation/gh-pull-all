@@ -15,7 +15,7 @@ check_file() {
     return
   fi
 
-  line_count=$(wc -l < "$file" | tr -d '[:space:]')
+  line_count=$(awk 'END {print NR}' "$file")
   echo "$file: $line_count lines"
 
   if [ "$line_count" -gt "$LIMIT" ]; then
@@ -29,11 +29,11 @@ check_file() {
   fi
 }
 
-echo "Checking that JavaScript and Markdown files are under ${LIMIT} lines..."
+echo "Checking that JavaScript, shell and Markdown files are under ${LIMIT} lines..."
 while IFS= read -r -d '' file; do
   check_file "$file"
 done < <(find . -type f \
-  \( -name "*.js" -o -name "*.cjs" -o -name "*.mjs" -o -name "*.md" \) \
+  \( -name "*.js" -o -name "*.cjs" -o -name "*.mjs" -o -name "*.md" -o -name "*.sh" \) \
   -not -path "*/node_modules/*" \
   -not -path "*/.git/*" \
   -not -path "./docs/case-studies/*/data/*" \

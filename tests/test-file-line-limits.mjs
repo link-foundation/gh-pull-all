@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import assert from 'node:assert/strict'
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -76,25 +76,17 @@ withFixture({
 withFixture({
   'src/near-limit.cjs': 1351,
 }, (fixtureDir) => {
-  const binDir = path.join(fixtureDir, 'bin')
-  const fakeWcPath = path.join(binDir, 'wc')
-  mkdirSync(binDir, { recursive: true })
-  writeFileSync(
-    fakeWcPath,
-    `#!/bin/sh
-awk 'END { printf "    %d\\n", NR }'
-`
-  )
-  chmodSync(fakeWcPath, 0o755)
-
-  const result = runLineLimitCheck(fixtureDir, {
-    ...process.env,
-    PATH: `${binDir}${path.delimiter}${process.env.PATH ?? ''}`,
-  })
-
+  const result = runLineLimitCheck(fixtureDir)
   assert.equal(result.status, 0)
   assert.match(result.stdout, /WARNING: \.\/src\/near-limit\.cjs has 1351 lines/)
   assert.doesNotMatch(result.stdout, /has     1351 lines/)
+})
+
+withFixture({}, (fixtureDir) => {
+  writeFileSync(path.join(fixtureDir, 'oversized.sh'), 'echo test\n'.repeat(1500) + 'exit')
+  const result = runLineLimitCheck(fixtureDir)
+  assert.equal(result.status, 1)
+  assert.match(result.stdout, /oversized.sh has 1501 lines/)
 })
 
 console.log('File line limit checks passed')

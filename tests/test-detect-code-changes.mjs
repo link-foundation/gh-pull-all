@@ -103,4 +103,40 @@ withRepo((repoDir) => {
   assert.equal(outputs['mjs-changed'], 'true');
 });
 
+withRepo(repo => {
+  commitFile(repo, '.githooks/pre-commit', '#!/bin/sh', 'add hook');
+  assert.equal(runDetector(repo).outputs['shell-changed'], 'true');
+  commitFile(repo, '.github/actions/setup/action.yml', '', 'add action');
+  assert.equal(runDetector(repo).outputs['workflow-changed'], 'true');
+});
+
+withRepo(repo => {
+  commitFile(repo, 'dev/log/evidence.json', '{}', 'archive evidence');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'false');
+  commitFile(repo, 'experiments/repro.mjs', '', 'experiment');
+  assert.equal(runDetector(repo).outputs['mjs-changed'], 'false');
+  commitFile(repo, 'scripts/first.mjs', '', 'change code');
+  commitFile(repo, 'README.md', 'text', 'docs');
+  const output = execFileSync(process.execPath, [scriptPath], {
+    cwd: repo, encoding: 'utf8',
+    env: { ...process.env, PUSH_BEFORE: runGit(repo, ['rev-parse', 'HEAD~2']), GITHUB_EVENT_NAME: 'push' },
+  });
+  assert.match(output, /any-code-changed=true/);
+});
+
+withRepo(repo => {
+  const script = resolve(rootDir, 'scripts/check-version.mjs');
+  commitFile(repo, 'package.json', '{"name":"test","version":"1.0.0"}', 'package');
+  const base = runGit(repo, ['rev-parse', 'HEAD']);
+  const check = (sha = base) => execFileSync(process.execPath, [script], {
+    cwd: repo, stdio: 'pipe',
+    env: { GITHUB_BASE_SHA: sha, GITHUB_HEAD_REF: 'changeset-release/spoof', PATH: process.env.PATH },
+  });
+  commitFile(repo, 'package.json', JSON.stringify({ name: 'test', version: '1.0.0' }, null, 2), 'format');
+  check();
+  assert.throws(() => check('unknown-ref'));
+  commitFile(repo, 'package.json', '{"name":"test","version":"2.0.0"}', 'manual bump');
+  assert.throws(() => check(), /Manual version change/);
+});
+
 console.log('Change detection behavior is valid.');

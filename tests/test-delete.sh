@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Test script for delete mode functionality
 
@@ -15,25 +16,21 @@ echo "📁 Created test directory: $TEST_DIR"
 for i in 1 2 3; do
   REPO_DIR="$TEST_DIR/test-repo-$i"
   mkdir -p "$REPO_DIR"
-  cd "$REPO_DIR"
-  git init
-  echo "Test content $i" > "file$i.txt"
-  git add .
-  git commit -m "Initial commit"
-  cd - > /dev/null
+  git -C "$REPO_DIR" init
+  echo "Test content $i" > "$REPO_DIR/file$i.txt"
+  git -C "$REPO_DIR" add .
+  git -C "$REPO_DIR" commit -m "Initial commit"
   echo "✅ Created test repository: test-repo-$i"
 done
 
 # Create a repo with uncommitted changes
 UNCOMMITTED_REPO="$TEST_DIR/test-repo-uncommitted"
 mkdir -p "$UNCOMMITTED_REPO"
-cd "$UNCOMMITTED_REPO"
-git init
-echo "Initial content" > file.txt
-git add .
-git commit -m "Initial commit"
-echo "Modified content" > file.txt
-cd - > /dev/null
+git -C "$UNCOMMITTED_REPO" init
+echo "Initial content" > "$UNCOMMITTED_REPO/file.txt"
+git -C "$UNCOMMITTED_REPO" add .
+git -C "$UNCOMMITTED_REPO" commit -m "Initial commit"
+echo "Modified content" > "$UNCOMMITTED_REPO/file.txt"
 echo "✅ Created repository with uncommitted changes: test-repo-uncommitted"
 
 # Create a non-git directory
@@ -48,7 +45,7 @@ ls -la "$TEST_DIR"
 
 echo ""
 echo "🔍 Checking uncommitted changes in test-repo-uncommitted:"
-cd "$UNCOMMITTED_REPO" && git status --short && cd - > /dev/null
+git -C "$UNCOMMITTED_REPO" status --short
 
 echo ""
 echo "⚠️  This test script sets up test repositories in $TEST_DIR"

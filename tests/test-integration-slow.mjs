@@ -3,11 +3,7 @@
 import path from 'path'
 
 // Comprehensive integration test covering all functionality
-// Download use-m dynamically
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
 
-// Import modern npm libraries using use-m
 import { promises as fs, statSync } from 'fs'
 const os = await import('os')
 const { execSync } = await import('child_process')

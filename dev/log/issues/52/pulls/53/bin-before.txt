@@ -1,0 +1,3 @@
+npm warn publish npm auto-corrected some errors in your package.json when publishing.  Please run "npm pkg fix" to address these errors.
+npm warn publish errors corrected:
+npm warn publish "bin[gh-pull-all]" script name gh-pull-all.mjs was invalid and removed

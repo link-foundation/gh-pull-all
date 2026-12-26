@@ -337,6 +337,7 @@ if (isHelpRequest) {
 const Octokit = getNamedExport(await use('@octokit/rest@22.0.0'), 'Octokit', { name: '@octokit/rest', type: 'function' })
 const git = getNamedExport(await use('simple-git@3.28.0'), 'simpleGit', { name: 'simple-git', type: 'function' })
 const fs = getDefaultExport(await use('fs-extra@11.3.0'), { name: 'fs-extra', members: ['ensureDir', 'remove'] })
+const { withSubmoduleSync } = await import('./submodules.mjs')
 const { pullBranch, retryFetch, integrateBranch, explainPullError, withCleanWorktree, hasTrackedChanges } = await import('./pull-policy.mjs')
 const pullOptions = {
   retry: argv.retry,
@@ -568,24 +569,27 @@ async function switchToDefaultBranch(repoName, targetDir, statusDisplay, include
 
     // Never transplant edits from the original branch to a different one.
     if (hasTrackedChanges(status)) return skipSwitch()
-    // Switch to default branch
-    statusDisplay.updateRepo(repoName, 'pulling', `Switching to ${defaultBranch}...`)
-    try {
-      await simpleGit.checkout(defaultBranch)
-    } catch (checkoutError) {
-      // Try to create and checkout the branch if it doesn't exist locally
-      statusDisplay.updateRepo(repoName, 'pulling', `Creating local ${defaultBranch} branch...`)
+    const failure = await withSubmoduleSync(simpleGit, async () => {
+      // Switch to default branch
+      statusDisplay.updateRepo(repoName, 'pulling', `Switching to ${defaultBranch}...`)
       try {
-        await simpleGit.checkoutBranch(defaultBranch, `${remoteName}/${defaultBranch}`)
-      } catch (createError) {
-        statusDisplay.updateRepo(repoName, 'failed', `Could not switch to ${defaultBranch}: ${createError.message}`)
-        return { success: false, type: 'switch_failed', error: createError.message, details: { defaultBranch } }
+        await simpleGit.checkout(defaultBranch)
+      } catch (checkoutError) {
+        // Try to create and checkout the branch if it doesn't exist locally
+        statusDisplay.updateRepo(repoName, 'pulling', `Creating local ${defaultBranch} branch...`)
+        try {
+          await simpleGit.checkoutBranch(defaultBranch, `${remoteName}/${defaultBranch}`)
+        } catch (createError) {
+          statusDisplay.updateRepo(repoName, 'failed', `Could not switch to ${defaultBranch}: ${createError.message}`)
+          return { success: false, type: 'switch_failed', error: createError.message, details: { defaultBranch } }
+        }
       }
-    }
 
-    // After switching to default branch, always pull the latest changes.
-    statusDisplay.updateRepo(repoName, 'pulling', `Pulling latest changes from ${remoteName}/${defaultBranch}...`)
-    await pullBranch(simpleGit, { ...pullOptions, onProgress }, remoteName, defaultBranch)
+      // After switching to default branch, always pull the latest changes.
+      statusDisplay.updateRepo(repoName, 'pulling', `Pulling latest changes from ${remoteName}/${defaultBranch}...`)
+      await pullBranch(simpleGit, { ...pullOptions, onProgress }, remoteName, defaultBranch)
+    })
+    if (failure) return failure
     const linked = await pullRemainingWorktrees(linkedWorktrees, policy)
     statusDisplay.updateRepo(repoName, linked.status, `Switched from ${currentBranchName} to ${defaultBranch} and pulled latest changes${linked.suffix}`, linked.details)
     return { success: true, type: 'switched_to_default', details: { from: currentBranchName, to: defaultBranch }, worktrees: linked.results }

@@ -36,7 +36,7 @@ function setupRepo() {
   return repoDir;
 }
 
-function runDetector(repoDir, eventName = 'push') {
+function runDetector(repoDir, eventName = 'push', before = '') {
   const outputFile = join(repoDir, 'github-output.txt');
   const stdout = execFileSync(process.execPath, [scriptPath], {
     cwd: repoDir,
@@ -44,6 +44,7 @@ function runDetector(repoDir, eventName = 'push') {
     env: {
       ...process.env,
       GITHUB_EVENT_NAME: eventName,
+      PUSH_BEFORE: before,
       GITHUB_OUTPUT: outputFile,
     },
   });
@@ -97,7 +98,6 @@ withRepo((repoDir) => {
 
   const { outputs, stdout } = runDetector(repoDir, 'pull_request');
 
-  assert.match(stdout, /Comparing HEAD\^1\.\.\.HEAD\^2/);
   assert.match(stdout, /Changed files:\n  \.gitkeep\n  scripts\/example\.mjs/);
   assert.equal(outputs['any-code-changed'], 'true');
   assert.equal(outputs['mjs-changed'], 'true');
@@ -137,6 +137,29 @@ withRepo(repo => {
   assert.throws(() => check('unknown-ref'));
   commitFile(repo, 'package.json', '{"name":"test","version":"2.0.0"}', 'manual bump');
   assert.throws(() => check(), /Manual version change/);
+});
+
+withRepo(repo => {
+  commitFile(repo, 'scripts/check', '#!/bin/sh', 'new unclassified input');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'true');
+  commitFile(repo, 'README.md', 'docs only', 'later documentation');
+  // Without a synthetic merge we cannot infer the full PR from its last commit.
+  assert.equal(runDetector(repo, 'pull_request').outputs['any-code-changed'], 'true');
+  assert.equal(runDetector(repo, 'push', 'b'.repeat(40)).outputs['any-code-changed'], 'true');
+  commitFile(repo, '.changeset/config.json', '{}', 'release configuration');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'true');
+  commitFile(repo, 'experiments/probe.sh', 'true', 'shellcheck input');
+  const { outputs } = runDetector(repo);
+  assert.equal(outputs['shell-changed'], 'true');
+  assert.equal(outputs['any-code-changed'], 'false');
+  commitFile(repo, '.gitkeep', '# .gitkeep file auto-generated at 2026-06-29T09:03:36.367Z for PR creation at branch issue-44 for issue https://github.com/link-foundation/gh-pull-all/issues/44\n# Updated: 2026-08-17T08:59:51.252Z', 'generated');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'false');
+  commitFile(repo, '.gitkeep', 'real content', 'not a placeholder');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'true');
+  commitFile(repo, '.gitkeep', '', 'removes real content');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'true');
+  commitFile(repo, 'other/.gitkeep', '', 'empty placeholder');
+  assert.equal(runDetector(repo).outputs['any-code-changed'], 'false');
 });
 
 console.log('Change detection behavior is valid.');

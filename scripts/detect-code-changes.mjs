@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { appendFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 function runGit(args) {
   return execFileSync('git', args, { encoding: 'utf8' });
@@ -15,53 +15,48 @@ function setOutput(name, value) {
   console.log(`${name}=${value}`);
 }
 
-function isPullRequestEvent() {
-  return process.env.GITHUB_EVENT_NAME === 'pull_request';
+// Match the template's cumulative merge diff. If history is unavailable,
+// widen to the tracked tree so a narrow last commit cannot hide earlier code.
+function comparisonBase() {
+  const parents = runGit(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(/\s+/).slice(1);
+  if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+    return parents.length === 2 ? parents[0] : null;
+  }
+  const before = process.env.PUSH_BEFORE;
+  if (!before) return parents[0];
+  if (!/^[a-f0-9]{40}$/.test(before)) return null;
+  if (/^0+$/.test(before)) return null;
+  return spawnSync('git', ['cat-file', '-e', `${before}^{commit}`]).status === 0 ? before : null;
 }
 
-function getParentRefs() {
-  const refs = runGit(['rev-list', '--parents', '-n', '1', 'HEAD']);
-  return refs.trim().split(/\s+/).slice(1);
+function getChangedFiles(base) {
+  if (base) {
+    console.log(`Comparing ${base} to HEAD.`);
+    return runGit(['diff', '--name-only', '-z', '--no-renames', base, 'HEAD', '--'])
+      .split('\0')
+      .filter(Boolean);
+  }
+  console.log('No complete comparison range. Checking all tracked files.');
+  return runGit(['ls-tree', '-z', '--name-only', '-r', 'HEAD']).split('\0').filter(Boolean);
 }
 
-function getDiffFiles(fromRef, toRef = null) {
-  const args = ['diff', '--name-only', '-z', '--no-renames', fromRef];
-  if (toRef) {
-    args.push(toRef);
-  }
-
-  const output = runGit(args);
-  return output ? output.split('\0').filter(Boolean) : [];
-}
-
-function listFilesInHead() {
-  const output = runGit(['ls-tree', '-z', '--name-only', '-r', 'HEAD']);
-  return output ? output.split('\0').filter(Boolean) : [];
-}
-
-function getChangedFiles() {
-  const parents = getParentRefs();
-  const isMergeCommit = parents.length > 1;
-
-  if (isPullRequestEvent() && isMergeCommit) {
-    console.log('Pull request merge commit detected.');
-    console.log('Comparing HEAD^1...HEAD^2 for full PR changes.');
-    return getDiffFiles('HEAD^1...HEAD^2');
-  }
-
-  if (process.env.PUSH_BEFORE) {
-    const before = process.env.PUSH_BEFORE;
-    if (/^0+$/.test(before)) return listFilesInHead();
-    return getDiffFiles(before, 'HEAD');
-  }
-
-  if (parents.length > 0) {
-    console.log('Comparing HEAD^1 to HEAD.');
-    return getDiffFiles('HEAD^1', 'HEAD');
-  }
-
-  console.log('No parent commit detected; listing all files in HEAD.');
-  return listFilesInHead();
+// Check both sides so that deleting real content, executable bits or symlinks
+// under the placeholder name still runs tests.
+function isPlaceholder(path, base) {
+  if (!/(^|\/)\.gitkeep$/.test(path)) return false;
+  return [base, 'HEAD'].filter(Boolean).every((ref) => {
+    const entry = runGit(['ls-tree', '-z', ref, '--', `:(literal)${path}`]);
+    if (!entry) return true;
+    if (!entry.startsWith('100644 ') || Number(runGit(['cat-file', '-s', `${ref}:${path}`])) > 1024)
+      return false;
+    const content = runGit(['show', `${ref}:${path}`]);
+    return (
+      content === '' ||
+      /^# \.gitkeep file auto-generated at [\dT:.Z-]+ for PR creation at branch [\w./-]+ for issue https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+(?:\n# Updated: [\dT:.Z-]+)*\n?$/.test(
+        content
+      )
+    );
+  });
 }
 
 function isExcludedFromCodeChanges(filePath) {
@@ -69,7 +64,7 @@ function isExcludedFromCodeChanges(filePath) {
     return true;
   }
 
-  return ['.changeset/', 'docs/', 'dev/log/', 'data/', 'experiments/', 'examples/'].some((folder) =>
+  return ['ci-logs/', 'docs/', 'dev/log/', 'data/', 'experiments/', 'examples/'].some((folder) =>
     filePath.startsWith(folder)
   );
 }
@@ -77,7 +72,8 @@ function isExcludedFromCodeChanges(filePath) {
 function detectChanges() {
   console.log('Detecting file changes for CI/CD.\n');
 
-  const changedFiles = getChangedFiles();
+  const base = comparisonBase();
+  const changedFiles = getChangedFiles(base);
 
   console.log('Changed files:');
   if (changedFiles.length === 0) {
@@ -87,7 +83,9 @@ function detectChanges() {
   }
   console.log('');
 
-  const relevant = changedFiles.filter((file) => !isExcludedFromCodeChanges(file));
+  const relevant = changedFiles.filter(
+    (file) => !isExcludedFromCodeChanges(file) && !isPlaceholder(file, base)
+  );
   setOutput(
     'changeset-changed',
     changedFiles.some((file) => /^\.changeset\/(?!README\.md$).*\.md$/.test(file))
@@ -95,7 +93,7 @@ function detectChanges() {
   const mjsChanged = relevant.some((file) => file.endsWith('.mjs'));
   setOutput('mjs-changed', mjsChanged ? 'true' : 'false');
 
-  const shellChanged = relevant.some((file) => file.endsWith('.sh') || file.startsWith('.githooks/'));
+  const shellChanged = changedFiles.some((file) => file.endsWith('.sh') || file.startsWith('.githooks/'));
   setOutput('shell-changed', shellChanged ? 'true' : 'false');
 
   const packageChanged = changedFiles.some((file) => ['package.json', 'package-lock.json'].includes(file));
@@ -109,11 +107,8 @@ function detectChanges() {
   );
   setOutput('workflow-changed', workflowChanged ? 'true' : 'false');
 
-  const codePattern =
-    /\.(mjs|cjs|js|json|sh|yml|yaml|toml|Dockerfile)$|^\.github\/|^\.githooks\/|^\.npmrc$|^Dockerfile$/;
-  const anyCodeChanged = relevant.some((file) => codePattern.test(file));
-  setOutput('any-code-changed', anyCodeChanged ? 'true' : 'false');
-
+  // Unclassified inputs may be executable or configuration.
+  setOutput('any-code-changed', relevant.length > 0);
   console.log('\nChange detection completed.');
 }
 

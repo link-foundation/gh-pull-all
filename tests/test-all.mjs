@@ -146,7 +146,7 @@ async function runAllTests() {
     const { env } = await createFakeGhCli(path.join(fixture, 'bin'), repos)
     const localCliTests = new Set([
       'test-error-handling.mjs', 'test-error-message-display.mjs', 'test-fixed-rendering.mjs',
-      'test-integration-slow.mjs', 'test-line-padding.mjs', 'test-multithread-live.mjs',
+      'test-line-padding.mjs', 'test-multithread-live.mjs',
       'test-multithread-no-live.mjs', 'test-single-thread.mjs', 'test-terminal-width.mjs',
     ])
     for (const testFile of testFiles) {

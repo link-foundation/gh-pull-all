@@ -108,7 +108,7 @@ async function testTerminalWidth() {
       if (maxLineLength < 200) {
         log('green', '✅ Status line lengths are reasonable')
       } else {
-        log('yellow', `⚠️ Some status lines are quite long: ${maxLineLength} chars`)
+        throw new Error(`Status line exceeds expected length: ${maxLineLength} chars`)
       }
     }
     

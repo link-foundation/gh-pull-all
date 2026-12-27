@@ -100,6 +100,7 @@ export async function getTestUtils() {
 export async function runGhPullAll(args, options = {}) {
   const {
     timeout = 10000,
+    env = process.env,
     expectError = false,
     cwd = process.cwd()
   } = options
@@ -115,6 +116,7 @@ export async function runGhPullAll(args, options = {}) {
       encoding: 'utf8',
       stdio: 'pipe',
       cwd,
+      env,
       timeout
     })
     return { success: true, output: result, error: null }

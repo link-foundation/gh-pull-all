@@ -10,7 +10,8 @@ const { use } = await loadUseM()
 const git = getNamedExport(await use('simple-git@3.28.0'), 'simpleGit', { name: 'simple-git', type: 'function' })
 import { promises as fs } from 'fs'
 const path = await import('path')
-const { execSync } = await import('child_process')
+import assert from 'node:assert/strict'
+import { createFakeGhCli, createTestDir, runGhPullAll } from './common-test-utils.mjs'
 
 // Colors for console output
 const colors = {
@@ -68,7 +69,7 @@ async function createTestRepo(repoName, tempDir, initialBranch = 'main', current
 }
 
 async function testSwitchToDefault() {
-  const testDir = path.join(process.cwd(), 'temp-test-switch')
+  const testDir = createTestDir('switch')
   
   try {
     // Clean up any existing test directory
@@ -92,74 +93,22 @@ async function testSwitchToDefault() {
     // Test 4: Repository with uncommitted changes (should be skipped)
     log('cyan', '📋 Test 4: Repository with uncommitted changes')
     const repo4 = await createTestRepo('test-repo-4', testDir, 'main', 'feature')
-    await fs.writeFile(path.join(repo4.repoPath, 'uncommitted.txt'), 'Uncommitted content')
+    await fs.writeFile(path.join(repo4.repoPath, 'README.md'), 'Uncommitted content')
+    await fs.writeFile(path.join(repo1.repoPath, 'untracked.txt'), 'Keep this file')
     
     // Run the main script with --switch-to-default on the test directory
     log('cyan', '\n🚀 Running gh-pull-all with --switch-to-default...')
     
-    // Create a mock organization response (simulate GitHub API)
-    const mockRepos = [
-      { name: 'test-repo-1', clone_url: 'https://github.com/test/test-repo-1.git', ssh_url: 'git@github.com:test/test-repo-1.git', html_url: 'https://github.com/test/test-repo-1', updated_at: '2023-01-01T00:00:00Z', private: false },
-      { name: 'test-repo-2', clone_url: 'https://github.com/test/test-repo-2.git', ssh_url: 'git@github.com:test/test-repo-2.git', html_url: 'https://github.com/test/test-repo-2', updated_at: '2023-01-01T00:00:00Z', private: false },
-      { name: 'test-repo-3', clone_url: 'https://github.com/test/test-repo-3.git', ssh_url: 'git@github.com:test/test-repo-3.git', html_url: 'https://github.com/test/test-repo-3', updated_at: '2023-01-01T00:00:00Z', private: false },
-      { name: 'test-repo-4', clone_url: 'https://github.com/test/test-repo-4.git', ssh_url: 'git@github.com:test/test-repo-4.git', html_url: 'https://github.com/test/test-repo-4', updated_at: '2023-01-01T00:00:00Z', private: false }
-    ]
-    
-    // Import the main module and test the switch functionality directly
-    const mainScriptPath = path.join(process.cwd(), 'gh-pull-all.mjs')
-    
-    // Since the main script expects command line arguments, we'll test the core functions directly
-    // Import the module functions (this requires the module to export them, which it currently doesn't)
-    // For now, we'll test by inspecting the repository states after running our switch function
-    
-    // Test our switchToDefaultBranch function directly
-    const StatusDisplay = class {
-      updateRepo(name, status, message) {
-        console.log(`${name}: ${status} - ${message}`)
-      }
-    }
-    
-    const statusDisplay = new StatusDisplay()
-    
-    // Import git and test our logic directly
-    log('cyan', '\n📋 Testing switch logic directly...')
-    
-    // Test repo 1: Should switch from feature to main
-    const git1 = git(repo1.repoPath)
-    let currentBranch1 = await git1.revparse(['--abbrev-ref', 'HEAD'])
-    log('blue', `Repo 1 current branch before: ${currentBranch1.trim()}`)
-    
-    if (currentBranch1.trim() !== 'main') {
-      await git1.checkout('main')
-      currentBranch1 = await git1.revparse(['--abbrev-ref', 'HEAD'])
-      log('green', `✅ Repo 1 switched to: ${currentBranch1.trim()}`)
-    }
-    
-    // Test repo 2: Should already be on main
-    const git2 = git(repo2.repoPath)
-    const currentBranch2 = await git2.revparse(['--abbrev-ref', 'HEAD'])
-    log('green', `✅ Repo 2 already on: ${currentBranch2.trim()}`)
-    
-    // Test repo 3: Should switch from feature to master
-    const git3 = git(repo3.repoPath)
-    let currentBranch3 = await git3.revparse(['--abbrev-ref', 'HEAD'])
-    log('blue', `Repo 3 current branch before: ${currentBranch3.trim()}`)
-    
-    if (currentBranch3.trim() !== 'master') {
-      await git3.checkout('master')
-      currentBranch3 = await git3.revparse(['--abbrev-ref', 'HEAD'])
-      log('green', `✅ Repo 3 switched to: ${currentBranch3.trim()}`)
-    }
-    
-    // Test repo 4: Should detect uncommitted changes
-    const git4 = git(repo4.repoPath)
-    const status4 = await git4.status()
-    if (status4.files.length > 0) {
-      log('yellow', `⚠️  Repo 4 has uncommitted changes: ${status4.files.length} files`)
-    }
-    
-    log('green', '\n✅ Switch-to-default functionality tests completed successfully!')
-    
+    const repos = [repo1, repo2, repo3, repo4].map(({ repoPath }) => ({
+      name: path.basename(repoPath), url: repoPath, isPrivate: false
+    }))
+    const { env } = await createFakeGhCli(path.join(testDir, 'bin'), repos)
+    const { output } = await runGhPullAll(['--org', 'test', '--switch-to-default'], { cwd: testDir, env })
+    assert.match(output, /uncommitted changes/)
+    assert.doesNotMatch(output, /Failed:/)
+    assert.equal(await fs.readFile(path.join(repo4.repoPath, 'README.md'), 'utf8'), 'Uncommitted content')
+    assert.equal(await fs.readFile(path.join(repo1.repoPath, 'untracked.txt'), 'utf8'), 'Keep this file')
+
     // Verify final states
     log('cyan', '\n📊 Final verification:')
     

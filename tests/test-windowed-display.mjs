@@ -1,45 +1,33 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import assert from 'node:assert/strict'
+import { StatusDisplay } from '../status-display.mjs'
 
-import { execSync } from 'child_process'
-import { mkdirSync, rmSync } from 'fs'
-import { join } from 'path'
-import { tmpdir } from 'os'
+// Render all 50 repositories without building 50 unrelated Git histories.
+for (const [height, windowSize] of [[24, 10], [12, 4]]) {
+  const display = new StatusDisplay(true, 10)
+  display.useInPlaceUpdates = true
+  display.terminalHeight = height
+  display.terminalWidth = 80
+  const names = Array.from({ length: 50 }, (_, i) => 'test-repo-' + String(i + 1).padStart(2, '0'))
+  for (const name of names.toReversed()) display.addRepo(name)
 
-// Create test directory with many repos in OS temp directory
-const testDir = join(tmpdir(), 'gh-pull-all-test-windowed-display')
-console.log(`Creating test directory with 50 repositories...`)
-
-try {
-  rmSync(testDir, { recursive: true, force: true })
-} catch {}
-
-mkdirSync(testDir, { recursive: true })
-
-// Create 50 test repositories
-for (let i = 1; i <= 50; i++) {
-  const repoName = `test-repo-${String(i).padStart(2, '0')}`
-  const repoPath = join(testDir, repoName)
-  
-  mkdirSync(repoPath)
-  execSync('git init', { cwd: repoPath, stdio: 'ignore' })
-  execSync('git config user.email "test@example.com"', { cwd: repoPath, stdio: 'ignore' })
-  execSync('git config user.name "Test User"', { cwd: repoPath, stdio: 'ignore' })
-  execSync('git remote add origin https://github.com/example/repo.git', { cwd: repoPath, stdio: 'ignore' })
-  execSync('echo "# Test" > README.md', { cwd: repoPath, shell: true })
-  execSync('git add .', { cwd: repoPath, stdio: 'ignore' })
-  execSync('git commit -m "Initial commit"', { cwd: repoPath, stdio: 'ignore' })
-}
-
-console.log(`Created 50 test repositories in ${testDir}`)
-console.log(`\nNow run: ../gh-pull-all.mjs ${testDir} --threads 10`)
-console.log(`\nThe display will show only 10 repositories at a time (or terminal height, whichever is smaller)`)
-console.log(`and will cycle through all 50 repositories over time.`)
-
-// Cleanup
-console.log(`\nCleaning up test directory...`)
-try {
-  rmSync(testDir, { recursive: true, force: true })
-  console.log('✅ Test directory cleaned up successfully')
-} catch (error) {
-  console.error('❌ Failed to cleanup test directory:', error.message)
+  const write = process.stdout.write
+  let output
+  try {
+    process.stdout.write = chunk => { output += chunk; return true }
+    for (let start = 0; start < names.length; start += windowSize) {
+      output = ''
+      display.render()
+      const batch = names.slice(start, start + windowSize)
+      const current = output.split('\n').filter(line => !line.includes('Successfully pulled')).join('\n')
+      assert.deepEqual(current.match(/test-repo-\d+/g) || [], batch)
+      for (const name of batch) display.updateRepo(name, 'success', 'Successfully pulled')
+    }
+    output = ''
+    display.render()
+    assert.equal(display.completedRepos.length, names.length)
+    assert.equal(display.hasActiveRepos(), false)
+  } finally {
+    process.stdout.write = write
+  }
 }

@@ -51,7 +51,7 @@ async function testMultiThreadLive() {
     if (result.includes('Starting clone') || result.includes('📦')) {
       log('green', '✅ Intermediate status messages found in output')
     } else {
-      log('yellow', '⚠️ No intermediate states found (may be normal in non-TTY)')
+      throw new Error('Missing intermediate clone status in live mode')
     }
     
     // Check for successful completion messages

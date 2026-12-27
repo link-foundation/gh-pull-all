@@ -1,5 +1,17 @@
 # gh-pull-all
 
+## 1.7.0
+
+### Minor Changes
+
+- Update clean initialized submodules, including nested checkouts, when a pull changes their pinned commits. Report unsafe or failed updates with recovery guidance.
+
+  Preserve the installed CLI entry point and verify npm publication through registry propagation delays before completing the GitHub release.
+
+  Prefer npm trusted publishing over a stale bootstrap token and keep test results independent of release credentials and live GitHub account lookups.
+
+  Retry transient fetch errors, report partial worktree updates, and add explicit pull, stash and prune options. Ordinary pulls now require a fast-forward by default and tolerate unrelated untracked files.
+
 ## 1.6.1
 
 ### Patch Changes

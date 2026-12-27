@@ -33,7 +33,7 @@ Path	Added vs template	Removed vs template
 bunfig.toml	8	2
 eslint.config.js	0	141
 package-lock.json	939	2161
-package.json	59	89
+package.json	60	89
 scripts/artifact-files.mjs	0	77
 scripts/artifact-transport.mjs	0	118
 scripts/bootstrap-dependencies.mjs	0	90

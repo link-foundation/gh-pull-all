@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "html_url": "https://github.com/link-foundation/gh-pull-all/pull/59#issuecomment-8107996880",
+    "created_at": "2026-12-27T00:55:34Z",
+    "body": "<!-- hive-mind:working-session-summary -->\n## Working session summary\n\nImplemented issue #58 in [PR #59](https://github.com/link-foundation/gh-pull-all/pull/59), ready for review and unmerged.\n\n**Root cause:** npm rejected the configured bootstrap token with HTTP 401. The previous workflow stopped before trying trusted publishing and skipped package tests.\n\nThe fix prioritizes OIDC authentication, keeps tests independent of publishing credentials, and strengthens change detection and release validation.\n\n**All PR checks passed** on commit `4fe1b8e`.\n\n| Verification | Result |\n|---|---|\n| Fast test suites | 46/46 |\n| Full integration suites | 48/48 |\n| Bun tests | 13/13 |\n| Warnings and errors | 0 |\n| Dependency vulnerabilities | 0 |\n| Release rehearsal | 1.7.0, 13 files |\n\nThe branch includes the latest `main`, the working tree is clean, and no review findings remain.\n\n- [Investigation, archived logs and template comparison](https://github.com/link-foundation/gh-pull-all/tree/issue-58-65be6c8eac0c/dev/log/issues/58/pulls/59)\n- [Upstream template issue #394](https://github.com/link-foundation/js-ai-driven-development-pipeline-template/issues/394)\n\nLive npm publishing remains restricted to `main`. Its write permission could not be verified through PR checks.\n\nElapsed time was approximately 1 hour and 1 minute.\n\n---\n*This summary was automatically extracted from the AI working session output.*"
+  },
+  {
+    "html_url": "https://github.com/link-foundation/gh-pull-all/pull/59#issuecomment-8108012021",
+    "created_at": "2026-12-27T00:56:26Z",
+    "body": "## 🤖 Solution Draft Log\nThis log file contains the complete execution trace of the AI solution draft process.\n\n### 💰 **Cost estimation:**\n- Public pricing estimate: unknown\n\n### 📊 **Context and tokens usage:**\n\nAuto-compaction at 150k tokens\n\n(2 sub-sessions)\n1. 141.3K / 272K (52%) input tokens, 23.4K output tokens\n2. 63.6K / 272K (23%) input tokens, 7.9K output tokens\n\nTotal: (204.8K + 9.6M cached) input tokens, 31.3K output tokens\n\n### 🤖 **Models used:**\n- Tool: OpenAI Codex\n- **Model: GPT-6.3 Astra** (`gpt-6.3-astra`)\n- Thinking level: high\n\n### 📎 **Log file uploaded as Gist** (943KB)\n- [View complete solution draft log](https://gist.githubusercontent.com/konard/8e6b3c6b0e85bfa68e7b61e4a2a1d36b/raw/429cfb4d705273ba835fb08aa2e22ab728de02ef/tmp-hive-mind-log-upload-DgCTSk-sanitized.log.txt)\n\n---\n*Now working session is ended, feel free to review and add any feedback on the solution draft.*"
+  },
+  {
+    "html_url": "https://github.com/link-foundation/gh-pull-all/pull/59#issuecomment-8108217626",
+    "created_at": "2026-12-27T01:07:29Z",
+    "body": "## 🔄 Auto-restart 1/5\n\n**Reason:** CI failures detected\n\n**Evidence:**\n- Failing check: Pipeline Status — https://github.com/link-foundation/gh-pull-all/actions/runs/52034543867/job/160891736052\n- Failing check: Test — https://github.com/link-foundation/gh-pull-all/actions/runs/52034543867/job/160891108418\n\nStarting a new session to address it."
+  }
+]

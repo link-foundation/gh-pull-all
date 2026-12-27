@@ -29,7 +29,7 @@ Times are UTC. The `main-*.log.gz` files contain the complete output of `gh run 
 
 ## File comparison and CI review
 
-The inventory compares all 464 tracked files at 12c8d53, 584 at [template 454b633](https://github.com/link-foundation/js-ai-driven-development-pipeline-template/tree/454b633e495d842b9911106d26b712f3a43e50f6) and 496 at 4c0ec08 after integrating PR 57. Of the 28 paths shared at baseline, 27 differ. The diffstat covers 125 distinct CI paths, including every workflow, action, hook and script in both trees. To repeat the comparison from the implementation revision, run `python3 experiments/issue-58-compare.py /path/to/template 12c8d53 4c0ec08` with the template checked out at the revision above. Run `bash experiments/issue-58-template.sh /path/to/template` for the upstream reproduction.
+The inventory compares all 464 tracked files at 12c8d53, 584 at [template 454b633](https://github.com/link-foundation/js-ai-driven-development-pipeline-template/tree/454b633e495d842b9911106d26b712f3a43e50f6) and 507 at f6c99b6 after integrating PR 57. Of the 28 paths shared at baseline, 27 differ. The diffstat covers 125 distinct CI paths, including every workflow, action, hook and script in both trees. To repeat the comparison from the implementation revision, run `python3 experiments/issue-58-compare.py /path/to/template 12c8d53 f6c99b6` with the template checked out at the revision above. Run `bash experiments/issue-58-template.sh /path/to/template` for the upstream reproduction.
 
 | [Hive Mind CI guide](https://github.com/link-assistant/hive-mind/blob/e77820aea1fd382d4010a8e39187dda1e7440ffb/docs/CI-CD-BEST-PRACTICES.md) | Template practices and local application |
 | --- | --- |
@@ -52,3 +52,36 @@ node tests/test-all.mjs test-npm-preflight.mjs test-release-workflow.mjs test-re
 The first preflight case supplies both identities, returns HTTP 401 to whoami and HTTP 201 to the package exchange. The old probe exits before the exchange. The fixed probe verifies the mapping without calling whoami. To inspect the release plan without writing anything, run `HAS_CHANGESETS=true node scripts/check-release-needed.mjs`. For the rehearsal, use a disposable checkout, install locked dependencies, then run `node scripts/merge-changesets.mjs`, `npm run changeset:version` and `node scripts/check-package.mjs`. A live main-only exchange, publication and release creation are outside PR validation.
 
 The [first PR run](pr-52028172327.log.gz) at 3c86adc was superseded by the next push. GitHub retained logs for the five completed checks. The workflow lint job was cancelled in the queue and had no log. The remaining jobs had no runner output either. The next [synchronize run](pr-52028856458.log.gz) was also superseded while the [full run](pr-52028860693.log.gz) passed. Before PR 57 landed, both [fast](pr-52029045709.log.gz) and [full](pr-52029046197.log.gz) runs on aedb2de passed with 45 and 47 Node suites respectively, plus 13 Bun tests each. The PR links to the final checks after integrating PR 57.
+
+## December 27 follow-up on the Test and Pipeline Status failures
+
+The [fast](pr-52031155339.log.gz) and [full](pr-52031155117.log.gz) checks both passed at 4fe1b8e. At 00:55:09 the session archive commit 6fdb65a changed only development logs. The next [run](https://github.com/link-foundation/gh-pull-all/actions/runs/52034543867) started at 00:55:20. See the [run list](pr-runs.json), [jobs](run-52034543867.json), [log](pr-52034543867.log.gz) and [restart notice](issues-59-comments.json).
+
+| UTC | Evidence in the decompressed log |
+| --- | --- |
+| 01:02:49 | Lines 2141–2146 and 2151–2156 report missing user message mismatches at test-concurrent-processing.mjs lines 80 and 126. The expected failure status and thread settings had already matched. |
+| 01:03:10 | Lines 2257–2262 report the same mismatch at test-parallel.mjs line 106. |
+| 01:03:53 | Lines 2399–2407 report 2 of 46 suites failed and the test command exited 1. |
+| 01:04:06 | Lines 2637–2638 show Pipeline Status correctly propagating the failed test. Retain this gate. |
+
+Both suites asked the live service for nonexistent users, bypassing the local fixtures in the runner. They required the 404 message even though authentication, availability or request limits could change the response. GitHub [documents](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) 60 requests per hour for anonymous access and 403 or 429 on exhaustion. The runner did not capture the response, so the historical HTTP status is unknown. An [injected 403](403-before.log.gz) reproduces the false failure. The concurrent suite also lost a child completion event while waiting to terminate it early.
+
+To compare, copy [the fault injector](../../../../../../experiments/issue-58-rate-limit.mjs) into the same path in a checkout of 6fdb65a and run these commands there and in the fixed checkout.
+
+```sh
+(
+  bin=$(mktemp -d)
+  trap 'rm -rf "$bin"' EXIT
+  ln -s /bin/false "$bin/gh"
+  export PATH="$bin:$PATH" GH_TOKEN='' GITHUB_TOKEN=''
+  export NODE_OPTIONS="--import=$PWD/experiments/issue-58-rate-limit.mjs"
+  node tests/test-all.mjs test-concurrent-processing.mjs test-parallel.mjs
+)
+```
+
+| Risk or requirement | Solution and evidence |
+| --- | --- |
+| False failures on account checks and false passes on arbitrary errors | Keep the real CLI and Octokit. Provide controlled GitHub responses in a child preload and require the expected route, status, exit and output. Exercise 403 separately from 404. Complete successful requests with an empty result and verify the summary. [Eight focused suites](403-after.log.gz) passed with the injected failure still enabled. The CLI can report status via GH_PULL_ALL_DEBUG=1 without logging credentials. |
+| Choosing a replacement for live account requests | [Octokit request](https://github.com/octokit/request.js) supports custom fetch implementations. A process-local fetch fixture needs no production hook or extra dependency. [Undici MockAgent](https://github.com/nodejs/undici/blob/main/docs/docs/api/MockAgent.md) is another option. Retrying account requests would preserve rate and login dependencies. No service or library defect was established. |
+| Tests duplicating production logic | Use the actual option validation and truncation code in [Bun](bun.log.gz), and exercise the parser and standalone version in [Node](options.log.gz). Include cli-options.mjs in the npm package. Use the real renderer, local Git remotes and subprocesses for ordering, status windows, conflicts and switching branches. |
+| Missing assertions and swallowed child failures | Check each integration phase, thread count, error summary, dirty working files and final branches. The [initial integration probe](real.log.gz) exposed an outdated assumption that untracked files prevent switching. Use a tracked edit to exercise the guard and separately check that untracked content survives. [Six suites](integration.log.gz) passed including the slow integration and branch-switch cases. |

@@ -2,6 +2,7 @@ Path	Template	Main	Implementation	Comparison with main	CI
 .changeset/README.md	9f5c74999fe7560707523202d859b0c173b429f4	3441ff8cb25e09f8bf3ff62e5323dc776a718d72	3441ff8cb25e09f8bf3ff62e5323dc776a718d72	different	-
 .changeset/ci-audit-coverage.md	e258f2c7d33cf05c7e0d234642d319eb6b339af4	-	-	template only	-
 .changeset/ci-infrastructure-resilience.md	eaa31eb6cddda863d3b305968c7597816db22d35	-	-	template only	-
+.changeset/clean-submodule-pins.md	-	c95bb1cc29eecd470c0804be5f98e14660ea1a63	c95bb1cc29eecd470c0804be5f98e14660ea1a63	local only	-
 .changeset/config.json	6679c8be0914a505a268feeaf9d3e1d2a8f54743	2be13d43105bb89e816ee8d0949fd4a8c1830676	2be13d43105bb89e816ee8d0949fd4a8c1830676	different	yes
 .changeset/fix-repository-audits-and-test-coverage.md	e75c9073230796570e241e0c9a06a62094f02cf3	-	-	template only	-
 .changeset/honest-release-checks.md	289f55e228a994e81e1692706b05b117682bb33b	-	-	template only	-
@@ -66,7 +67,7 @@ Path	Template	Main	Implementation	Comparison with main	CI
 AGENTS.md	c5b848254ff07366f3872caf260821a2fffc5315	-	-	template only	-
 CHANGELOG.md	3a2951a62457d5b3c516e976d2c05daf72a0f72f	e0c6aa28de5fcfd98c161a86ea472af00553993b	e0c6aa28de5fcfd98c161a86ea472af00553993b	different	-
 LICENSE	fdddb29aa445bf3d6a5d843d6dd77e10a9f99657	fdddb29aa445bf3d6a5d843d6dd77e10a9f99657	fdddb29aa445bf3d6a5d843d6dd77e10a9f99657	same	-
-README.md	2bde01540b87c1ded66cd3abb136147623d6c293	384deb904f4edea6236cc71fa3c80c749e8806c5	9b908ca4f825d0d7d211e974d2f7ba1b5220c35e	different	-
+README.md	2bde01540b87c1ded66cd3abb136147623d6c293	6639bfd03059059863431b4aa7a610d621741a1a	251cbda1a6402da40e243e43a0589ad1818b7d9d	different	-
 auto-detect.mjs	-	86685c89477590ebf3a503363c83fa23ba163bae	86685c89477590ebf3a503363c83fa23ba163bae	local only	-
 bin/example-package-name.js	9edc8df84a060cebc5b9a33d805a058436e446c4	-	-	template only	-
 bunfig.toml	4f929f20712c82fb633ad930ec483f70216d3d81	5493df6da1cd622e3852f470e8adef74810cef5e	5493df6da1cd622e3852f470e8adef74810cef5e	different	yes
@@ -117,6 +118,34 @@ dev/log/issues/52/pulls/53/sessions/01a2af6c-0195-7ea0-a44a-94971b13803e/solve.l
 dev/log/issues/52/pulls/53/template-probe.txt	-	278fe5963a77378b26b24cbff627d20e0fbc6142	278fe5963a77378b26b24cbff627d20e0fbc6142	local only	-
 dev/log/issues/52/pulls/53/template-sha.txt	-	b7fbdb34f5f883780541af2bbba5a647b374e255	b7fbdb34f5f883780541af2bbba5a647b374e255	local only	-
 dev/log/issues/52/pulls/53/template-tree.txt	-	275fb7d1415caab542ffccae537859c9f2d7ffb1	275fb7d1415caab542ffccae537859c9f2d7ffb1	local only	-
+dev/log/issues/58/pulls/59/README.md	-	-	bec69f2ed3b9f68d21c5ada80c77774346cb8550	added	-
+dev/log/issues/58/pulls/59/annotations.json	-	-	0dc5557f7bd83021c14a43593c18b0188b653583	added	-
+dev/log/issues/58/pulls/59/audit.json	-	-	2d4513c936828c9696b4b0e8065fa27655cf379e	added	-
+dev/log/issues/58/pulls/59/changesets-before.txt	-	-	207ea9d59db000fd797ab328de6e29910bc3cb2f	added	-
+dev/log/issues/58/pulls/59/ci-diffstat.tsv	-	-	d5fee9007dbd9a35e5282104199b40fa8921baf2	added	-
+dev/log/issues/58/pulls/59/comparison.tsv	-	-	79df2c34c6bbf2d770c92265d6a11317f457092c	added	-
+dev/log/issues/58/pulls/59/detector-before.txt	-	-	a648c8bb58c8c4f90b1ab58a9b4f9a2e044da905	added	-
+dev/log/issues/58/pulls/59/focused.txt	-	-	bbcc425f153f09a0d37a9947fa2d204b5ac98b1c	added	-
+dev/log/issues/58/pulls/59/gate-before.txt	-	-	4cb8a5259f0c1e4fd297d6d3bd392176bbad7591	added	-
+dev/log/issues/58/pulls/59/issues-58-comments.json	-	-	fe51488c7066f6687ef680d6bfaa4f7768ef205c	added	-
+dev/log/issues/58/pulls/59/issues-58-sub_issues.json	-	-	fe51488c7066f6687ef680d6bfaa4f7768ef205c	added	-
+dev/log/issues/58/pulls/59/issues-58.json	-	-	396486ac101dfa99bb764efdd5af4e4587a7ac21	added	-
+dev/log/issues/58/pulls/59/issues-59-comments.json	-	-	fe51488c7066f6687ef680d6bfaa4f7768ef205c	added	-
+dev/log/issues/58/pulls/59/live-plan.txt	-	-	bfb9fd98270ee8e5ccb74fdd48a0f880b7c4ad0e	added	-
+dev/log/issues/58/pulls/59/main-51868627467.log.gz	-	-	77d887ce0ceed8b30ed6fd70e2aa2c2a9c33fa88	added	-
+dev/log/issues/58/pulls/59/main-51956017359.log.gz	-	-	de6cf2675ec0159eb687573785e2d04d2d2eb653	added	-
+dev/log/issues/58/pulls/59/main-runs.json	-	-	d599e11a7b00198513a23c45f061c2891650bcbb	added	-
+dev/log/issues/58/pulls/59/pr-52028172327.log.gz	-	-	03d0d7743ab6c011846214960ecd03f3be385ad5	added	-
+dev/log/issues/58/pulls/59/preflight-after.txt	-	-	c16c3c6cfd64f7aafb6ecb865709a3cd0d9f69ec	added	-
+dev/log/issues/58/pulls/59/preflight-before.txt	-	-	e033859e630147e7e038ce6c46328b66e4e7d808	added	-
+dev/log/issues/58/pulls/59/pulls-59-comments.json	-	-	fe51488c7066f6687ef680d6bfaa4f7768ef205c	added	-
+dev/log/issues/58/pulls/59/pulls-59-reviews.json	-	-	fe51488c7066f6687ef680d6bfaa4f7768ef205c	added	-
+dev/log/issues/58/pulls/59/registry.json	-	-	e0f6bfb5cfcc807814e8711681ef8ecdccc9ebf1	added	-
+dev/log/issues/58/pulls/59/rehearsal.txt	-	-	8212e98690663fd1f69851e92eda28913e58d2c4	added	-
+dev/log/issues/58/pulls/59/related-pulls.json	-	-	c2fc41938004cdd5775c0eef6d12bc54c4580a5d	added	-
+dev/log/issues/58/pulls/59/run.json	-	-	37ceac11719e6cf83463cd9219582312150e31cc	added	-
+dev/log/issues/58/pulls/59/template-probe.txt	-	-	654e380c50dd375742da49067bad536fde58beb3	added	-
+dev/log/issues/58/pulls/59/template-report.md	-	-	2c35537a8c3ca010374dbde91ae799ce070b8bbc	added	-
 docs/BEST-PRACTICES.md	53c78e52b8aad1fe9d3834c74f1946b92ce3f292	-	-	template only	-
 docs/CI-TIMEOUT-BUDGETS.md	f2762194a8410521971038b609fb42f3d2650cfc	-	-	template only	-
 docs/CONTRIBUTING.md	79a8ac2bd682bfec260e46965c5f1ac7c5492955	-	-	template only	-
@@ -739,6 +768,8 @@ experiments/issue-48-worktree-pull-reproduction.mjs	-	40a95a8c72c1743e1fa557da90
 experiments/issue-50-use-m-regression-repro.mjs	-	747c863eeec01d14cd357f69e25b8f969cb10a9b	747c863eeec01d14cd357f69e25b8f969cb10a9b	local only	-
 experiments/issue-50-use-m-version-matrix.sh	-	5b8339b01b29eaf3c47b3ef5889b2c311dbdb1be	5b8339b01b29eaf3c47b3ef5889b2c311dbdb1be	local only	-
 experiments/issue-50-yargs-shape.mjs	-	d8e0bd8546145850aad4e841fbe01f83fb96f996	d8e0bd8546145850aad4e841fbe01f83fb96f996	local only	-
+experiments/issue-58-compare.py	-	-	0fee78ffadc097aa70c69f62b119ae9a8461136c	added	-
+experiments/issue-58-template.sh	-	-	98e374d85d9092878b9471dac764cc15b94d1210	added	-
 experiments/release-notes-fixture.mjs	207e3308ae36ed715adf44c6ba7e24b71843aea0	-	-	template only	-
 experiments/test-changeset-scripts.mjs	7eea8c9f3196cccc54540baf7caa619ea9b68e82	-	-	template only	-
 experiments/test-check-release-needed.mjs	43298882d8170a590eafee8621f670ad2510888a	-	-	template only	-
@@ -753,14 +784,14 @@ experiments/trace-changeset-fixture.cjs	e03f113d55fdbf9ba423e5b6bc39f1e248e0a5e4
 experiments/use-m-cdn-unreachable.mjs	24cb1d67977932cf409735cd7223cc3b7fbc7af5	-	-	template only	-
 experiments/use-m-loader-failure.mjs	-	eb31f4a74acdbd6db8b7d6aa72e8739482317f6b	eb31f4a74acdbd6db8b7d6aa72e8739482317f6b	local only	-
 fork-sync.mjs	-	f416a271e221d86bfa21bf3a4841d78608a7ff9e	f416a271e221d86bfa21bf3a4841d78608a7ff9e	local only	-
-gh-pull-all.mjs	-	f0c75277f904e1b465d02189ff2ddbee9c0f8757	f0c75277f904e1b465d02189ff2ddbee9c0f8757	local only	-
+gh-pull-all.mjs	-	01080e7fe8ad0e7e5d7bc5f02d75ee9bd8a636d9	01080e7fe8ad0e7e5d7bc5f02d75ee9bd8a636d9	local only	-
 git-worktrees.mjs	-	95a8f81e299daf7eed8747509f6faf9eca6477a6	95a8f81e299daf7eed8747509f6faf9eca6477a6	local only	-
 github-repositories.mjs	-	d7665eb4211642a80e4ed5ac9493b823f0747ff4	d7665eb4211642a80e4ed5ac9493b823f0747ff4	local only	-
 help-text.mjs	-	fc38d451ef9da5faa501b741856c8a8f994be46c	fc38d451ef9da5faa501b741856c8a8f994be46c	local only	-
 load-use-m.mjs	-	489fe3adaf180f3b7a32cb2ca3b76c9850a04264	489fe3adaf180f3b7a32cb2ca3b76c9850a04264	local only	-
 package-lock.json	e9d69b7e5b19daf98581259877b2b6dce0ec4811	6f966abfc1feb81ea080b377f1f8c708ffca6eab	6f966abfc1feb81ea080b377f1f8c708ffca6eab	different	yes
-package.json	cf9bb92812e684518bacc0b44b4982c4416dca59	e7f5a79e56f8099bff4a7227d528c00c1172dfc1	e7f5a79e56f8099bff4a7227d528c00c1172dfc1	different	yes
-pull-policy.mjs	-	065f6b9237c033ae1e406b2d8c55e70d6941b5ea	065f6b9237c033ae1e406b2d8c55e70d6941b5ea	local only	-
+package.json	cf9bb92812e684518bacc0b44b4982c4416dca59	a18da7c8d515f20742abe04ac3b0a57d4139a1b5	a18da7c8d515f20742abe04ac3b0a57d4139a1b5	different	yes
+pull-policy.mjs	-	16772b60a399fd2d88b1f002b29d89505424e198	16772b60a399fd2d88b1f002b29d89505424e198	local only	-
 scripts/artifact-files.mjs	a28fa87fe9fed6ba77c39132a48b79eef1f03ef1	-	-	template only	yes
 scripts/artifact-transport.mjs	e4d14c3d2b9f037cadf33e4b9835f71df5766d21	-	-	template only	yes
 scripts/bootstrap-dependencies.mjs	790bcacdab36c0b1edcbd4f78572fb2673010b6f	-	-	template only	yes
@@ -854,6 +885,7 @@ scripts/wait-for-npm.mjs	93dd99612b4d4f44bd88fa87917d9ec3ec792130	-	-	template o
 src/index.d.ts	658cd82a79657e0ec6727a883d8953d87f3fbe6f	-	-	template only	-
 src/index.js	22705fde8c7f091053953d6015a8fc4503f5aecf	-	-	template only	-
 status-display.mjs	-	d97cf27083bdcb1daacbcb248108cad2365f602b	d97cf27083bdcb1daacbcb248108cad2365f602b	local only	-
+submodules.mjs	-	77bd122f044ec608561cf6695665088fb21dd81c	77bd122f044ec608561cf6695665088fb21dd81c	local only	-
 tests/action-versions.test.js	edaee866d60007116f92cdcfe258d95006d3aca3	-	-	template only	-
 tests/archive-and-discovery.test.js	0fbce762aba0d2fbb3079e4332ad34ff8bebfac6	-	-	template only	-
 tests/artifact-files.test.js	e40dd0bf433ebe2bd4da5bbec14fba852f63c830	-	-	template only	-
@@ -981,13 +1013,14 @@ tests/test-npm-preflight.mjs	-	-	10d26fc9a86845a0035f05555965a1af88250098	added	
 tests/test-parallel.mjs	-	4812a6ad44b4548958bedc70251f0f9ac117fe52	4812a6ad44b4548958bedc70251f0f9ac117fe52	local only	-
 tests/test-progress-bar.mjs	-	993b917c7735b3b1e1a6a070a644dafff9bd03b9	993b917c7735b3b1e1a6a070a644dafff9bd03b9	local only	-
 tests/test-pull-changes-to-fork-cli.mjs	-	95cba50a5a824d9bbc08b6928d047529ba44dc84	95cba50a5a824d9bbc08b6928d047529ba44dc84	local only	-
-tests/test-pull-policy.mjs	-	b16b4a8d95ad913324bd0eeae3d75a8c2bf06b05	b16b4a8d95ad913324bd0eeae3d75a8c2bf06b05	local only	-
+tests/test-pull-policy.mjs	-	fef14a9e2421f31af6119c4966c928acb70adfa2	fef14a9e2421f31af6119c4966c928acb70adfa2	local only	-
 tests/test-release-state.mjs	-	5390376354e54e8c3373e1b12bdbd1aaf987ee67	6e650c0f9706fee6dbe9e5dce187e3f4870d7014	local only	-
 tests/test-release-workflow.mjs	-	6753c6f171cef98143d36cec50e3b4b74f764d1d	f6238a5d24960424ac36c733cf7941978e987f5f	local only	-
 tests/test-single-repo.mjs	-	d24a6f48e5a4a0665089cff77d51f9b825e5c99d	d24a6f48e5a4a0665089cff77d51f9b825e5c99d	local only	-
 tests/test-single-thread.mjs	-	0a30abcdce7a2f989558dbcc85fb70886f96b98f	0a30abcdce7a2f989558dbcc85fb70886f96b98f	local only	-
 tests/test-sorting.mjs	-	0282fdf380dd15a44b655a4b8fbc18bbf97435ff	0282fdf380dd15a44b655a4b8fbc18bbf97435ff	local only	-
 tests/test-status-display.mjs	-	8795674f6a5e013bf8d2a832997ba9b817506ff9	8795674f6a5e013bf8d2a832997ba9b817506ff9	local only	-
+tests/test-submodules.mjs	-	b36b78115dbb147d0dd8880a807ca5846eecc9ce	b36b78115dbb147d0dd8880a807ca5846eecc9ce	local only	-
 tests/test-switch-to-default-cli.mjs	-	0cc62795c0e761ea97a5d0eabcd05a0c2a029d42	0cc62795c0e761ea97a5d0eabcd05a0c2a029d42	local only	-
 tests/test-switch-to-default-pull.mjs	-	8eee2b48a3c8df0bafb8af71cad56bb69ee39932	8eee2b48a3c8df0bafb8af71cad56bb69ee39932	local only	-
 tests/test-switch-to-default.mjs	-	de315a0695d7399c8286c2d8bd211949e3581cc6	de315a0695d7399c8286c2d8bd211949e3581cc6	local only	-

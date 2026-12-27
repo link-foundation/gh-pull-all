@@ -1,5 +1,5 @@
 Detected JavaScript package at repository root.
-Merged 3 changesets into merged-my5324p0.md.
+Merged 4 changesets into merged-my53rsm9.md.
 
 > gh-pull-all@1.6.1 changeset:version
 > node scripts/changeset-version.mjs
@@ -14,22 +14,25 @@ up to date in 131ms
 13 packages are looking for funding
   run `npm fund` for details
 Version files synchronized at 1.7.0.
-gh-pull-all-1.7.0.tgz: 35504 bytes, 12 files.
+gh-pull-all-1.7.0.tgz: 37073 bytes, 13 files.
+ .changeset/clean-submodule-pins.md        |  5 -----
  .changeset/release-verification.md        |  5 -----
  .changeset/trusted-publisher-preflight.md |  5 -----
  .changeset/worktree-pull-policy.md        |  5 -----
- CHANGELOG.md                              | 10 ++++++++++
+ CHANGELOG.md                              | 12 ++++++++++++
  gh-pull-all.mjs                           |  2 +-
  package-lock.json                         |  4 ++--
  package.json                              |  2 +-
- 7 files changed, 14 insertions(+), 19 deletions(-)
+ 8 files changed, 16 insertions(+), 24 deletions(-)
 # gh-pull-all
 
 ## 1.7.0
 
 ### Minor Changes
 
-- Preserve the installed CLI entry point and verify npm publication through registry propagation delays before completing the GitHub release.
+- Update clean initialized submodules, including nested checkouts, when a pull changes their pinned commits. Report unsafe or failed updates with recovery guidance.
+
+  Preserve the installed CLI entry point and verify npm publication through registry propagation delays before completing the GitHub release.
 
   Prefer npm trusted publishing over a stale bootstrap token and keep test results independent of release credentials.
 

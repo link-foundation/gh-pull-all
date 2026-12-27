@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, readdirSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -73,6 +73,16 @@ try {
   );
   assert.equal(outputs.has_changesets, 'true');
   assert.equal(outputs.changeset_count, '1');
+
+  // A fresh checkout can change mtimes between the PR rehearsal and release.
+  const pending = join(checkFixtureDir, '.changeset');
+  const earlier = join(pending, 'a-first.md');
+  writeFileSync(earlier, "---\n'gh-pull-all': minor\n---\nFirst by filename.\n");
+  utimesSync(join(pending, 'valid-change.md'), 1, 1);
+  runNodeScript('scripts/merge-changesets.mjs', { cwd: checkFixtureDir });
+  const merged = readdirSync(pending).filter(file => !['README.md', 'notes.md'].includes(file));
+  assert.equal(merged.length, 1);
+  assert.match(readFileSync(join(pending, merged[0]), 'utf8'), /minor[\s\S]*First by filename[\s\S]*Fix a release/);
 
   const validateOutput = runNodeScript('scripts/validate-changeset.mjs', {
     cwd: validateFixtureDir,

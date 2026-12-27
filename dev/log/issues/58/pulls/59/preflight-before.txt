@@ -1,0 +1,10 @@
+file:///tmp/gh-issue-solver-1798329057183/scripts/preflight-npm.mjs:14
+  if (!response.ok) throw new Error(`${source} returned HTTP ${response.status}.`);
+                          ^
+
+Error: registry.npmjs.org returned HTTP 401.
+    at request (file:///tmp/gh-issue-solver-1798329057183/scripts/preflight-npm.mjs:14:27)
+    at async preflight (file:///tmp/gh-issue-solver-1798329057183/scripts/preflight-npm.mjs:27:5)
+    at async file:///tmp/gh-issue-solver-1798329057183/tests/test-npm-preflight.mjs:34:14
+
+Node.js v26.15.1

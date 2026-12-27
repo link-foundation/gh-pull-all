@@ -1,0 +1,43 @@
+[34m[1m🧪 GH-Pull-All Test Suite[0m[0m
+[36mRunning 6 test suites...[0m
+[33m⚡ Running fast tests only (use --include-slow to include slow integration tests)[0m
+[36mFound test files: test-changesets.mjs, test-detect-code-changes.mjs, test-npm-preflight.mjs, test-release-state.mjs, test-release-workflow.mjs, test-version-and-commit.mjs[0m
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[36m
+🔍 Running: Changesets[0m
+[2m   File: test-changesets.mjs[0m
+[2m   Tests changeset validation and release metadata scripts[0m
+[32m✅ Changesets passed (0.2s)[0m
+[36m
+🔍 Running: Detect Code Changes[0m
+[2m   File: test-detect-code-changes.mjs[0m
+[2m   Tests CI change detection for code and non-code commits[0m
+[32m✅ Detect Code Changes passed (0.7s)[0m
+[36m
+🔍 Running: Npm Preflight[0m
+[2m   File: test-npm-preflight.mjs[0m
+[2m   Test suite[0m
+[32m✅ Npm Preflight passed (2.6s)[0m
+[36m
+🔍 Running: Release State[0m
+[2m   File: test-release-state.mjs[0m
+[2m   Test suite[0m
+[32m✅ Release State passed (3.9s)[0m
+[36m
+🔍 Running: Release Workflow[0m
+[2m   File: test-release-workflow.mjs[0m
+[2m   Test suite[0m
+[32m✅ Release Workflow passed (0.0s)[0m
+[36m
+🔍 Running: Version And Commit[0m
+[2m   File: test-version-and-commit.mjs[0m
+[2m   Tests release version commit behavior against a local Git remote[0m
+[32m✅ Version And Commit passed (0.4s)[0m
+[2m
+────────────────────────────────────────────────────────────────────────────────[0m
+[34m
+[1m📊 Test Suite Summary[0m[0m
+[32m✅ Passed: 6/6 tests[0m
+[34m⏱️  Total time: 7.8s[0m
+[32m
+🎉 All 6 selected suites passed![0m

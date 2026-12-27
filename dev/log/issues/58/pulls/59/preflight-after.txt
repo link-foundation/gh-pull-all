@@ -1,0 +1,28 @@
+[34m[1m🧪 GH-Pull-All Test Suite[0m[0m
+[36mRunning 3 test suites...[0m
+[33m⚡ Running fast tests only (use --include-slow to include slow integration tests)[0m
+[36mFound test files: test-npm-preflight.mjs, test-release-state.mjs, test-release-workflow.mjs[0m
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[36m
+🔍 Running: Npm Preflight[0m
+[2m   File: test-npm-preflight.mjs[0m
+[2m   Test suite[0m
+[32m✅ Npm Preflight passed (2.6s)[0m
+[36m
+🔍 Running: Release State[0m
+[2m   File: test-release-state.mjs[0m
+[2m   Test suite[0m
+[32m✅ Release State passed (3.9s)[0m
+[36m
+🔍 Running: Release Workflow[0m
+[2m   File: test-release-workflow.mjs[0m
+[2m   Test suite[0m
+[32m✅ Release Workflow passed (0.0s)[0m
+[2m
+────────────────────────────────────────────────────────────────────────────────[0m
+[34m
+[1m📊 Test Suite Summary[0m[0m
+[32m✅ Passed: 3/3 tests[0m
+[34m⏱️  Total time: 6.6s[0m
+[32m
+🎉 All 3 selected suites passed![0m

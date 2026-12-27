@@ -1,0 +1,23 @@
+[
+  {
+    "annotation_level": "failure",
+    "end_line": 77,
+    "message": "Process completed with exit code 1.",
+    "path": ".github",
+    "start_line": 77
+  },
+  {
+    "annotation_level": "failure",
+    "end_line": 11,
+    "message": "Process completed with exit code 1.",
+    "path": ".github",
+    "start_line": 11
+  },
+  {
+    "annotation_level": "failure",
+    "end_line": 10,
+    "message": "registry.npmjs.org returned HTTP 401. Check the npm trusted publisher for release.yml or renew NPM_TOKEN if configured.",
+    "path": ".github",
+    "start_line": 10
+  }
+]

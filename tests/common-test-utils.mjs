@@ -5,21 +5,11 @@ import { promises as fs } from 'fs'
 import path from 'path'
 import os from 'os'
 import { fileURLToPath, pathToFileURL } from 'url'
-import { execFileSync } from 'child_process'
+import { execFileSync, spawnSync } from 'child_process'
+import { loadUseM } from '../load-use-m.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const scriptPath = path.resolve(__dirname, '..', 'gh-pull-all.mjs')
-
-// Download use-m dynamically - cached for reuse
-let useM = null
-async function getUseM() {
-  if (!useM) {
-    const response = await fetch('https://unpkg.com/use-m/use.js')
-    const code = await response.text()
-    useM = eval(code).use
-  }
-  return useM
-}
 
 // Colors for console output
 export const colors = {
@@ -98,7 +88,7 @@ export async function createMockRepo(repoDir, options = {}) {
 let testUtils = null
 export async function getTestUtils() {
   if (!testUtils) {
-    const use = await getUseM()
+    const { use } = await loadUseM()
     const { test } = await use('uvu@0.5.6')
     const assert = await use('uvu@0.5.6/assert')
     testUtils = { test, assert }
@@ -205,6 +195,7 @@ if (args[0] === 'auth' && args[1] === 'token') {
 }
 
 if (args[0] === 'repo' && args[1] === 'list') {
+  if (repos === null) process.exit(1) // Exercise the Octokit fallback
   if (process.env.FAKE_GH_ARGS_FILE) require('node:fs').writeFileSync(process.env.FAKE_GH_ARGS_FILE, JSON.stringify(args))
   console.log(JSON.stringify(repos))
   process.exit(0)
@@ -222,6 +213,37 @@ process.exit(1)
       GITHUB_TOKEN: '',
       PATH: `${binDir}${path.delimiter}${process.env.PATH || ''}`
     }
+  }
+}
+
+// Keep the CLI's gh -> Octokit fallback independent of the host's gh login.
+// Omit status when argument validation should finish before any API request.
+export async function runWithGitHub(args, status, debug = false) {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gh-pull-all-api-'))
+  try {
+    const { env } = await createFakeGhCli(path.join(dir, 'bin'), null)
+    const org = args.includes('--org')
+    const owner = args[args.indexOf(org ? '--org' : '--user') + 1]
+    const endpoint = `/${org ? 'orgs' : 'users'}/${owner}/repos`
+    const preload = path.join(__dirname, 'github-api-fixture.mjs')
+    const { status: code, stdout, stderr, error } = spawnSync(process.execPath, [
+      process.versions.bun ? '--preload' : '--import', preload, scriptPath, ...args
+    ], {
+      cwd: dir,
+      encoding: 'utf8',
+      timeout: 60000,
+      env: {
+        ...env, GH_TOKEN: '', GH_PULL_ALL_DEBUG: debug ? '1' : '0',
+        FAKE_GITHUB_PATH: endpoint, FAKE_GITHUB_STATUS: String(status)
+      }
+    })
+    if (error) throw error
+    if (status && !stderr.includes(`[fixture] GET ${endpoint} -> ${status}`)) {
+      throw new Error(`Expected GitHub fixture for ${endpoint} (HTTP ${status}).\n${stdout}\n${stderr}`)
+    }
+    return { code, stdout, stderr }
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true })
   }
 }
 

@@ -8,6 +8,7 @@ const { test } = await use('uvu@0.5.6')
 const assert = await use('uvu@0.5.6/assert')
 import { promises as fs } from 'fs'
 import path from 'path'
+import { createLocalRemoteRepository, createTestDir } from './common-test-utils.mjs'
 const git = getNamedExport(await use('simple-git@latest'), 'simpleGit', { name: 'simple-git', type: 'function' })
 
 // Test file system functions by creating them here
@@ -57,7 +58,7 @@ async function cloneRepository(repo, targetDir, useSsh) {
   }
 }
 
-const testDir = path.join(process.cwd(), 'test-temp')
+const testDir = createTestDir('file-ops')
 
 test.before(async () => {
   // Ensure test directory exists
@@ -90,11 +91,11 @@ test('directoryExists should return false for file path', async () => {
   await fs.rm(filePath, {recursive: true, force: true})
 })
 
-test('cloneRepository should clone a public repository', async () => {
+test('cloneRepository should clone a local bare repository', async () => {
+  const { remoteGitDir } = await createLocalRemoteRepository(testDir, 'origin')
   const mockRepo = {
     name: 'Hello-World',
-    clone_url: 'https://github.com/octocat/Hello-World.git',
-    ssh_url: 'git@github.com:octocat/Hello-World.git'
+    clone_url: remoteGitDir
   }
   
   const success = await cloneRepository(mockRepo, testDir, false)
@@ -104,6 +105,8 @@ test('cloneRepository should clone a public repository', async () => {
   const exists = await directoryExists(repoPath)
   assert.ok(exists, 'Cloned repository directory should exist')
   
+  assert.equal(await fs.readFile(path.join(repoPath, 'README.md'), 'utf8'), '# origin\n')
+
   // Clean up cloned repository
   await fs.rm(repoPath, {recursive: true, force: true})
 })
@@ -111,8 +114,7 @@ test('cloneRepository should clone a public repository', async () => {
 test('cloneRepository should handle invalid repository URL', async () => {
   const mockRepo = {
     name: 'invalid-repo',
-    clone_url: 'https://github.com/nonexistent/invalid-repo.git',
-    ssh_url: 'git@github.com:nonexistent/invalid-repo.git'
+    clone_url: path.join(testDir, 'missing.git')
   }
   
   const success = await cloneRepository(mockRepo, testDir, false)

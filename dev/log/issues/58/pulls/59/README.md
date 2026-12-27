@@ -49,3 +49,5 @@ node tests/test-all.mjs test-npm-preflight.mjs test-release-workflow.mjs test-re
 ```
 
 The first preflight case supplies both identities, returns HTTP 401 to whoami and HTTP 201 to the package exchange. The old probe exits before the exchange. The fixed probe verifies the mapping without calling whoami. To inspect the release plan without writing anything, run `HAS_CHANGESETS=true node scripts/check-release-needed.mjs`. For the rehearsal, use a disposable checkout, install locked dependencies, then run `node scripts/merge-changesets.mjs`, `npm run changeset:version` and `node scripts/check-package.mjs`. A live main-only exchange, publication and release creation are outside PR validation.
+
+The [first PR run](pr-52028172327.log.gz) at 3c86adc was superseded by the next push. GitHub retained logs for the five completed checks. The workflow lint job was cancelled in the queue and had no log. The remaining jobs had no runner output either. Later runs are linked from the PR so archiving a green run does not require another push.

@@ -1,0 +1,28 @@
+🧪 GH-Pull-All Test Suite
+Running 3 test suites...
+⚡ Running fast tests only (use --include-slow to include slow integration tests)
+Found test files: test-npm-preflight.mjs, test-release-state.mjs, test-release-workflow.mjs
+────────────────────────────────────────────────────────────────────────────────
+
+🔍 Running: Npm Preflight
+   File: test-npm-preflight.mjs
+   Test suite
+✅ Npm Preflight passed (2.6s)
+
+🔍 Running: Release State
+   File: test-release-state.mjs
+   Test suite
+✅ Release State passed (3.9s)
+
+🔍 Running: Release Workflow
+   File: test-release-workflow.mjs
+   Test suite
+✅ Release Workflow passed (0.0s)
+
+────────────────────────────────────────────────────────────────────────────────
+
+📊 Test Suite Summary
+✅ Passed: 3/3 tests
+⏱️  Total time: 6.6s
+
+🎉 All 3 selected suites passed!

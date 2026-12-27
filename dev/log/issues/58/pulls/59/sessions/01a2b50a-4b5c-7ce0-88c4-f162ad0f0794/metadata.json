@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-27T01:36:46.458Z",
+  "issueNumber": 58,
+  "prNumber": "59",
+  "branchName": "issue-58-65be6c8eac0c",
+  "tool": "codex",
+  "sessionId": "01a2b50a-4b5c-7ce0-88c4-f162ad0f0794",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.15.1/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/cli/solve.mjs https://github.com/link-foundation/gh-pull-all/issues/58 --development-log --deep-analysis --auto-merge --think high --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/58/pulls/59",
+  "caseStudyDirectory": "./docs/case-studies/issue-58",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/58/pulls/59/sessions/01a2b50a-4b5c-7ce0-88c4-f162ad0f0794/solve.log",
+    "solveLogRange": {
+      "startByte": 961219,
+      "endByte": 1987287
+    },
+    "sessionFiles": [
+      "./dev/log/issues/58/pulls/59/sessions/01a2b50a-4b5c-7ce0-88c4-f162ad0f0794/codex-01a2b50a-4b5c-7ce0-88c4-f162ad0f0794.jsonl"
+    ]
+  }
+}

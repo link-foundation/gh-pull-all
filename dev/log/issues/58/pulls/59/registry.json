@@ -1,0 +1,15 @@
+{
+  "name": "gh-pull-all",
+  "version": "1.6.1",
+  "gitHead": "a1111b842b3ceaba24ed23af9b8c34e7a18178bb",
+  "publisher": {
+    "id": "github",
+    "oidcConfigId": "22b705a9-5751-4b4c-b7d7-a0c8b56e30c6"
+  },
+  "attestations": {
+    "url": "https://registry.npmjs.org/-/npm/v1/attestations/gh-pull-all@1.6.1",
+    "provenance": {
+      "predicateType": "https://slsa.dev/provenance/v1"
+    }
+  }
+}

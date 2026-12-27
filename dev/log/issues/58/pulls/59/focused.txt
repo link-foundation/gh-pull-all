@@ -1,0 +1,43 @@
+🧪 GH-Pull-All Test Suite
+Running 6 test suites...
+⚡ Running fast tests only (use --include-slow to include slow integration tests)
+Found test files: test-changesets.mjs, test-detect-code-changes.mjs, test-npm-preflight.mjs, test-release-state.mjs, test-release-workflow.mjs, test-version-and-commit.mjs
+────────────────────────────────────────────────────────────────────────────────
+
+🔍 Running: Changesets
+   File: test-changesets.mjs
+   Tests changeset validation and release metadata scripts
+✅ Changesets passed (0.2s)
+
+🔍 Running: Detect Code Changes
+   File: test-detect-code-changes.mjs
+   Tests CI change detection for code and non-code commits
+✅ Detect Code Changes passed (0.7s)
+
+🔍 Running: Npm Preflight
+   File: test-npm-preflight.mjs
+   Test suite
+✅ Npm Preflight passed (2.6s)
+
+🔍 Running: Release State
+   File: test-release-state.mjs
+   Test suite
+✅ Release State passed (3.9s)
+
+🔍 Running: Release Workflow
+   File: test-release-workflow.mjs
+   Test suite
+✅ Release Workflow passed (0.0s)
+
+🔍 Running: Version And Commit
+   File: test-version-and-commit.mjs
+   Tests release version commit behavior against a local Git remote
+✅ Version And Commit passed (0.4s)
+
+────────────────────────────────────────────────────────────────────────────────
+
+📊 Test Suite Summary
+✅ Passed: 6/6 tests
+⏱️  Total time: 7.8s
+
+🎉 All 6 selected suites passed!

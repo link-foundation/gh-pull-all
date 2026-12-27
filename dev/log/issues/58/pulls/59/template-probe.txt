@@ -1,0 +1,11 @@
+npm:
+  PASS: npm OIDC identity and package mapping verified (returned token discarded)
+::notice title=npm direct-publish authorization unverified::Confirm Allowed actions → npm publish in the package trusted publisher settings.
+  FAIL: npm rejected NPM_TOKEN (401 Unauthorized) -- the token is missing, invalid or expired
+Docker Hub:
+  SKIP: DOCKERHUB_IMAGE is not set -- Docker publishing is disabled (scripts/check-docker-publish.mjs)
+
+Release preflight: 1 verified, 1 failed, 0 unknown
+::error::release-preflight: npm rejected NPM_TOKEN (401 Unauthorized) -- the token is missing, invalid or expired
+::error::release-preflight: refusing to release with 1 refused credential(s)
+Exit 1

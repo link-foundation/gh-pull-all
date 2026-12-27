@@ -320,7 +320,11 @@ Run `npm ci` and `npm run check:quality` before submitting changes. Use `npm run
 
 Pushes to a pull request run the fast suite for code changes. Marking a draft ready runs the full integration suite. For a focused run with local Git fixtures, use `node tests/test-all.mjs test-integration-fast.mjs test-release-state.mjs`.
 
-The **Checks and release** workflow publishes on pushes to `main`. A manual run checks the selected revision by default. To resume an interrupted release, select the latest `main` and enable **publish**. CI checks the npm version and the GitHub release independently. If npm already has the version, CI can complete its missing GitHub release at the published commit before processing a new changeset. After a successful upload, allow up to 25 minutes for registry verification. Use `GH_PULL_ALL_DEBUG=1` for additional registry read diagnostics.
+CLI tests use local Git remotes, a fake `gh` executable and controlled GitHub API responses. They still load dependencies through use-m. To diagnose repository lookup failures in the CLI, set `GH_PULL_ALL_DEBUG=1` to include the HTTP status on stderr.
+
+The **Checks and release** workflow publishes on pushes to `main`. A manual run checks the selected revision by default. To resume an interrupted release, select the latest `main` and enable **publish**. CI checks the npm version and the GitHub release independently. If npm already has the version, CI can complete its missing GitHub release at the published commit before processing a new changeset. After a successful upload, allow up to 25 minutes for registry verification. Set the Actions repository variable `GH_PULL_ALL_DEBUG` to `1` for additional registry and preflight diagnostics. It defaults to off.
+
+Release preflight checks [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) first. Configure the GitHub publisher for `link-foundation/gh-pull-all`, workflow `release.yml`, and allow **npm publish**. Remove the optional `NPM_TOKEN` secret once trusted publishing works. For bootstrap, use a granular token with publish access. A successful identity check alone cannot prove write access. If neither method verifies, tests still run and publication fails before versioning. When the version already exists and no changesets are pending, GitHub release recovery needs no npm credentials.
 
 ## Rate Limits
 

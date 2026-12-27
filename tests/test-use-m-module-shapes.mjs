@@ -14,7 +14,7 @@
 import { readFileSync, readdirSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { spawnSync } from 'child_process'
+import { runWithGitHub } from './common-test-utils.mjs'
 import {
   loadUseM,
   getDefaultExport,
@@ -208,20 +208,14 @@ test('no source file destructures `default` straight from use() (issue #50)', ()
   assert.equal(offenders, [], `use getDefaultExport() instead in: ${offenders.join(', ')}`)
 })
 
-test('gh-pull-all starts with the real use-m and parses arguments via yargs', () => {
+test('gh-pull-all starts with the real use-m and parses arguments via yargs', async () => {
   // Reaches past yargs parsing, the dependency imports and into the sync code,
   // which is exactly where the issue #50 crash happened.
-  const result = spawnSync(process.execPath, [
-    path.join(ROOT, 'gh-pull-all.mjs'),
-    '--org', 'nonexistent-org-issue-50', '--dir', path.join(ROOT, '.tmp-issue-50-out'),
-    '--single-thread', '--no-live-updates'
-  ], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    timeout: 120000,
-    env: { ...process.env, GITHUB_TOKEN: 'dummy-token-issue-50', GH_PULL_ALL_DEBUG: '1' },
-  })
-  spawnSync('rm', ['-rf', path.join(ROOT, '.tmp-issue-50-out')])
+  const result = await runWithGitHub([
+    '--org', 'nonexistent-org-issue-50', '--single-thread', '--no-live-updates'
+  ], 404, true)
+  assert.is(result.code, 1)
+  assert.match(result.stdout, /Organization 'nonexistent-org-issue-50' not found/)
   const output = `${result.stdout}\n${result.stderr}`
   assert.not.match(output, /is not a function/)
   assert.match(output, /yargs: use\(\) returned .*default export -> function/)

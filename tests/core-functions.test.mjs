@@ -1,8 +1,10 @@
 #!/usr/bin/env bun
 
 // Unit tests for core functions using bun test naming convention
+import { readThreadOption, validateOptions } from '../cli-options.mjs'
+import { StatusDisplay } from '../status-display.mjs'
 import { describe, test, expect } from 'bun:test'
-import { createTestDir, cleanupTestDir, validateOutput } from './common-test-utils.mjs'
+import { createTestDir, validateOutput } from './common-test-utils.mjs'
 
 describe('Common Test Utils', () => {
   test('createTestDir creates unique directory names', () => {
@@ -42,92 +44,61 @@ describe('Common Test Utils', () => {
   })
 })
 
-// Mock CLI argument validation logic (extracted from actual script)
-function validateCliArgs(args) {
-  const hasOrg = args.includes('--org') || args.includes('-o')
-  const hasUser = args.includes('--user') || args.includes('-u')
+describe('CLI argument validation', () => {
+  const defaults = { threads: 8, retry: 0 }
 
-  if (!hasOrg && !hasUser) {
-    throw new Error('You must specify either --org or --user')
-  }
-
-  if (hasOrg && hasUser) {
-    throw new Error('You cannot specify both --org and --user')
-  }
-
-  // Check thread options
-  const threadsIndex = args.findIndex(arg => arg === '--threads' || arg === '-j')
-  const hasSingleThread = args.includes('--single-thread')
-
-  if (threadsIndex >= 0 && hasSingleThread) {
-    throw new Error('Cannot specify both --single-thread and --threads')
-  }
-
-  if (threadsIndex >= 0 && threadsIndex + 1 < args.length) {
-    const threadCount = parseInt(args[threadsIndex + 1])
-    if (isNaN(threadCount) || threadCount < 1) {
-      throw new Error('Thread count must be a positive number')
-    }
-  }
-
-  return true
-}
-
-describe('CLI Argument Validation', () => {
-  test('accepts valid org argument', () => {
-    expect(() => validateCliArgs(['--org', 'test-org'])).not.toThrow()
+  test('accepts a valid organization', () => {
+    expect(validateOptions({ ...defaults, org: 'test-org' })).toBe(true)
   })
 
-  test('accepts valid user argument', () => {
-    expect(() => validateCliArgs(['--user', 'test-user'])).not.toThrow()
+  test('accepts a valid user', () => {
+    expect(validateOptions({ ...defaults, user: 'test-user' })).toBe(true)
   })
 
-  test('rejects missing org and user', () => {
-    expect(() => validateCliArgs([])).toThrow('You must specify either --org or --user')
+  test('allows omitted owners for auto-detection', () => {
+    expect(validateOptions(defaults)).toBe(true)
   })
 
   test('rejects both org and user', () => {
-    expect(() => validateCliArgs(['--org', 'test', '--user', 'test'])).toThrow('You cannot specify both --org and --user')
+    expect(() => validateOptions({ ...defaults, org: 'test', user: 'test' })).toThrow('You cannot specify both --org and --user')
   })
 
-  test('accepts thread count', () => {
-    expect(() => validateCliArgs(['--org', 'test', '--threads', '4'])).not.toThrow()
+  test('accepts explicit thread counts', () => {
+    for (const args of [['--threads', '4'], ['--threads=4'], ['-j4'], ['-j', '4']]) {
+      expect(readThreadOption(args)).toBe(4)
+      expect(validateOptions(defaults, readThreadOption(args))).toBe(true)
+    }
   })
 
-  test('rejects invalid thread count', () => {
-    expect(() => validateCliArgs(['--org', 'test', '--threads', '0'])).toThrow('Thread count must be a positive number')
-    expect(() => validateCliArgs(['--org', 'test', '--threads', 'invalid'])).toThrow('Thread count must be a positive number')
+  test('rejects invalid thread counts', () => {
+    expect(() => validateOptions(defaults, readThreadOption(['--threads', '0']))).toThrow('Thread count must be at least 1')
+    expect(() => validateOptions(defaults, readThreadOption(['--threads', 'invalid']))).toThrow('Thread count must be a number')
   })
 
-  test('rejects conflicting thread options', () => {
-    expect(() => validateCliArgs(['--org', 'test', '--single-thread', '--threads', '4'])).toThrow('Cannot specify both --single-thread and --threads')
+  test('only explicit thread counts conflict with single-thread', () => {
+    const single = { ...defaults, 'single-thread': true }
+    expect(validateOptions(single)).toBe(true)
+    expect(() => validateOptions(single, 4)).toThrow('Cannot specify both --single-thread and --threads')
   })
 })
 
-// Mock terminal width handling
-function handleTerminalWidth(message, maxWidth = 80) {
-  if (message.length <= maxWidth) {
-    return message
-  }
-  return message.substring(0, maxWidth - 3) + '...'
-}
-
+const display = new StatusDisplay()
 describe('Terminal Width Handling', () => {
   test('returns message unchanged if under width limit', () => {
     const message = 'Short message'
-    expect(handleTerminalWidth(message, 80)).toBe(message)
+    expect(display.truncateMessage(message, 80)).toBe(message)
   })
 
   test('truncates long messages with ellipsis', () => {
     const message = 'This is a very long message that exceeds the terminal width limit'
-    const result = handleTerminalWidth(message, 20)
+    const result = display.truncateMessage(message, 20)
     expect(result).toBe('This is a very lo...')
     expect(result).toHaveLength(20)
   })
 
   test('handles edge case of exact width', () => {
     const message = 'Exact'
-    const result = handleTerminalWidth(message, 5)
+    const result = display.truncateMessage(message, 5)
     expect(result).toBe('Exact')
   })
 })

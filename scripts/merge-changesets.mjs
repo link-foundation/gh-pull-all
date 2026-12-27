@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { getChangesetDir, getJsRoot, parseJsRootConfig } from './js-paths.mjs';
@@ -30,14 +30,11 @@ if (changesetFiles.length <= 1) {
   process.exit(0);
 }
 
-const parsed = changesetFiles
-  .map((file) => ({
-    file,
-    filePath: join(changesetDir, file),
-    mtime: statSync(join(changesetDir, file)).mtime,
-    ...parseChangeset(readFileSync(join(changesetDir, file), 'utf8'), packageName),
-  }))
-  .sort((a, b) => a.mtime.getTime() - b.mtime.getTime());
+// Git does not preserve mtimes. Rehearsal and release must agree on note order.
+const parsed = changesetFiles.sort().map((file) => ({
+  filePath: join(changesetDir, file),
+  ...parseChangeset(readFileSync(join(changesetDir, file), 'utf8'), packageName),
+}));
 
 const bumpType = highestBump(parsed.map((changeset) => changeset.type));
 const descriptions = parsed.map((changeset) => changeset.description).filter(Boolean);
@@ -50,7 +47,7 @@ ${formatChangesetHeader(packageName, bumpType)}
 ${descriptions.join('\n\n')}
 `;
 
-writeFileSync(mergedPath, mergedContent);
+writeFileSync(mergedPath, mergedContent, { flag: 'wx' });
 parsed.forEach((changeset) => unlinkSync(changeset.filePath));
 
 console.log(`Merged ${parsed.length} changesets into ${mergedName}.`);

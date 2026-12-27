@@ -12,10 +12,15 @@ export function checkPipeline(jobs, event, publish) {
         return flag === 'true';
       };
       const code = changed('any-code');
+      const changeset = changed('changeset');
+      const workflow = changed('workflow');
+      const shell = changed('shell');
       if (code) required.push('test');
-      if (code || changed('changeset')) required.push('changeset-check');
-      if (changed('workflow') || changed('shell')) required.push('workflows');
-      if (!code) console.log('::notice::Package tests skipped because there are no code changes.');
+      if (code || changeset) required.push('changeset-check');
+      if (workflow || shell) required.push('workflows');
+      if (!code && jobs.test?.result === 'skipped') {
+        console.log('::notice::Package tests skipped because there are no code changes.');
+      }
     } else {
       required.push('workflows', 'test');
     }
@@ -25,11 +30,33 @@ export function checkPipeline(jobs, event, publish) {
   const failed = Object.keys(jobs).filter((job) => !['success', 'skipped'].includes(jobs[job].result));
   const missing = required.filter((job) => jobs[job]?.result !== 'success');
   const problems = new Set([...failed, ...missing]);
-  if (problems.size) throw new Error(`Required checks did not pass: ${[...problems].join(', ')}`);
+  if (problems.size) {
+    const skipped = missing.filter((name) => jobs[name]?.result === 'skipped');
+    if (skipped.length && failed.length) {
+      console.log(
+        `::notice::Skipped required jobs (${skipped.join(', ')}) after unsuccessful checks (${failed.join(', ')}).`
+      );
+    }
+    throw new Error(`Required checks did not pass: ${[...problems].join(', ')}`);
+  }
+  if (publish) {
+    const { should_release, published, published_version } = jobs.release.outputs || {};
+    if (!['true', 'false'].includes(should_release)) throw new Error('Missing release plan.');
+    if (
+      should_release === 'true' ? published !== 'true' || !published_version : published || published_version
+    ) {
+      throw new Error('npm publication evidence does not match the release plan.');
+    }
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const jobs = JSON.parse(process.env.RESULTS);
   for (const [name, job] of Object.entries(jobs)) console.log(`${name} = ${job.result}`);
-  checkPipeline(jobs, process.env.GITHUB_EVENT_NAME, process.env.PUBLISH === 'true');
+  try {
+    checkPipeline(jobs, process.env.GITHUB_EVENT_NAME, process.env.PUBLISH === 'true');
+  } catch (error) {
+    console.error(`::error::${error.message}`);
+    process.exitCode = 1;
+  }
 }

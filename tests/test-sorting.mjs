@@ -1,40 +1,17 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { rm } from 'node:fs/promises'
+import { createFakeGhCli, createTestDir, runGhPullAll } from './common-test-utils.mjs'
 
-// Simple test to verify repository sorting
-import { execSync } from 'child_process'
-
-console.log('🧪 Testing repository sorting...')
-
+const dir = createTestDir('sorting')
 try {
-  // Run gh-pull-all with --help to ensure it loads correctly
-  execSync('../gh-pull-all.mjs --help', { stdio: 'pipe' })
-  console.log('✅ Script loads successfully')
-  
-  // Test the sorting logic
-  const repos = [
-    { name: 'zebra-repo' },
-    { name: 'alpha-repo' },
-    { name: 'middle-repo' },
-    { name: 'beta-repo' }
-  ]
-  
-  const sorted = repos.sort((a, b) => a.name.localeCompare(b.name))
-  const sortedNames = sorted.map(r => r.name)
-  
-  console.log('📝 Original order:', repos.map(r => r.name))
-  console.log('📝 Sorted order:', sortedNames)
-  
-  const expected = ['alpha-repo', 'beta-repo', 'middle-repo', 'zebra-repo']
-  const isCorrect = JSON.stringify(sortedNames) === JSON.stringify(expected)
-  
-  if (isCorrect) {
-    console.log('✅ Sorting works correctly!')
-  } else {
-    console.log('❌ Sorting failed')
-    process.exit(1)
-  }
-  
-} catch (error) {
-  console.error('❌ Test failed:', error.message)
-  process.exit(1)
+  // Private entries without a token produce one status each without cloning.
+  const names = ['zebra-repo', 'alpha-repo', 'middle-repo', 'beta-repo']
+  const { env } = await createFakeGhCli(path.join(dir, 'bin'), names.map(name => ({ name, isPrivate: true })))
+  const { output } = await runGhPullAll(['--user', 'test', '--single-thread'], { cwd: dir, env })
+  assert.deepEqual(output.match(/(?:zebra|alpha|middle|beta)-repo/g),
+    ['alpha-repo', 'beta-repo', 'middle-repo', 'zebra-repo'])
+} finally {
+  await rm(dir, { recursive: true, force: true })
 }

@@ -52,7 +52,7 @@ async function testMultiThreadNoLive() {
     if (!result.includes('Starting clone') && !result.includes('📦')) {
       log('green', '✅ No intermediate status messages found (expected for no-live-updates)')
     } else {
-      log('yellow', '⚠️ Found intermediate states (unexpected for no-live-updates mode)')
+      throw new Error('Unexpected intermediate clone status in no-live-updates mode')
     }
     
     // Check for successful completion messages (final status only)

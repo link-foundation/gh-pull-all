@@ -1,108 +1,19 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import assert from 'node:assert/strict'
+import { runWithGitHub } from './common-test-utils.mjs'
+import { validateOptions } from '../cli-options.mjs'
 
-// Simple CLI validation test without yargs interference
-import { loadUseM } from '../load-use-m.mjs'
-const { use } = await loadUseM()
-
-const { test } = await use('uvu@0.5.6')
-const assert = await use('uvu@0.5.6/assert')
-
-// Test basic argument parsing logic
-function validateArgs(args) {
-  const hasOrg = args.includes('--org') || args.includes('-o')
-  const hasUser = args.includes('--user') || args.includes('-u')
-  
-  if (hasOrg && hasUser) {
-    throw new Error('You cannot specify both --org and --user')
-  }
-  
-  // Check thread options
-  const threadsIndex = args.findIndex(arg => arg === '--threads' || arg === '-j')
-  const hasSingleThread = args.includes('--single-thread')
-  
-  if (threadsIndex >= 0 && hasSingleThread) {
-    throw new Error('Cannot specify both --single-thread and --threads')
-  }
-  
-  if (threadsIndex >= 0 && threadsIndex + 1 < args.length) {
-    const threadCount = parseInt(args[threadsIndex + 1])
-    if (threadCount < 1) {
-      throw new Error('Thread count must be at least 1')
-    }
-  }
-  
-  return true
+// Exercise yargs aliases and live-update switches in the real CLI. Thread
+// conflicts and counts are checked end-to-end in test-threading.mjs.
+for (const [args, expected] of [
+  [['-o', 'test-org', '--threads', '4', '--live-updates'], /Starting test-org organization/],
+  [['-u', 'test-user', '-j', '8', '--no-live-updates'], /Starting test-user user/],
+]) {
+  const result = await runWithGitHub(args, 200)
+  assert.equal(result.code, 0, result.stderr)
+  assert.match(result.stdout, expected)
 }
-
-test('validateArgs should accept org argument', () => {
-  const result = validateArgs(['--org', 'test-org'])
-  assert.ok(result)
-})
-
-test('validateArgs should accept user argument', () => {
-  const result = validateArgs(['--user', 'test-user'])
-  assert.ok(result)
-})
-
-test('validateArgs should accept omitted target for auto-detection', () => {
-  const result = validateArgs([])
-  assert.ok(result)
-})
-
-test('validateArgs should reject both org and user', () => {
-  try {
-    validateArgs(['--org', 'test-org', '--user', 'test-user'])
-    assert.unreachable('Should have thrown validation error')
-  } catch (error) {
-    assert.match(error.message, /You cannot specify both --org and --user/)
-  }
-})
-
-test('validateArgs should accept aliases', () => {
-  const result1 = validateArgs(['-o', 'test-org'])
-  const result2 = validateArgs(['-u', 'test-user'])
-  assert.ok(result1)
-  assert.ok(result2)
-})
-
-test('validateArgs should accept threads option', () => {
-  const result = validateArgs(['--user', 'test-user', '--threads', '4'])
-  assert.ok(result)
-})
-
-test('validateArgs should accept -j alias for threads', () => {
-  const result = validateArgs(['--user', 'test-user', '-j', '8'])
-  assert.ok(result)
-})
-
-test('validateArgs should accept single-thread option', () => {
-  const result = validateArgs(['--user', 'test-user', '--single-thread'])
-  assert.ok(result)
-})
-
-test('validateArgs should reject both single-thread and threads', () => {
-  try {
-    validateArgs(['--user', 'test-user', '--single-thread', '--threads', '4'])
-    assert.unreachable('Should have thrown validation error')
-  } catch (error) {
-    assert.match(error.message, /Cannot specify both --single-thread and --threads/)
-  }
-})
-
-test('validateArgs should reject threads less than 1', () => {
-  try {
-    validateArgs(['--user', 'test-user', '--threads', '0'])
-    assert.unreachable('Should have thrown validation error')
-  } catch (error) {
-    assert.match(error.message, /Thread count must be at least 1/)
-  }
-})
-
-test('validateArgs should accept live-updates option', () => {
-  const result1 = validateArgs(['--user', 'test-user', '--live-updates'])
-  const result2 = validateArgs(['--user', 'test-user', '--no-live-updates'])
-  assert.ok(result1)
-  assert.ok(result2)
-})
-
-test.run()
+const conflict = await runWithGitHub(['--org', 'test-org', '--user', 'test-user'])
+assert.equal(conflict.code, 1)
+assert.match(conflict.stderr, /You cannot specify both --org and --user/)
+assert.equal(validateOptions({ retry: 0, threads: 8 }), true)

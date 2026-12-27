@@ -1,4 +1,5 @@
 import { execFileSync } from 'child_process'
+import { isDebugEnabled } from './load-use-m.mjs'
 
 export async function isGhInstalled() {
   try {
@@ -146,6 +147,10 @@ export async function getUserRepos(username, token, Octokit, log) {
 }
 
 function logFetchError(error, targetType, target, apiUrl, token, log) {
+  if (isDebugEnabled()) {
+    const status = Number.isInteger(error.status) ? `HTTP ${error.status}` : 'no HTTP status'
+    console.error(`[gh-pull-all:github] ${targetType} repository lookup failed (${status})`)
+  }
   if (error.status === 404) {
     log('red', `❌ ${targetType} '${target}' not found or not accessible`)
     log('yellow', `   API URL: ${apiUrl}`)

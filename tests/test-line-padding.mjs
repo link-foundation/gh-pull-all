@@ -73,9 +73,9 @@ async function runTest() {
         hasIssue = true
       }
       
-      // Check line length (should be padded to terminal width)
-      if (cleanLine.length < 80 && !cleanLine.includes('Failed')) {
-        console.log(`⚠️  Line shorter than 80 chars: ${cleanLine.length} chars`)
+      // The renderer reserves the last column to prevent wrapping.
+      if (cleanLine.length !== 79) {
+        throw new Error(`Expected 79 columns, got ${cleanLine.length} chars`)
       }
     }
     

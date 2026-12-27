@@ -101,7 +101,7 @@ async function runTest(test) {
         console.log(`${colors.green}✅ No excessive duplication detected${colors.reset}`)
       }
       
-      resolve({ code, output, errorOutput, duplicates })
+      resolve({ code, output, errorOutput, duplicates, matched: Object.keys(repoOccurrences).length })
     })
 
     child.on('error', reject)
@@ -128,7 +128,7 @@ async function main() {
   console.log(`\n${colors.bold}Summary${colors.reset}`)
   console.log('='.repeat(50))
   
-  const passed = results.filter(r => !r.error && r.code === 0 && r.output.includes('Summary:') && r.duplicates === 0).length
+  const passed = results.filter(r => !r.error && r.code === 0 && r.output.includes('Summary:') && r.matched >= 2 && r.duplicates === 0).length
   console.log(`Total tests: ${results.length}`)
   console.log(`${colors.green}Passed: ${passed}${colors.reset}`)
   console.log(`${colors.red}Failed: ${results.length - passed}${colors.reset}`)

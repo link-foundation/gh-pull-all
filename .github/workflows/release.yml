@@ -92,6 +92,8 @@ jobs:
 
   release-preflight:
     name: Release preflight
+    outputs:
+      method: ${{ steps.auth.outputs.method }}
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -102,8 +104,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Check for pending versions
+        id: pending
+        run: node scripts/check-changesets.mjs
       - name: Verify npm publishing identity
+        id: auth
         env:
+          GH_PULL_ALL_DEBUG: ${{ vars.GH_PULL_ALL_DEBUG }}
+          HAS_CHANGESETS: ${{ steps.pending.outputs.has_changesets }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node scripts/preflight-npm.mjs
 
@@ -184,14 +192,16 @@ jobs:
 
   test:
     name: Test
-    needs: [detect-changes, version-check, changeset-check, audit, quality, workflows, release-preflight]
+    needs: [detect-changes, version-check, changeset-check, audit, quality, workflows]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     if: |
       !cancelled() &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
       needs.detect-changes.result == 'success' && needs.quality.result == 'success' && needs.audit.result == 'success' &&
-      (github.event_name != 'pull_request' || needs.detect-changes.outputs.any-code-changed == 'true')
+      ((github.event_name != 'pull_request' && needs.workflows.result == 'success') ||
+       (github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true' &&
+        needs.version-check.result == 'success' && needs.changeset-check.result == 'success'))
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -214,6 +224,8 @@ jobs:
 
   release:
     name: Release
+    env:
+      GH_PULL_ALL_DEBUG: ${{ vars.GH_PULL_ALL_DEBUG }}
     needs: [test, release-preflight]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -228,6 +240,7 @@ jobs:
       contents: write
       id-token: write
     outputs:
+      should_release: ${{ steps.check_release.outputs.should_release }}
       published: ${{ steps.publish.outputs.published }}
       published_version: ${{ steps.publish.outputs.published_version }}
     steps:
@@ -257,6 +270,16 @@ jobs:
           HAS_CHANGESETS: ${{ steps.check_changesets.outputs.has_changesets }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/check-release-needed.mjs
+      # The plan is read again after acquiring the main writer slot.
+      - name: Require a verified identity if npm now needs an upload
+        if: steps.check_release.outputs.should_release == 'true'
+        env:
+          METHOD: ${{ needs.release-preflight.outputs.method }}
+        run: |
+          if [[ "$METHOD" != oidc && "$METHOD" != token ]]; then
+            echo '::error::No verified npm identity for this release. Rerun release.yml on current main.'
+            exit 1
+          fi
       - name: Smoke-test an interrupted release
         if: steps.check_release.outputs.recover_version != ''
         env:
@@ -289,7 +312,7 @@ jobs:
           steps.version.outputs.version_committed == 'true' ||
           steps.check_release.outputs.skip_bump == 'true'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ needs.release-preflight.outputs.method == 'token' && secrets.NPM_TOKEN || '' }}
         run: node scripts/publish-to-npm.mjs
       - name: Smoke-test published npm package
         if: steps.publish.outputs.published == 'true'

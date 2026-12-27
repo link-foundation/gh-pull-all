@@ -3,7 +3,8 @@
 
 // Test CLI argument validation for --switch-to-default functionality
 
-// Import dependencies
+import assert from 'node:assert/strict'
+import { runWithGitHub } from './common-test-utils.mjs'
 const { execSync, spawnSync } = await import('child_process')
 const path = await import('path')
 const { fileURLToPath } = await import('url')
@@ -112,23 +113,12 @@ async function testSwitchToDefaultCLI() {
     
     // Test 4: Valid combination should pass argument validation
     log('cyan', '\n📋 Test 4: Verify valid arguments pass validation')
-    try {
-      // This will fail due to network/API call, but argument validation should pass
-      const validArgsOutput = execSync(`node "${scriptPath}" --user nonexistent-test-user-12345 --switch-to-default --single-thread`, { 
-        encoding: 'utf8', 
-        stdio: 'pipe',
-        timeout: 5000 // 5 second timeout to avoid long waits
-      })
-    } catch (error) {
-      // We expect this to fail due to network/API issues, but not due to argument validation
-      if (error.message.includes('Cannot specify both') || error.message.includes('You must specify either')) {
-        log('red', `❌ Valid arguments were incorrectly rejected: ${error.message}`)
-        process.exit(1)
-      } else {
-        log('green', '✅ Valid arguments passed validation (failed later due to network/API, which is expected)')
-      }
-    }
-    
+    const result = await runWithGitHub(['--user', 'test', '--switch-to-default', '--single-thread'], 200)
+    assert.equal(result.code, 0, result.stderr)
+    assert.match(result.stdout, /Switch to default branch: enabled/)
+    assert.match(result.stdout, /Concurrency: 1 thread/)
+    assert.match(result.stdout, /Found 0 repositories/)
+
     log('green', '\n🎉 All switch-to-default CLI tests passed!')
     
   } catch (error) {

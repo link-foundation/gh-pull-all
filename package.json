@@ -65,6 +65,7 @@
   "files": [
     "gh-pull-all.mjs",
     "auto-detect.mjs",
+    "cli-options.mjs",
     "fork-sync.mjs",
     "git-worktrees.mjs",
     "pull-policy.mjs",

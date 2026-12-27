@@ -136,6 +136,7 @@ assert.equal(packageJson.scripts['changeset:version'], 'node scripts/changeset-v
 assert.equal(packageJson.devDependencies?.['@changesets/cli'], '^2.29.7');
 assert.equal(packageJson.scripts['test:ci'], 'node tests/test-all.mjs');
 assert.ok(packageJson.files.includes('status-display.mjs'), 'published package should include status display module');
+assert.ok(packageJson.files.includes('cli-options.mjs'), 'published package should include CLI validation');
 
 assert.equal(existsSync(resolve(rootDir, '.changeset/config.json')), true, 'changeset config should exist');
 // Individual changeset files are consumed by the release workflow, so only the

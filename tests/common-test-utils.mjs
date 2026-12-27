@@ -222,9 +222,9 @@ export async function runWithGitHub(args, status, debug = false) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gh-pull-all-api-'))
   try {
     const { env } = await createFakeGhCli(path.join(dir, 'bin'), null)
-    const org = args.includes('--org')
-    const owner = args[args.indexOf(org ? '--org' : '--user') + 1]
-    const endpoint = `/${org ? 'orgs' : 'users'}/${owner}/repos`
+    const index = args.findIndex(arg => ['--org', '-o', '--user', '-u'].includes(arg))
+    const org = ['--org', '-o'].includes(args[index])
+    const endpoint = `/${org ? 'orgs' : 'users'}/${args[index + 1]}/repos`
     const preload = path.join(__dirname, 'github-api-fixture.mjs')
     const { status: code, stdout, stderr, error } = spawnSync(process.execPath, [
       process.versions.bun ? '--preload' : '--import', preload, scriptPath, ...args

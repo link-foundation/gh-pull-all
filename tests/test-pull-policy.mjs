@@ -66,6 +66,6 @@ for (const restoreConflict of [false, true]) {
   await assert.rejects(withCleanWorktree(git, { stashDirtyWorktrees: true }, async () => {
     throw new Error('pull failed')
   }), restoreConflict ? /pull failed.*Stash saved retained/ : /pull failed/)
-  assert.deepEqual(commands[2], ['stash', 'apply', '--index', 'saved'])
+  assert.deepEqual(commands.find(args => args[1] === 'apply'), ['stash', 'apply', '--index', 'saved'])
   assert.equal(commands.some(args => args[1] === 'drop'), !restoreConflict)
 }

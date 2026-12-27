@@ -1,3 +1,5 @@
+import { withSubmoduleSync } from './submodules.mjs'
+
 // Only retry transport failures. A second pull after a failed merge or rebase
 // could operate on a checkout that already needs manual recovery.
 function fetchProblem(message) {
@@ -43,7 +45,7 @@ export function pullBranch(git, options, ...refs) {
   const flags = options.rebase ? ['--rebase'] : options.strategy
     ? ['--no-rebase', '--ff', '-X', options.strategy]
     : ['--no-rebase', '--ff-only']
-  return retryFetch(() => git.raw(['pull', ...flags, ...refs]), options)
+  return retryFetch(() => git.raw(['pull', '--no-recurse-submodules', ...flags, ...refs]), options)
 }
 
 // Explicit default-branch and fork merges retain their normal merge behavior.
@@ -67,7 +69,7 @@ export const dirtyMessage = 'Has uncommitted changes, skipped. Commit or stash t
 export async function withCleanWorktree(git, options, operation) {
   const status = await git.status()
   if (status.conflicted?.length) throw new Error('Unmerged files in this worktree')
-  if (!hasTrackedChanges(status)) return operation()
+  if (!hasTrackedChanges(status)) return withSubmoduleSync(git, operation)
   if (!options.stashDirtyWorktrees) {
     return { success: true, type: 'uncommitted', message: dirtyMessage }
   }
@@ -81,7 +83,7 @@ export async function withCleanWorktree(git, options, operation) {
   let result
   let failure
   try {
-    result = await operation()
+    result = await withSubmoduleSync(git, operation)
   } catch (error) {
     failure = error
   }
